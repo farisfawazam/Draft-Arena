@@ -642,7 +642,16 @@ async function generateCoachPlaybook(
     return buildRuleBasedPlaybook(room, analysis);
   }
 
-  const model = process.env.GEMINI_MODEL ?? 'gemini-2.5-flash';
+  const primaryModel =
+    process.env.GEMINI_MODEL ?? 'gemini-3.1-flash-lite';
+  const modelsToTry = Array.from(
+    new Set([
+      primaryModel,
+      'gemini-3.1-flash-lite',
+      'gemini-flash-lite-latest',
+      'gemini-3-flash-preview',
+    ]),
+  );
   const prompt = [
     'You are an MPL Mobile Legends: Bang Bang (MLBB) head coach.',
     'Analyze this 5v5 draft and return ONLY valid JSON matching the exact schema:',
@@ -657,75 +666,82 @@ async function generateCoachPlaybook(
   const timeout = setTimeout(() => controller.abort(), 12000);
 
   try {
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-    const res = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      signal: controller.signal,
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: {
-          responseMimeType: 'application/json',
-          temperature: 0.4,
+    for (const model of modelsToTry) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: {
+            responseMimeType: 'application/json',
+            temperature: 0.4,
+          },
+        }),
+      });
+
+      if (!res.ok) {
+        if (res.status === 404 || res.status === 503) continue;
+        return buildRuleBasedPlaybook(room, analysis);
+      }
+      const payload = (await res.json()) as {
+        candidates?: { content?: { parts?: { text?: string }[] } }[];
+      };
+      const rawText = payload?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!rawText) return buildRuleBasedPlaybook(room, analysis);
+
+      const parsed = JSON.parse(rawText) as {
+        overview?: string;
+        earlyGamePlan?: { blue?: string; red?: string };
+        midLatePlan?: { blue?: string; red?: string };
+        teamfightExecution?: { blue?: string; red?: string };
+        mvpReason?: string;
+      };
+
+      if (
+        !parsed.overview ||
+        !parsed.earlyGamePlan?.blue ||
+        !parsed.earlyGamePlan?.red ||
+        !parsed.midLatePlan?.blue ||
+        !parsed.midLatePlan?.red ||
+        !parsed.teamfightExecution?.blue ||
+        !parsed.teamfightExecution?.red
+      ) {
+        return buildRuleBasedPlaybook(room, analysis);
+      }
+
+      const blueMvp = pickMvpCandidate(room.bluePicks);
+      const redMvp = pickMvpCandidate(room.redPicks);
+
+      return {
+        source: 'gemini',
+        model,
+        generatedAt: new Date().toISOString(),
+        overview: parsed.overview,
+        earlyGamePlan: {
+          blue: parsed.earlyGamePlan.blue,
+          red: parsed.earlyGamePlan.red,
         },
-      }),
-    });
-
-    if (!res.ok) return buildRuleBasedPlaybook(room, analysis);
-    const payload = (await res.json()) as {
-      candidates?: { content?: { parts?: { text?: string }[] } }[];
-    };
-    const rawText = payload?.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (!rawText) return buildRuleBasedPlaybook(room, analysis);
-
-    const parsed = JSON.parse(rawText) as {
-      overview?: string;
-      earlyGamePlan?: { blue?: string; red?: string };
-      midLatePlan?: { blue?: string; red?: string };
-      teamfightExecution?: { blue?: string; red?: string };
-      mvpReason?: string;
-    };
-
-    if (
-      !parsed.overview ||
-      !parsed.earlyGamePlan?.blue ||
-      !parsed.earlyGamePlan?.red ||
-      !parsed.midLatePlan?.blue ||
-      !parsed.midLatePlan?.red ||
-      !parsed.teamfightExecution?.blue ||
-      !parsed.teamfightExecution?.red
-    ) {
-      return buildRuleBasedPlaybook(room, analysis);
+        midLatePlan: {
+          blue: parsed.midLatePlan.blue,
+          red: parsed.midLatePlan.red,
+        },
+        teamfightExecution: {
+          blue: parsed.teamfightExecution.blue,
+          red: parsed.teamfightExecution.red,
+        },
+        mvpCandidates: {
+          blueHeroId: blueMvp?.id ?? null,
+          redHeroId: redMvp?.id ?? null,
+          reason:
+            parsed.mvpReason ||
+            `${blueMvp?.name ?? 'Blue Carry'} & ${redMvp?.name ?? 'Red Carry'} jadi fokus utama match ini.`,
+        },
+      };
     }
 
-    const blueMvp = pickMvpCandidate(room.bluePicks);
-    const redMvp = pickMvpCandidate(room.redPicks);
-
-    return {
-      source: 'gemini',
-      model,
-      generatedAt: new Date().toISOString(),
-      overview: parsed.overview,
-      earlyGamePlan: {
-        blue: parsed.earlyGamePlan.blue,
-        red: parsed.earlyGamePlan.red,
-      },
-      midLatePlan: {
-        blue: parsed.midLatePlan.blue,
-        red: parsed.midLatePlan.red,
-      },
-      teamfightExecution: {
-        blue: parsed.teamfightExecution.blue,
-        red: parsed.teamfightExecution.red,
-      },
-      mvpCandidates: {
-        blueHeroId: blueMvp?.id ?? null,
-        redHeroId: redMvp?.id ?? null,
-        reason:
-          parsed.mvpReason ||
-          `${blueMvp?.name ?? 'Blue Carry'} & ${redMvp?.name ?? 'Red Carry'} jadi fokus utama match ini.`,
-      },
-    };
+    return buildRuleBasedPlaybook(room, analysis);
   } catch {
     return buildRuleBasedPlaybook(room, analysis);
   } finally {
@@ -788,43 +804,61 @@ async function chooseSmartBotHero(
     'Return ONLY valid JSON: {"heroId":"<exact_id_from_list>","reason":"<short 6-10 word reason>"}',
   ].join('\n');
 
-  const model =
-    process.env.GEMINI_BOT_MODEL ?? process.env.GEMINI_MODEL ?? 'gemini-2.5-flash';
+  const primaryModel =
+    process.env.GEMINI_BOT_MODEL ??
+    process.env.GEMINI_MODEL ??
+    'gemini-3.1-flash-lite';
+  const modelsToTry = Array.from(
+    new Set([
+      primaryModel,
+      'gemini-3.1-flash-lite',
+      'gemini-flash-lite-latest',
+      'gemini-3-flash-preview',
+    ]),
+  );
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 4000);
+  const timeout = setTimeout(() => controller.abort(), 7000);
 
   try {
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-    const res = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      signal: controller.signal,
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: {
-          responseMimeType: 'application/json',
-          temperature: 0.25,
-          maxOutputTokens: 160,
-        },
-      }),
-    });
+    for (const model of modelsToTry) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: {
+            responseMimeType: 'application/json',
+            temperature: 0.25,
+            maxOutputTokens: 160,
+          },
+        }),
+      });
 
-    if (!res.ok) return { heroId: fallbackHeroId, source: 'heuristic' };
-    const payload = (await res.json()) as {
-      candidates?: { content?: { parts?: { text?: string }[] } }[];
-    };
-    const rawText = payload?.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (!rawText) return { heroId: fallbackHeroId, source: 'heuristic' };
+      if (!res.ok) {
+        if (res.status === 404 || res.status === 503) continue;
+        return { heroId: fallbackHeroId, source: 'heuristic' };
+      }
+      const payload = (await res.json()) as {
+        candidates?: { content?: { parts?: { text?: string }[] } }[];
+      };
+      const rawText = payload?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!rawText) return { heroId: fallbackHeroId, source: 'heuristic' };
 
-    const parsed = JSON.parse(rawText) as { heroId?: string };
-    const chosenId = typeof parsed.heroId === 'string' ? parsed.heroId.trim() : '';
+      const parsed = JSON.parse(rawText) as { heroId?: string };
+      const chosenId =
+        typeof parsed.heroId === 'string' ? parsed.heroId.trim() : '';
 
-    if (
-      chosenId &&
-      candidateIds.has(chosenId) &&
-      canLockHero(state, botSide, chosenId).ok
-    ) {
-      return { heroId: chosenId, source: 'gemini' };
+      if (
+        chosenId &&
+        candidateIds.has(chosenId) &&
+        canLockHero(state, botSide, chosenId).ok
+      ) {
+        return { heroId: chosenId, source: 'gemini' };
+      }
+
+      return { heroId: fallbackHeroId, source: 'heuristic' };
     }
 
     return { heroId: fallbackHeroId, source: 'heuristic' };

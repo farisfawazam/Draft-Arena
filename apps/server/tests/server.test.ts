@@ -41,6 +41,7 @@ describe('DraftArena Server REST + Socket.IO', () => {
     serverApp = createServerApp({
       repository: new InMemoryDraftRepository(),
       corsOrigin: '*',
+      geminiApiKey: '',
     });
     await new Promise<void>((resolve) => {
       serverApp.httpServer.listen(0, '127.0.0.1', () => resolve());

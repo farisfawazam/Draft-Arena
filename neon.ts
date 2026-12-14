@@ -19,11 +19,11 @@ export default defineConfig({
           onUndefined: "skip",
         },
         GEMINI_MODEL: {
-          value: process.env.GEMINI_MODEL ?? "gemini-2.5-flash",
+          value: process.env.GEMINI_MODEL ?? "gemini-3.1-flash-lite",
           required: false,
         },
         GEMINI_BOT_MODEL: {
-          value: process.env.GEMINI_BOT_MODEL ?? "gemini-2.5-flash",
+          value: process.env.GEMINI_BOT_MODEL ?? "gemini-3.1-flash-lite",
           required: false,
         },
       },

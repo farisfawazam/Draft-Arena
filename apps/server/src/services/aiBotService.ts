@@ -23,6 +23,13 @@ export interface SmartBotOptions {
   timeoutMs?: number;
 }
 
+const DEFAULT_BOT_MODEL = 'gemini-3.1-flash-lite';
+const BOT_FALLBACK_MODELS = [
+  'gemini-3.1-flash-lite',
+  'gemini-flash-lite-latest',
+  'gemini-3-flash-preview',
+];
+
 function formatHeroNames(ids: (string | null)[]): string {
   const names = ids
     .map((id) => getHeroById(id)?.name)
@@ -86,64 +93,73 @@ export async function chooseSmartBotHero(
     'Return ONLY valid JSON: {"heroId":"<exact_id_from_list>","reason":"<short 6-10 word reason>"}',
   ].join('\n');
 
-  const model =
+  const primaryModel =
     options?.model ??
     process.env.GEMINI_BOT_MODEL ??
     process.env.GEMINI_MODEL ??
-    'gemini-2.5-flash';
+    DEFAULT_BOT_MODEL;
+  const modelsToTry = Array.from(
+    new Set([primaryModel, ...BOT_FALLBACK_MODELS]),
+  );
   const fetchFn: FetchLike =
     options?.fetchImpl ?? (globalThis.fetch as unknown as FetchLike);
 
   const controller = new AbortController();
   const timeout = setTimeout(
     () => controller.abort(),
-    options?.timeoutMs ?? 4000,
+    options?.timeoutMs ?? 7000,
   );
 
   try {
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-    const res = await fetchFn(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      signal: controller.signal,
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: {
-          responseMimeType: 'application/json',
-          temperature: 0.25,
-          maxOutputTokens: 160,
-        },
-      }),
-    });
+    for (const model of modelsToTry) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const res = await fetchFn(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: {
+            responseMimeType: 'application/json',
+            temperature: 0.25,
+            maxOutputTokens: 160,
+          },
+        }),
+      });
 
-    if (!res.ok) {
-      return { heroId: fallbackHeroId, source: 'heuristic' };
-    }
+      if (!res.ok) {
+        if (res.status === 404 || res.status === 503) continue;
+        return { heroId: fallbackHeroId, source: 'heuristic' };
+      }
 
-    const payload = (await res.json()) as {
-      candidates?: { content?: { parts?: { text?: string }[] } }[];
-    };
-    const rawText = payload?.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (!rawText) {
-      return { heroId: fallbackHeroId, source: 'heuristic' };
-    }
-
-    const parsed = JSON.parse(rawText) as {
-      heroId?: string;
-      reason?: string;
-    };
-    const chosenId = typeof parsed.heroId === 'string' ? parsed.heroId.trim() : '';
-
-    if (
-      chosenId &&
-      candidateIds.has(chosenId) &&
-      canLockHero(state, botSide, chosenId).ok
-    ) {
-      return {
-        heroId: chosenId,
-        source: 'gemini',
-        reason: typeof parsed.reason === 'string' ? parsed.reason : undefined,
+      const payload = (await res.json()) as {
+        candidates?: { content?: { parts?: { text?: string }[] } }[];
       };
+      const rawText = payload?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!rawText) {
+        return { heroId: fallbackHeroId, source: 'heuristic' };
+      }
+
+      const parsed = JSON.parse(rawText) as {
+        heroId?: string;
+        reason?: string;
+      };
+      const chosenId =
+        typeof parsed.heroId === 'string' ? parsed.heroId.trim() : '';
+
+      if (
+        chosenId &&
+        candidateIds.has(chosenId) &&
+        canLockHero(state, botSide, chosenId).ok
+      ) {
+        return {
+          heroId: chosenId,
+          source: 'gemini',
+          reason: typeof parsed.reason === 'string' ? parsed.reason : undefined,
+        };
+      }
+
+      return { heroId: fallbackHeroId, source: 'heuristic' };
     }
 
     return { heroId: fallbackHeroId, source: 'heuristic' };
