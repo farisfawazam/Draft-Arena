@@ -1,4 +1,5 @@
 import { getHeroById, type HeroRecommendation, type Side } from '@draft-arena/shared';
+import { Sparkles } from 'lucide-react';
 import { HeroBadge } from './HeroBadge';
 
 interface RecommendationStripProps {
@@ -21,15 +22,16 @@ export function RecommendationStrip({
   if (recommendations.length === 0) return null;
 
   return (
-    <div className="rounded-[4px] border border-white/[0.08] bg-[#1B1E24] p-2.5">
+    <div className="rounded-[4px] border border-white/[0.09] bg-[#0B0D11] p-2.5">
       <div className="mb-2 flex items-center justify-between">
-        <span className="font-display text-xs font-bold uppercase tracking-wider text-[#E5A93C]">
+        <span className="inline-flex items-center gap-1.5 font-display text-xs font-bold uppercase tracking-wider text-[#F2C05E]">
+          <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
           {actionType === 'ban'
             ? `Priority Ban Targets (${activeSide.toUpperCase()})`
             : `Smart Counter & Synergy Picks (${activeSide.toUpperCase()})`}
         </span>
-        <span className="text-[11px] text-[#A1A7B3]">
-          Click to preview
+        <span className="text-[11px] text-[#8B92A0]">
+          {canAct ? 'Click to preview' : 'Live engine radar'}
         </span>
       </div>
 
@@ -44,29 +46,30 @@ export function RecommendationStrip({
               key={rec.heroId}
               type="button"
               disabled={!canAct}
+              aria-pressed={isSelected}
               onClick={() => onSelectHero(hero.id)}
               className={`flex items-center gap-2.5 rounded-[4px] border p-2 text-left transition-colors duration-150 ${
                 isSelected
-                  ? 'border-[#E5A93C] bg-[#E5A93C]/12'
-                  : 'border-white/[0.08] bg-[#14161A] hover:border-white/[0.18]'
+                  ? 'border-[#E5A93C] bg-[#E5A93C]/12 ring-1 ring-[#E5A93C]/40'
+                  : 'border-white/[0.08] bg-[#12141A] hover:border-white/[0.2] hover:bg-[#1A1E27]'
               } ${!canAct ? 'cursor-default opacity-80' : 'cursor-pointer active:scale-[0.98]'}`}
             >
               <HeroBadge hero={hero} size="sm" selected={isSelected} priority />
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between gap-1">
-                  <span className="truncate font-display text-sm font-bold text-[#F3F4F6]">
+                  <span className="truncate text-sm font-bold text-[#F4F6FA]">
                     {hero.name}
                   </span>
                   <div className="flex items-center gap-1 tabular-nums">
-                    <span className="rounded-[2px] bg-[#1B1E24] px-1 py-0.5 font-mono text-[9px] font-bold text-[#A1A7B3]">
+                    <span className="rounded-[2px] bg-[#1A1E27] px-1.5 py-0.5 font-mono text-[9px] font-bold text-[#B4BAC6]">
                       {hero.meta.tier}
                     </span>
-                    <span className="rounded-[2px] bg-[#E5A93C]/18 px-1 py-0.5 font-mono text-[10px] font-semibold text-[#E5A93C]">
+                    <span className="rounded-[2px] bg-[#E5A93C]/18 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#F2C05E]">
                       {Math.round(rec.score)}
                     </span>
                   </div>
                 </div>
-                <p className="truncate text-[11px] text-[#A1A7B3]">
+                <p className="truncate text-[11px] text-[#B4BAC6]">
                   {rec.reasons[0] ??
                     (actionType === 'ban'
                       ? `${hero.meta.banRate}% BR`

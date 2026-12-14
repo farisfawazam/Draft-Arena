@@ -37,13 +37,22 @@ export default function RootLayout({
       lang="en"
       className={`${barlowCondensed.variable} ${barlow.variable} ${jetbrainsMono.variable} dark`}
     >
-      <body className="min-h-screen bg-[#0D0E10] font-sans text-[#F3F4F6] antialiased selection:bg-[#E5A93C]/25 selection:text-white">
+      <body className="min-h-screen bg-[#0A0B0E] font-sans text-[#F4F6FA] antialiased selection:bg-[#E5A93C]/28 selection:text-white">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-50 focus:rounded-[4px] focus:bg-[#E5A93C] focus:px-3.5 focus:py-2 focus:text-xs focus:font-bold focus:text-[#0A0B0E]"
+        >
+          Skip to main content
+        </a>
         <div
           aria-hidden="true"
           className="h-[2px] w-full bg-gradient-to-r from-[#2E7CF6]/80 via-white/10 to-[#E5484D]/80"
         />
         <Navbar />
-        <main className="mx-auto max-w-[1440px] px-4 py-5 sm:px-6">
+        <main
+          id="main-content"
+          className="mx-auto max-w-[1440px] px-4 py-5 sm:px-6"
+        >
           {children}
         </main>
       </body>

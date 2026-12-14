@@ -22,10 +22,13 @@ interface DraftReplayPlayerProps {
   room: DraftRoomState;
 }
 
+const PLAYBACK_SPEEDS = [0.75, 1, 1.5] as const;
+
 export function DraftReplayPlayer({ room }: DraftReplayPlayerProps) {
   const totalSteps = room.actions.length;
   const [stepCount, setStepCount] = useState<number>(totalSteps);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [speed, setSpeed] = useState<0.75 | 1 | 1.5>(1);
 
   useEffect(() => {
     setStepCount(room.actions.length);
@@ -39,16 +42,17 @@ export function DraftReplayPlayer({ room }: DraftReplayPlayerProps) {
       return;
     }
 
+    const delayMs = Math.round(1050 / speed);
     const id = setTimeout(() => {
       const nextStep = stepCount + 1;
       const action = room.actions[nextStep - 1];
       if (action?.type === 'ban') playBanSound();
       else if (action?.type === 'pick') playLockSound();
       setStepCount(nextStep);
-    }, 1050);
+    }, delayMs);
 
     return () => clearTimeout(id);
-  }, [isPlaying, stepCount, totalSteps, room.actions]);
+  }, [isPlaying, stepCount, totalSteps, room.actions, speed]);
 
   const sequence = useMemo(() => getDraftSequence(room.mode), [room.mode]);
   const banCount = room.mode === 'ranked_6ban' ? 3 : 5;
@@ -92,27 +96,47 @@ export function DraftReplayPlayer({ room }: DraftReplayPlayerProps) {
   }
 
   return (
-    <section className="overflow-hidden rounded-[6px] border border-white/[0.08] bg-[#14161A]">
+    <section className="broadcast-panel overflow-hidden rounded-[6px]">
       {/* Header & Transport Controls */}
-      <div className="flex flex-col justify-between gap-3 border-b border-white/[0.08] px-5 py-3.5 sm:flex-row sm:items-center">
+      <div className="flex flex-col justify-between gap-3 border-b border-white/[0.09] px-5 py-3.5 sm:flex-row sm:items-center">
         <div className="flex items-center gap-2">
-          <Film className="h-4 w-4 text-[#7BB2FF]" />
-          <h2 className="font-display text-xl font-bold uppercase tracking-wider text-[#F3F4F6] tabular-nums">
+          <Film className="h-4 w-4 text-[#7BB2FF]" aria-hidden="true" />
+          <h2 className="font-display text-xl font-bold uppercase tracking-wider text-[#F4F6FA] tabular-nums">
             Draft Replay ({stepCount}/{totalSteps})
           </h2>
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
+          {/* Speed Selector */}
+          <div className="mr-1 flex items-center rounded-[4px] border border-white/[0.09] bg-[#0B0D11] p-0.5 font-mono text-[11px]">
+            {PLAYBACK_SPEEDS.map((s) => (
+              <button
+                key={s}
+                type="button"
+                aria-pressed={speed === s}
+                onClick={() => setSpeed(s)}
+                className={`rounded-[3px] px-2 py-1 transition-colors duration-150 ${
+                  speed === s
+                    ? 'bg-[#1A1E27] font-bold text-[#F2C05E]'
+                    : 'text-[#8B92A0] hover:text-[#F4F6FA]'
+                }`}
+              >
+                {s}x
+              </button>
+            ))}
+          </div>
+
           <button
             type="button"
             onClick={() => {
               setIsPlaying(false);
               setStepCount(0);
             }}
+            aria-label="Reset replay to start"
             title="Reset to start"
-            className="rounded-[4px] border border-white/[0.08] bg-[#0D0E10] p-2 text-[#A1A7B3] transition-colors duration-150 hover:border-white/[0.2] hover:text-[#F3F4F6] active:scale-[0.98]"
+            className="rounded-[4px] border border-white/[0.09] bg-[#0B0D11] p-2 text-[#B4BAC6] transition-colors duration-150 hover:border-white/[0.2] hover:text-[#F4F6FA] active:scale-[0.98]"
           >
-            <RotateCcw className="h-3.5 w-3.5" />
+            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
           <button
             type="button"
@@ -121,23 +145,24 @@ export function DraftReplayPlayer({ room }: DraftReplayPlayerProps) {
               setIsPlaying(false);
               setStepCount((c) => Math.max(0, c - 1));
             }}
+            aria-label="Previous step"
             title="Previous step"
-            className="rounded-[4px] border border-white/[0.08] bg-[#0D0E10] p-2 text-[#A1A7B3] transition-colors duration-150 hover:border-white/[0.2] hover:text-[#F3F4F6] active:scale-[0.98] disabled:opacity-40"
+            className="rounded-[4px] border border-white/[0.09] bg-[#0B0D11] p-2 text-[#B4BAC6] transition-colors duration-150 hover:border-white/[0.2] hover:text-[#F4F6FA] active:scale-[0.98] disabled:opacity-40"
           >
-            <ChevronLeft className="h-3.5 w-3.5" />
+            <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
           <button
             type="button"
             onClick={handleTogglePlay}
-            className="inline-flex items-center gap-1.5 rounded-[4px] bg-[#2E7CF6] px-3.5 py-1.5 font-display text-sm font-bold uppercase tracking-wider text-white transition-transform duration-150 hover:bg-[#3B87FF] active:scale-[0.98]"
+            className="inline-flex min-h-[34px] items-center gap-1.5 rounded-[4px] bg-[#2E7CF6] px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-white transition-colors duration-150 hover:bg-[#3B87FF] active:scale-[0.98]"
           >
             {isPlaying ? (
               <>
-                <Pause className="h-3.5 w-3.5" /> Pause
+                <Pause className="h-3.5 w-3.5" aria-hidden="true" /> Pause
               </>
             ) : (
               <>
-                <Play className="h-3.5 w-3.5 fill-current" />{' '}
+                <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />{' '}
                 {stepCount >= totalSteps ? 'Replay' : 'Play'}
               </>
             )}
@@ -149,17 +174,22 @@ export function DraftReplayPlayer({ room }: DraftReplayPlayerProps) {
               setIsPlaying(false);
               setStepCount((c) => Math.min(totalSteps, c + 1));
             }}
+            aria-label="Next step"
             title="Next step"
-            className="rounded-[4px] border border-white/[0.08] bg-[#0D0E10] p-2 text-[#A1A7B3] transition-colors duration-150 hover:border-white/[0.2] hover:text-[#F3F4F6] active:scale-[0.98] disabled:opacity-40"
+            className="rounded-[4px] border border-white/[0.09] bg-[#0B0D11] p-2 text-[#B4BAC6] transition-colors duration-150 hover:border-white/[0.2] hover:text-[#F4F6FA] active:scale-[0.98] disabled:opacity-40"
           >
-            <ChevronRight className="h-3.5 w-3.5" />
+            <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
         </div>
       </div>
 
       {/* Scrub Slider & Current Step Spotlight */}
-      <div className="space-y-3 border-b border-white/[0.08] p-4">
+      <div className="space-y-3 border-b border-white/[0.09] p-4">
+        <label htmlFor="draft-replay-scrubber" className="sr-only">
+          Draft step scrubber
+        </label>
         <input
+          id="draft-replay-scrubber"
           type="range"
           min={0}
           max={totalSteps}
@@ -168,10 +198,10 @@ export function DraftReplayPlayer({ room }: DraftReplayPlayerProps) {
             setIsPlaying(false);
             setStepCount(Number(e.target.value));
           }}
-          className="w-full cursor-pointer accent-[#E5A93C]"
+          className="broadcast-slider"
         />
 
-        <div className="flex items-center justify-between rounded-[4px] border border-white/[0.08] bg-[#0D0E10] px-4 py-2.5">
+        <div className="flex items-center justify-between rounded-[4px] border border-white/[0.09] bg-[#0B0D11] px-4 py-2.5">
           {latestAction && latestStep ? (
             <div className="flex items-center gap-3">
               {latestHero ? (
@@ -182,15 +212,15 @@ export function DraftReplayPlayer({ room }: DraftReplayPlayerProps) {
                   priority
                 />
               ) : (
-                <div className="flex h-9 w-9 items-center justify-center rounded-[3px] border border-white/[0.08] bg-[#14161A]">
-                  <Ban className="h-4 w-4 text-[#6E7480]" />
+                <div className="flex h-9 w-9 items-center justify-center rounded-[3px] border border-white/[0.09] bg-[#12141A]">
+                  <Ban className="h-4 w-4 text-[#8B92A0]" aria-hidden="true" />
                 </div>
               )}
               <div>
-                <p className="font-mono text-[11px] uppercase text-[#A1A7B3] tabular-nums">
+                <p className="font-mono text-[11px] uppercase text-[#B4BAC6] tabular-nums">
                   Step #{latestAction.stepIndex + 1} · {latestStep.phaseLabel}
                 </p>
-                <p className="font-display text-base font-bold text-[#F3F4F6]">
+                <p className="text-sm font-bold text-[#F4F6FA]">
                   <span
                     className={
                       latestAction.side === 'blue'
@@ -203,14 +233,14 @@ export function DraftReplayPlayer({ room }: DraftReplayPlayerProps) {
                       : room.redTeamName}
                   </span>{' '}
                   {latestAction.type === 'ban' ? 'banned' : 'picked'}{' '}
-                  <span className="text-[#E5A93C]">
+                  <span className="text-[#F2C05E]">
                     {latestHero ? latestHero.name : 'Skipped Ban'}
                   </span>
                 </p>
               </div>
             </div>
           ) : (
-            <p className="text-xs text-[#A1A7B3]">
+            <p className="text-xs text-[#B4BAC6]">
               Step 0 / {totalSteps} — Press Play to replay the draft step by step.
             </p>
           )}
@@ -218,7 +248,7 @@ export function DraftReplayPlayer({ room }: DraftReplayPlayerProps) {
       </div>
 
       {/* Flush 2-Column Compact Board */}
-      <div className="grid grid-cols-1 divide-y divide-white/[0.08] md:grid-cols-2 md:divide-x md:divide-y-0">
+      <div className="grid grid-cols-1 divide-y divide-white/[0.09] md:grid-cols-2 md:divide-x md:divide-y-0">
         {(
           [
             {
@@ -247,12 +277,30 @@ export function DraftReplayPlayer({ room }: DraftReplayPlayerProps) {
               <div className="flex gap-1">
                 {col.bans.map((id, i) => {
                   const h = getHeroById(id);
+                  const isHighlightedBan =
+                    latestStep?.side === col.side &&
+                    latestStep.type === 'ban' &&
+                    latestStep.slotIndex === i;
+
                   return h ? (
-                    <HeroBadge key={i} hero={h} size="xs" banned priority />
+                    <div
+                      key={i}
+                      className={
+                        isHighlightedBan
+                          ? 'rounded-[3px] ring-1 ring-[#E5A93C]'
+                          : undefined
+                      }
+                    >
+                      <HeroBadge hero={h} size="xs" banned priority />
+                    </div>
                   ) : (
                     <div
                       key={i}
-                      className="h-7 w-7 rounded-[2px] border border-white/[0.08] bg-[#0D0E10]"
+                      className={`h-7 w-7 rounded-[2px] border bg-[#0B0D11] ${
+                        isHighlightedBan
+                          ? 'border-[#E5A93C] ring-1 ring-[#E5A93C]'
+                          : 'border-white/[0.08]'
+                      }`}
                     />
                   );
                 })}
@@ -262,20 +310,29 @@ export function DraftReplayPlayer({ room }: DraftReplayPlayerProps) {
             <div className="grid grid-cols-5 gap-1.5">
               {col.picks.map((id, i) => {
                 const h = getHeroById(id);
+                const isHighlightedPick =
+                  latestStep?.side === col.side &&
+                  latestStep.type === 'pick' &&
+                  latestStep.slotIndex === i;
+
                 return (
                   <div
                     key={i}
-                    className="flex flex-col items-center gap-1 rounded-[4px] border border-white/[0.08] bg-[#0D0E10] p-1.5"
+                    className={`flex flex-col items-center gap-1 rounded-[4px] border bg-[#0B0D11] p-1.5 transition-colors duration-150 ${
+                      isHighlightedPick
+                        ? 'border-[#E5A93C] ring-1 ring-[#E5A93C]/70'
+                        : 'border-white/[0.08]'
+                    }`}
                   >
                     {h ? (
                       <>
                         <HeroBadge hero={h} size="sm" priority />
-                        <span className="w-full truncate text-center font-mono text-[10px] text-[#F3F4F6]">
+                        <span className="w-full truncate text-center font-mono text-[10px] text-[#F4F6FA]">
                           {h.name}
                         </span>
                       </>
                     ) : (
-                      <div className="flex h-12 items-center justify-center font-mono text-[10px] text-[#6E7480]">
+                      <div className="flex h-12 items-center justify-center font-mono text-[10px] text-[#8B92A0]">
                         {col.side === 'blue' ? `B${i + 1}` : `R${i + 1}`}
                       </div>
                     )}
@@ -288,7 +345,7 @@ export function DraftReplayPlayer({ room }: DraftReplayPlayerProps) {
       </div>
 
       {/* Clickable Step Timeline Pills */}
-      <div className="flex flex-wrap gap-1.5 border-t border-white/[0.08] bg-[#0D0E10]/50 px-4 py-3">
+      <div className="flex flex-wrap gap-1.5 border-t border-white/[0.09] bg-[#0B0D11]/60 px-4 py-3">
         {room.actions.map((act, idx) => {
           const hero = getHeroById(act.heroId);
           const isCurrent = idx === stepCount - 1;
@@ -303,10 +360,10 @@ export function DraftReplayPlayer({ room }: DraftReplayPlayerProps) {
               }}
               className={`rounded-[3px] border px-2 py-0.5 font-mono text-[10px] tabular-nums transition-colors duration-150 ${
                 isCurrent
-                  ? 'border-[#E5A93C] bg-[#E5A93C]/20 font-bold text-[#E5A93C]'
+                  ? 'border-[#E5A93C] bg-[#E5A93C]/20 font-bold text-[#F2C05E]'
                   : isPast
-                    ? 'border-white/[0.12] bg-[#1B1E24] text-[#F3F4F6]'
-                    : 'border-white/[0.06] bg-[#0D0E10] text-[#6E7480]'
+                    ? 'border-white/[0.12] bg-[#1A1E27] text-[#F4F6FA]'
+                    : 'border-white/[0.07] bg-[#0B0D11] text-[#8B92A0]'
               }`}
             >
               #{act.stepIndex + 1} {hero ? hero.name : 'Skip'}

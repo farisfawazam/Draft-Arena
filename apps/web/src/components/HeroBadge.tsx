@@ -14,26 +14,26 @@ interface HeroBadgeProps {
 }
 
 const ROLE_SURFACES: Record<Hero['primaryRole'], string> = {
-  Assassin: 'bg-[#171B26]',
-  Tank: 'bg-[#1D1A15]',
-  Fighter: 'bg-[#1F1718]',
-  Mage: 'bg-[#1B1724]',
-  Marksman: 'bg-[#151D1A]',
-  Support: 'bg-[#161D22]',
+  Assassin: 'bg-[#151A24]',
+  Tank: 'bg-[#1C1914]',
+  Fighter: 'bg-[#1E1618]',
+  Mage: 'bg-[#131B22]',
+  Marksman: 'bg-[#141C19]',
+  Support: 'bg-[#151C21]',
 };
 
 const DAMAGE_DOT: Record<Hero['damageType'], string> = {
   physical: 'bg-[#F59E0B]',
-  magic: 'bg-[#A78BFA]',
-  hybrid: 'bg-[#38BDF8]',
+  magic: 'bg-[#22D3EE]',
+  hybrid: 'bg-[#34D399]',
 };
 
 const TIER_STYLES: Record<MetaTier, string> = {
   'S+': 'bg-[#E5484D] text-white',
-  S: 'bg-[#E5A93C] text-[#0D0E10]',
+  S: 'bg-[#E5A93C] text-[#0A0B0E]',
   A: 'bg-[#2E7CF6] text-white',
-  B: 'bg-[#2B303A] text-[#F3F4F6]',
-  C: 'bg-[#1B1E24] text-[#A1A7B3]',
+  B: 'bg-[#2A303C] text-[#F4F6FA]',
+  C: 'bg-[#1A1E27] text-[#B4BAC6]',
 };
 
 function getMonogram(name: string): string {
@@ -68,7 +68,7 @@ export function HeroBadge({
   }, [hero.imageUrl]);
 
   const sizeClasses = {
-    xs: 'h-7 w-7 text-[10px] rounded-[2px]',
+    xs: 'h-7 w-7 text-[10px] rounded-[3px]',
     sm: 'h-9 w-9 text-xs rounded-[3px]',
     md: 'h-12 w-12 text-sm rounded-[4px]',
     lg: 'h-16 w-16 text-lg rounded-[6px]',
@@ -78,7 +78,7 @@ export function HeroBadge({
 
   return (
     <div
-      className={`relative flex shrink-0 items-center justify-center overflow-hidden border font-display font-bold tracking-wide text-[#F3F4F6] select-none ${
+      className={`relative flex shrink-0 items-center justify-center overflow-hidden border font-sans font-bold tracking-wide text-[#F4F6FA] select-none ${
         ROLE_SURFACES[hero.primaryRole]
       } ${sizeClasses} ${
         selected
@@ -87,7 +87,9 @@ export function HeroBadge({
       } ${disabled ? 'opacity-35 grayscale' : ''}`}
     >
       {(!showImage || !imgLoaded) && (
-        <span className="z-10">{getMonogram(hero.name)}</span>
+        <span aria-hidden="true" className="z-10">
+          {getMonogram(hero.name)}
+        </span>
       )}
 
       {showImage && (
@@ -109,6 +111,7 @@ export function HeroBadge({
 
       {showTier && size !== 'xs' && hero.meta && (
         <span
+          aria-hidden="true"
           className={`absolute left-0.5 top-0.5 z-20 rounded-[2px] px-1 font-mono text-[9px] font-bold leading-tight ${TIER_STYLES[hero.meta.tier]}`}
         >
           {hero.meta.tier}
@@ -117,13 +120,17 @@ export function HeroBadge({
 
       {size !== 'xs' && (
         <span
-          className={`absolute bottom-1 right-1 z-20 h-1.5 w-1.5 rounded-full ring-1 ring-[#0D0E10] ${DAMAGE_DOT[hero.damageType]}`}
+          aria-hidden="true"
+          className={`absolute bottom-1 right-1 z-20 h-1.5 w-1.5 rounded-full ring-1 ring-[#0A0B0E] ${DAMAGE_DOT[hero.damageType]}`}
           title={`${hero.damageType} damage`}
         />
       )}
 
       {banned && (
-        <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center bg-[#0D0E10]/70">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center bg-[#0A0B0E]/72"
+        >
           <div className="h-[2px] w-[140%] rotate-45 bg-[#E5484D]" />
         </div>
       )}
