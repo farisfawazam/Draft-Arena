@@ -1,22 +1,23 @@
 import type { Metadata } from 'next';
-import { Inter, JetBrains_Mono, Rajdhani } from 'next/font/google';
+import { Barlow, Barlow_Condensed, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { Navbar } from '@/components/Navbar';
 
-const rajdhani = Rajdhani({
+const barlowCondensed = Barlow_Condensed({
   subsets: ['latin'],
-  weight: ['500', '600', '700'],
-  variable: '--font-rajdhani',
+  weight: ['600', '700', '800'],
+  variable: '--font-barlow-condensed',
 });
 
-const inter = Inter({
+const barlow = Barlow({
   subsets: ['latin'],
-  variable: '--font-inter',
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-barlow',
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
-  weight: ['400', '600', '700'],
+  weight: ['400', '500', '600', '700'],
   variable: '--font-jetbrains-mono',
 });
 
@@ -34,12 +35,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${rajdhani.variable} ${inter.variable} ${jetbrainsMono.variable} dark`}
+      className={`${barlowCondensed.variable} ${barlow.variable} ${jetbrainsMono.variable} dark`}
     >
-      <body className="min-h-screen bg-obsidian font-sans text-slate-100 antialiased selection:bg-blueGlow/30 selection:text-white">
-        <div className="arena-grid-bg fixed inset-0 -z-10 pointer-events-none" />
+      <body className="min-h-screen bg-[#0D0E10] font-sans text-[#F3F4F6] antialiased selection:bg-[#E5A93C]/25 selection:text-white">
+        <div
+          aria-hidden="true"
+          className="h-[2px] w-full bg-gradient-to-r from-[#2E7CF6]/80 via-white/10 to-[#E5484D]/80"
+        />
         <Navbar />
-        <main className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6">
+        <main className="mx-auto max-w-[1440px] px-4 py-5 sm:px-6">
           {children}
         </main>
       </body>

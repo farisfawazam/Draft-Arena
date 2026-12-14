@@ -52,32 +52,32 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="mx-auto max-w-md py-6">
-      <div className="esports-panel rounded-2xl p-6 space-y-5">
-        <div className="flex items-center justify-between border-b border-borderline pb-3">
+    <div className="mx-auto max-w-[420px] py-8">
+      <div className="space-y-5 rounded-[6px] border border-white/[0.08] bg-[#14161A] p-6">
+        <div className="flex items-center justify-between border-b border-white/[0.08] pb-3.5">
           <div>
-            <h1 className="font-display text-2xl font-bold uppercase tracking-wide text-white">
+            <h1 className="font-display text-2xl font-bold uppercase tracking-wide text-[#F3F4F6]">
               {mode === 'login' ? 'Captain Sign In' : 'Create Captain Account'}
             </h1>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-[#A1A7B3]">
               Save drafts, track favorite heroes, and review personal analytics.
             </p>
           </div>
-          <Shield className="h-5 w-5 text-blueGlow" />
+          <Shield className="h-5 w-5 text-[#7BB2FF]" />
         </div>
 
-        {/* Tab Toggle */}
-        <div className="grid grid-cols-2 gap-2 rounded-xl border border-borderline bg-obsidian p-1">
+        {/* Segmented Tab Switcher */}
+        <div className="grid grid-cols-2 gap-1 rounded-[4px] border border-white/[0.08] bg-[#0D0E10] p-1">
           <button
             type="button"
             onClick={() => {
               setMode('login');
               setError(null);
             }}
-            className={`inline-flex items-center justify-center gap-1.5 rounded-lg py-2 font-display text-sm font-bold uppercase transition ${
+            className={`inline-flex items-center justify-center gap-1.5 rounded-[3px] py-2 font-display text-sm font-bold uppercase transition-colors duration-150 ${
               mode === 'login'
-                ? 'bg-blueTeam text-white'
-                : 'text-slate-400 hover:text-white'
+                ? 'bg-[#2E7CF6] text-white'
+                : 'text-[#A1A7B3] hover:text-[#F3F4F6]'
             }`}
           >
             <LogIn className="h-4 w-4" /> Sign In
@@ -88,10 +88,10 @@ export default function LoginPage() {
               setMode('register');
               setError(null);
             }}
-            className={`inline-flex items-center justify-center gap-1.5 rounded-lg py-2 font-display text-sm font-bold uppercase transition ${
+            className={`inline-flex items-center justify-center gap-1.5 rounded-[3px] py-2 font-display text-sm font-bold uppercase transition-colors duration-150 ${
               mode === 'register'
-                ? 'bg-goldAccent text-obsidian'
-                : 'text-slate-400 hover:text-white'
+                ? 'bg-[#E5A93C] text-[#0D0E10]'
+                : 'text-[#A1A7B3] hover:text-[#F3F4F6]'
             }`}
           >
             <UserPlus className="h-4 w-4" /> Create Account
@@ -99,7 +99,7 @@ export default function LoginPage() {
         </div>
 
         {error && (
-          <div className="rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs text-red-300">
+          <div className="rounded-[4px] border border-[#E5484D]/40 bg-[#E5484D]/10 px-3 py-2 text-xs text-[#FF8A8E]">
             {error}
           </div>
         )}
@@ -107,7 +107,7 @@ export default function LoginPage() {
         <form onSubmit={handleSubmit} className="space-y-4">
           {mode === 'register' && (
             <div className="space-y-1.5">
-              <label className="font-mono text-xs uppercase tracking-wider text-slate-400">
+              <label className="text-xs font-medium text-[#A1A7B3]">
                 Username
               </label>
               <input
@@ -118,27 +118,25 @@ export default function LoginPage() {
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 placeholder="e.g. KairiID"
-                className="w-full rounded-lg border border-borderline bg-obsidian px-3 py-2 text-sm text-white focus:border-blueGlow focus:outline-none"
+                className="w-full rounded-[4px] border border-white/[0.1] bg-[#0D0E10] px-3 py-2 text-sm text-[#F3F4F6] placeholder:text-[#6E7480] focus:border-[#2E7CF6] focus:outline-none"
               />
             </div>
           )}
 
           <div className="space-y-1.5">
-            <label className="font-mono text-xs uppercase tracking-wider text-slate-400">
-              Email
-            </label>
+            <label className="text-xs font-medium text-[#A1A7B3]">Email</label>
             <input
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="captain@squad.gg"
-              className="w-full rounded-lg border border-borderline bg-obsidian px-3 py-2 text-sm text-white focus:border-blueGlow focus:outline-none"
+              className="w-full rounded-[4px] border border-white/[0.1] bg-[#0D0E10] px-3 py-2 text-sm text-[#F3F4F6] placeholder:text-[#6E7480] focus:border-[#2E7CF6] focus:outline-none"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label className="font-mono text-xs uppercase tracking-wider text-slate-400">
+            <label className="text-xs font-medium text-[#A1A7B3]">
               Password
             </label>
             <input
@@ -148,20 +146,20 @@ export default function LoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full rounded-lg border border-borderline bg-obsidian px-3 py-2 text-sm text-white focus:border-blueGlow focus:outline-none"
+              className="w-full rounded-[4px] border border-white/[0.1] bg-[#0D0E10] px-3 py-2 text-sm text-[#F3F4F6] placeholder:text-[#6E7480] focus:border-[#2E7CF6] focus:outline-none"
             />
           </div>
 
           {mode === 'register' && (
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">
-                <label className="font-mono text-xs uppercase tracking-wider text-slate-400">
+                <label className="text-xs font-medium text-[#A1A7B3]">
                   Main Lane
                 </label>
                 <select
                   value={favoriteLane}
                   onChange={(e) => setFavoriteLane(e.target.value as Lane)}
-                  className="w-full rounded-lg border border-borderline bg-obsidian px-2.5 py-2 text-sm text-white focus:border-blueGlow focus:outline-none"
+                  className="w-full rounded-[4px] border border-white/[0.1] bg-[#0D0E10] px-2.5 py-2 text-sm text-[#F3F4F6] focus:border-[#2E7CF6] focus:outline-none"
                 >
                   {ALL_LANES.map((l) => (
                     <option key={l} value={l}>
@@ -172,13 +170,13 @@ export default function LoginPage() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="font-mono text-xs uppercase tracking-wider text-slate-400">
+                <label className="text-xs font-medium text-[#A1A7B3]">
                   Current Rank
                 </label>
                 <select
                   value={rankTier}
                   onChange={(e) => setRankTier(e.target.value)}
-                  className="w-full rounded-lg border border-borderline bg-obsidian px-2.5 py-2 text-sm text-white focus:border-blueGlow focus:outline-none"
+                  className="w-full rounded-[4px] border border-white/[0.1] bg-[#0D0E10] px-2.5 py-2 text-sm text-[#F3F4F6] focus:border-[#2E7CF6] focus:outline-none"
                 >
                   {RANK_OPTIONS.map((r) => (
                     <option key={r} value={r}>
@@ -193,7 +191,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-xl bg-gradient-to-r from-blueTeam to-sky-500 py-2.5 font-display text-base font-bold uppercase tracking-wider text-white transition hover:brightness-110 disabled:opacity-60"
+            className="w-full rounded-[4px] bg-[#2E7CF6] py-2.5 font-display text-base font-bold uppercase tracking-wider text-white transition-transform duration-150 hover:bg-[#3B87FF] active:scale-[0.98] disabled:opacity-60"
           >
             {submitting
               ? 'Authenticating...'

@@ -2,12 +2,10 @@
 
 import { META_SNAPSHOT_INFO, type AuthUser } from '@draft-arena/shared';
 import {
-  Activity,
   BookOpen,
   LayoutDashboard,
   LogIn,
   LogOut,
-  Swords,
   User,
 } from 'lucide-react';
 import Link from 'next/link';
@@ -72,76 +70,119 @@ export function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-borderline bg-obsidian/90 backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between px-4 sm:px-6">
-        <div className="flex items-center gap-6">
-          <Link href="/" className="flex items-center gap-2.5 group">
-            <div className="flex h-8 w-8 items-center justify-center rounded-md border border-blueGlow/40 bg-gradient-to-br from-blueTeam/30 to-redTeam/30 text-goldAccent shadow-sm shadow-blueTeam/20 transition group-hover:border-goldAccent/60">
-              <Swords className="h-4 w-4" />
-            </div>
-            <div className="leading-none">
-              <span className="font-display text-xl font-bold tracking-wider text-white">
-                DRAFT<span className="text-blueGlow">ARENA</span>
+    <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#14161A]/95 backdrop-blur-sm">
+      <div className="mx-auto flex h-[52px] max-w-[1440px] items-center justify-between px-4 sm:px-6">
+        <div className="flex h-full items-center gap-6">
+          <Link href="/" className="group flex items-center gap-2.5">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              className="h-6 w-6 shrink-0"
+              fill="none"
+            >
+              <polygon
+                points="2,4 11,4 9,20 2,20"
+                fill="#2E7CF6"
+              />
+              <polygon
+                points="15,4 22,4 22,20 13,20"
+                fill="#E5484D"
+              />
+              <rect x="11.2" y="2" width="1.6" height="20" fill="#E5A93C" />
+            </svg>
+            <div className="flex items-baseline gap-2 leading-none">
+              <span className="font-display text-xl font-bold tracking-[0.04em] text-[#F3F4F6]">
+                DRAFTARENA
               </span>
-              <span className="ml-2 hidden rounded border border-goldAccent/30 bg-goldAccent/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-goldAccent sm:inline-block">
-                Patch {patchVersion} • Glory
+              <span className="hidden font-mono text-[11px] font-medium text-[#A1A7B3] tabular-nums sm:inline">
+                v{patchVersion}
               </span>
             </div>
           </Link>
 
-          <nav className="flex items-center gap-1">
+          <nav className="flex h-full items-center gap-1">
             <Link
               href="/"
-              className={`rounded-md px-3 py-1.5 text-sm font-medium transition ${
+              className={`relative flex h-full items-center px-3 text-sm font-medium transition-colors duration-150 ${
                 pathname === '/'
-                  ? 'bg-elevated text-white border border-borderline'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'text-[#F3F4F6]'
+                  : 'text-[#A1A7B3] hover:text-[#F3F4F6]'
               }`}
             >
               Arena Lobby
+              {pathname === '/' && (
+                <span className="absolute bottom-0 left-3 right-3 h-[2px] bg-[#E5A93C]" />
+              )}
             </Link>
             <Link
               href="/heroes"
-              className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition ${
+              className={`relative flex h-full items-center gap-1.5 px-3 text-sm font-medium transition-colors duration-150 ${
                 pathname.startsWith('/heroes')
-                  ? 'bg-elevated text-white border border-borderline'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'text-[#F3F4F6]'
+                  : 'text-[#A1A7B3] hover:text-[#F3F4F6]'
               }`}
             >
               <BookOpen className="h-3.5 w-3.5" />
               Heroes Meta
+              {pathname.startsWith('/heroes') && (
+                <span className="absolute bottom-0 left-3 right-3 h-[2px] bg-[#E5A93C]" />
+              )}
             </Link>
             {user && (
               <Link
                 href="/dashboard"
-                className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition ${
+                className={`relative flex h-full items-center gap-1.5 px-3 text-sm font-medium transition-colors duration-150 ${
                   pathname.startsWith('/dashboard')
-                    ? 'bg-elevated text-white border border-borderline'
-                    : 'text-slate-400 hover:text-white'
+                    ? 'text-[#F3F4F6]'
+                    : 'text-[#A1A7B3] hover:text-[#F3F4F6]'
                 }`}
               >
-                <LayoutDashboard className="h-3.5 w-3.5 text-blueGlow" />
+                <LayoutDashboard className="h-3.5 w-3.5" />
                 Dashboard
+                {pathname.startsWith('/dashboard') && (
+                  <span className="absolute bottom-0 left-3 right-3 h-[2px] bg-[#E5A93C]" />
+                )}
               </Link>
             )}
           </nav>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-3">
+          <div className="hidden items-center gap-2 font-mono text-[11px] text-[#A1A7B3] md:flex">
+            <span
+              className={`h-1.5 w-1.5 rounded-full ${
+                serverOnline === null
+                  ? 'bg-[#6E7480] animate-pulse'
+                  : serverOnline
+                    ? 'bg-[#34C77B]'
+                    : 'bg-[#E5484D]'
+              }`}
+            />
+            <span>
+              {serverOnline === null
+                ? 'Connecting...'
+                : serverOnline
+                  ? `Engine Live (${storageMode})`
+                  : 'Server Offline'}
+            </span>
+          </div>
+
+          <span className="hidden h-4 w-px bg-white/[0.08] md:inline-block" />
+
           {user ? (
             <div className="flex items-center gap-2">
               <Link
                 href="/dashboard"
-                className="hidden items-center gap-1.5 rounded-lg border border-blueGlow/30 bg-blueTeam/10 px-2.5 py-1 text-xs font-semibold text-blueGlow hover:bg-blueTeam/20 sm:inline-flex"
+                className="hidden items-center gap-1.5 rounded-[4px] border border-white/[0.08] bg-[#1B1E24] px-2.5 py-1 text-xs font-medium text-[#F3F4F6] transition-colors duration-150 hover:border-white/[0.16] sm:inline-flex"
               >
-                <User className="h-3.5 w-3.5" />
+                <User className="h-3.5 w-3.5 text-[#7BB2FF]" />
                 {user.username}
               </Link>
               <button
                 type="button"
                 onClick={() => void handleLogout()}
                 title="Sign out"
-                className="inline-flex items-center gap-1 rounded-lg border border-borderline bg-surface px-2.5 py-1 text-xs font-medium text-slate-300 hover:border-slate-500 hover:text-white"
+                className="inline-flex items-center gap-1 rounded-[4px] border border-white/[0.08] bg-transparent px-2.5 py-1 text-xs font-medium text-[#A1A7B3] transition-transform duration-150 hover:border-white/[0.16] hover:text-[#F3F4F6] active:scale-[0.98]"
               >
                 <LogOut className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">Logout</span>
@@ -150,31 +191,12 @@ export function Navbar() {
           ) : (
             <Link
               href="/login"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-borderline bg-elevated px-3 py-1 text-xs font-semibold text-white transition hover:border-blueGlow/50"
+              className="inline-flex items-center gap-1.5 rounded-[4px] border border-white/[0.12] bg-[#1B1E24] px-3 py-1 text-xs font-semibold text-[#F3F4F6] transition-colors duration-150 hover:border-[#E5A93C]/60 active:scale-[0.98]"
             >
-              <LogIn className="h-3.5 w-3.5 text-blueGlow" />
+              <LogIn className="h-3.5 w-3.5 text-[#E5A93C]" />
               Login
             </Link>
           )}
-
-          <div className="hidden items-center gap-2 rounded-full border border-borderline bg-surface px-3 py-1 text-xs md:flex">
-            <Activity
-              className={`h-3.5 w-3.5 ${
-                serverOnline === null
-                  ? 'text-slate-400 animate-pulse'
-                  : serverOnline
-                    ? 'text-emerald-400'
-                    : 'text-red-400'
-              }`}
-            />
-            <span className="font-mono text-[11px] text-slate-300">
-              {serverOnline === null
-                ? 'Connecting...'
-                : serverOnline
-                  ? `Engine Live (${storageMode})`
-                  : 'Server Offline'}
-            </span>
-          </div>
         </div>
       </div>
     </header>

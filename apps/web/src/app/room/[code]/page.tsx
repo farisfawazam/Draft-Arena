@@ -298,7 +298,7 @@ function LiveDraftArenaInner() {
 
   if (loading) {
     return (
-      <div className="esports-panel rounded-2xl p-12 text-center text-slate-300">
+      <div className="rounded-[6px] border border-white/[0.08] bg-[#14161A] p-12 text-center text-[#A1A7B3]">
         Connecting to Draft Arena #{code}...
       </div>
     );
@@ -306,16 +306,16 @@ function LiveDraftArenaInner() {
 
   if (!room || !activeReport) {
     return (
-      <div className="esports-panel mx-auto max-w-lg rounded-2xl p-8 text-center space-y-4">
-        <h1 className="font-display text-2xl font-bold text-white">
+      <div className="mx-auto max-w-lg space-y-4 rounded-[6px] border border-white/[0.08] bg-[#14161A] p-8 text-center">
+        <h1 className="font-display text-2xl font-bold text-[#F3F4F6]">
           Room Not Found
         </h1>
-        <p className="text-sm text-slate-400">
+        <p className="text-sm text-[#A1A7B3]">
           {error ?? `Draft room #${code} does not exist or has expired.`}
         </p>
         <Link
           href="/"
-          className="inline-flex items-center rounded-lg bg-blueTeam px-4 py-2 text-sm font-semibold text-white"
+          className="inline-flex items-center rounded-[4px] bg-[#2E7CF6] px-4 py-2 text-sm font-semibold text-white transition-transform duration-150 hover:bg-[#3B87FF] active:scale-[0.98]"
         >
           Return to Lobby
         </Link>
@@ -340,19 +340,19 @@ function LiveDraftArenaInner() {
   const selectedHero = getHeroById(selectedHeroId);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       {/* In-Game MLBB Broadcast Header + Ban Stage */}
-      <section className="esports-panel rounded-2xl p-4 space-y-3">
+      <section className="overflow-hidden rounded-[6px] border border-white/[0.08] bg-[#14161A]">
         {/* Utility Row */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-borderline pb-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] px-4 py-2.5">
           <div className="flex items-center gap-2">
-            <span className="rounded-md border border-borderline bg-obsidian px-2.5 py-1 font-mono text-xs font-bold tracking-wider text-goldAccent">
+            <span className="rounded-[3px] border border-white/[0.1] bg-[#0D0E10] px-2 py-0.5 font-mono text-xs font-bold tracking-wider text-[#E5A93C] tabular-nums">
               #{room.code}
             </span>
-            <span className="rounded-md border border-borderline bg-obsidian px-2.5 py-1 font-mono text-[11px] uppercase text-slate-300">
+            <span className="rounded-[3px] border border-white/[0.08] bg-[#0D0E10] px-2 py-0.5 font-mono text-[11px] uppercase text-[#A1A7B3]">
               {room.mode === 'tournament_10ban' ? 'MPL 10-BAN' : 'RANKED 6-BAN'}
             </span>
-            <span className="rounded-md border border-blueGlow/30 bg-blueTeam/10 px-2.5 py-1 font-mono text-[11px] uppercase text-blueGlow">
+            <span className="rounded-[3px] border border-[#2E7CF6]/30 bg-[#2E7CF6]/10 px-2 py-0.5 font-mono text-[11px] uppercase text-[#7BB2FF]">
               Role: {role}
             </span>
           </div>
@@ -362,38 +362,38 @@ function LiveDraftArenaInner() {
               type="button"
               onClick={toggleMute}
               title={muted ? 'Unmute SFX' : 'Mute SFX'}
-              className="inline-flex items-center gap-1 rounded-md border border-borderline bg-obsidian px-2.5 py-1 font-mono text-xs text-slate-300 hover:border-slate-500"
+              className="inline-flex items-center gap-1 rounded-[4px] border border-white/[0.08] bg-[#0D0E10] px-2.5 py-1 font-mono text-xs text-[#A1A7B3] transition-colors duration-150 hover:border-white/[0.2] active:scale-[0.98]"
             >
               {muted ? (
-                <VolumeX className="h-3.5 w-3.5 text-slate-500" />
+                <VolumeX className="h-3.5 w-3.5 text-[#6E7480]" />
               ) : (
-                <Volume2 className="h-3.5 w-3.5 text-goldAccent" />
+                <Volume2 className="h-3.5 w-3.5 text-[#E5A93C]" />
               )}
             </button>
-            <span className="inline-flex items-center gap-1.5 rounded-md border border-borderline bg-obsidian px-2.5 py-1 font-mono text-xs text-slate-300">
-              <Eye className="h-3.5 w-3.5 text-slate-400" />
+            <span className="inline-flex items-center gap-1.5 rounded-[4px] border border-white/[0.08] bg-[#0D0E10] px-2.5 py-1 font-mono text-xs text-[#A1A7B3] tabular-nums">
+              <Eye className="h-3.5 w-3.5 text-[#6E7480]" />
               {spectatorCount}
             </span>
             <button
               type="button"
               onClick={() => setShareOpen((v) => !v)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-borderline bg-elevated px-3 py-1.5 text-xs font-semibold text-white hover:border-slate-500"
+              className="inline-flex items-center gap-1.5 rounded-[4px] border border-white/[0.12] bg-[#1B1E24] px-3 py-1 text-xs font-semibold text-[#F3F4F6] transition-colors duration-150 hover:border-white/[0.24] active:scale-[0.98]"
             >
-              <Share2 className="h-3.5 w-3.5 text-blueGlow" />
+              <Share2 className="h-3.5 w-3.5 text-[#7BB2FF]" />
               Share Links
             </button>
           </div>
         </div>
 
         {/* 3-Zone MLBB Ban & Turn Stage */}
-        <div className="grid grid-cols-1 items-center gap-3 lg:grid-cols-12">
+        <div className="grid grid-cols-1 items-center gap-4 px-4 py-3.5 lg:grid-cols-12">
           {/* Blue Bans */}
           <div className="flex flex-col gap-1.5 lg:col-span-4">
             <div className="flex items-center justify-between">
-              <span className="font-display text-sm font-bold uppercase tracking-wider text-blueGlow">
+              <span className="font-display text-sm font-bold uppercase tracking-wider text-[#7BB2FF]">
                 {room.blueTeamName} Bans
               </span>
-              <span className="font-mono text-[10px] text-slate-500">
+              <span className="font-mono text-[11px] text-[#6E7480] tabular-nums">
                 {room.blueBans.filter(Boolean).length}/{room.blueBans.length}
               </span>
             </div>
@@ -413,20 +413,20 @@ function LiveDraftArenaInner() {
                   <div
                     key={`top-blue-ban-${idx}`}
                     title={hero ? `Banned: ${hero.name}` : `Blue Ban ${idx + 1}`}
-                    className={`flex h-11 w-11 items-center justify-center rounded-lg border transition ${
+                    className={`flex h-11 w-11 items-center justify-center rounded-[4px] border transition-colors duration-150 ${
                       isActiveBan
-                        ? 'border-goldAccent bg-goldAccent/15 ring-1 ring-goldAccent/60 animate-pulse'
-                        : 'border-borderline bg-obsidian/80'
+                        ? 'border-[#E5A93C] bg-[#E5A93C]/12 ring-1 ring-[#E5A93C]/60'
+                        : 'border-white/[0.08] bg-[#0D0E10]'
                     }`}
                   >
                     {hero ? (
                       <HeroBadge hero={hero} size="sm" banned priority />
                     ) : ghost ? (
-                      <div className="opacity-70">
+                      <div className="opacity-75">
                         <HeroBadge hero={ghost} size="sm" priority />
                       </div>
                     ) : (
-                      <Ban className="h-3.5 w-3.5 text-slate-600" />
+                      <Ban className="h-3.5 w-3.5 text-[#6E7480]/70" />
                     )}
                   </div>
                 );
@@ -434,52 +434,58 @@ function LiveDraftArenaInner() {
             </div>
           </div>
 
-          {/* Center Hexagonal Timer & Turn Direction */}
+          {/* Center Countdown Plate & Phase Readout */}
           <div className="flex flex-col items-center justify-center gap-1.5 lg:col-span-4">
             {room.status === 'active' && currentStep ? (
               <div className="flex items-center gap-3">
                 <span
                   className={`font-display text-sm font-bold uppercase tracking-wider ${
-                    currentStep.side === 'blue' ? 'text-blueGlow' : 'text-slate-600'
+                    currentStep.side === 'blue'
+                      ? 'text-[#7BB2FF]'
+                      : 'text-[#6E7480]'
                   }`}
                 >
-                  ◄ BLUE
+                  BLUE
                 </span>
                 <div
-                  className={`min-w-[74px] rounded-xl border-2 px-3.5 py-1 text-center font-mono text-2xl font-bold shadow-lg ${
+                  className={`min-w-[78px] rounded-[4px] border-2 px-3.5 py-0.5 text-center font-mono text-2xl font-bold tabular-nums ${
                     secondsLeft <= 7
-                      ? 'border-red-500 bg-red-500/20 text-red-300 animate-pulse'
-                      : 'border-goldAccent bg-obsidian text-goldAccent'
+                      ? 'border-[#E5484D] bg-[#E5484D]/15 text-[#FF8A8E]'
+                      : 'border-[#E5A93C] bg-[#0D0E10] text-[#E5A93C]'
                   }`}
                 >
                   {secondsLeft}s
                 </div>
                 <span
                   className={`font-display text-sm font-bold uppercase tracking-wider ${
-                    currentStep.side === 'red' ? 'text-redGlow' : 'text-slate-600'
+                    currentStep.side === 'red'
+                      ? 'text-[#FF8A8E]'
+                      : 'text-[#6E7480]'
                   }`}
                 >
-                  RED ►
+                  RED
                 </span>
               </div>
             ) : room.status === 'waiting' ? (
-              <span className="font-display text-lg font-bold uppercase tracking-wider text-goldAccent">
+              <span className="font-display text-lg font-bold uppercase tracking-wider text-[#E5A93C]">
                 Waiting for Start
               </span>
             ) : (
-              <span className="font-display text-lg font-bold uppercase tracking-wider text-emerald-400">
+              <span className="font-display text-lg font-bold uppercase tracking-wider text-[#34C77B]">
                 Draft Completed
               </span>
             )}
 
             {room.status === 'active' && currentStep && (
               <div className="flex items-center gap-2">
-                <span className="rounded bg-elevated px-2 py-0.5 font-mono text-[11px] font-semibold text-slate-200">
+                <span className="rounded-[2px] bg-[#1B1E24] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#F3F4F6]">
                   {currentStep.phaseLabel}
                 </span>
                 <span
                   className={`font-display text-xs font-bold uppercase tracking-wider ${
-                    currentStep.side === 'blue' ? 'text-blueGlow' : 'text-redGlow'
+                    currentStep.side === 'blue'
+                      ? 'text-[#7BB2FF]'
+                      : 'text-[#FF8A8E]'
                   }`}
                 >
                   {currentStep.side === 'blue'
@@ -494,10 +500,10 @@ function LiveDraftArenaInner() {
           {/* Red Bans */}
           <div className="flex flex-col gap-1.5 lg:col-span-4 lg:items-end">
             <div className="flex w-full items-center justify-between lg:flex-row-reverse">
-              <span className="font-display text-sm font-bold uppercase tracking-wider text-redGlow">
+              <span className="font-display text-sm font-bold uppercase tracking-wider text-[#FF8A8E]">
                 {room.redTeamName} Bans
               </span>
-              <span className="font-mono text-[10px] text-slate-500">
+              <span className="font-mono text-[11px] text-[#6E7480] tabular-nums">
                 {room.redBans.filter(Boolean).length}/{room.redBans.length}
               </span>
             </div>
@@ -517,20 +523,20 @@ function LiveDraftArenaInner() {
                   <div
                     key={`top-red-ban-${idx}`}
                     title={hero ? `Banned: ${hero.name}` : `Red Ban ${idx + 1}`}
-                    className={`flex h-11 w-11 items-center justify-center rounded-lg border transition ${
+                    className={`flex h-11 w-11 items-center justify-center rounded-[4px] border transition-colors duration-150 ${
                       isActiveBan
-                        ? 'border-goldAccent bg-goldAccent/15 ring-1 ring-goldAccent/60 animate-pulse'
-                        : 'border-borderline bg-obsidian/80'
+                        ? 'border-[#E5A93C] bg-[#E5A93C]/12 ring-1 ring-[#E5A93C]/60'
+                        : 'border-white/[0.08] bg-[#0D0E10]'
                     }`}
                   >
                     {hero ? (
                       <HeroBadge hero={hero} size="sm" banned priority />
                     ) : ghost ? (
-                      <div className="opacity-70">
+                      <div className="opacity-75">
                         <HeroBadge hero={ghost} size="sm" priority />
                       </div>
                     ) : (
-                      <Ban className="h-3.5 w-3.5 text-slate-600" />
+                      <Ban className="h-3.5 w-3.5 text-[#6E7480]/70" />
                     )}
                   </div>
                 );
@@ -541,10 +547,10 @@ function LiveDraftArenaInner() {
 
         {/* Countdown Progress Bar */}
         {room.status === 'active' && (
-          <div className="h-1.5 w-full overflow-hidden rounded-full bg-obsidian">
+          <div className="h-[3px] w-full bg-[#0D0E10]">
             <div
               className={`h-full transition-all duration-150 ${
-                currentStep?.side === 'blue' ? 'bg-blueGlow' : 'bg-redGlow'
+                currentStep?.side === 'blue' ? 'bg-[#2E7CF6]' : 'bg-[#E5484D]'
               }`}
               style={{ width: `${timerPct}%` }}
             />
@@ -553,12 +559,12 @@ function LiveDraftArenaInner() {
 
         {/* Share Links Drawer */}
         {shareOpen && (
-          <div className="grid grid-cols-1 gap-2 rounded-xl border border-borderline bg-obsidian/90 p-3 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-2 border-t border-white/[0.08] bg-[#0D0E10] p-3 sm:grid-cols-3">
             {blueLink && (
               <button
                 type="button"
                 onClick={() => void copyLink('blue', blueLink)}
-                className="flex items-center justify-between rounded-lg border border-blueTeam/40 bg-blueTeam/10 px-3 py-2 text-xs text-blueGlow hover:bg-blueTeam/20"
+                className="flex items-center justify-between rounded-[4px] border border-[#2E7CF6]/40 bg-[#2E7CF6]/10 px-3 py-2 text-xs text-[#7BB2FF] transition-colors duration-150 hover:bg-[#2E7CF6]/20 active:scale-[0.98]"
               >
                 <span>Copy Blue Captain Link</span>
                 {copiedKey === 'blue' ? (
@@ -572,7 +578,7 @@ function LiveDraftArenaInner() {
               <button
                 type="button"
                 onClick={() => void copyLink('red', redLink)}
-                className="flex items-center justify-between rounded-lg border border-redTeam/40 bg-redTeam/10 px-3 py-2 text-xs text-redGlow hover:bg-redTeam/20"
+                className="flex items-center justify-between rounded-[4px] border border-[#E5484D]/40 bg-[#E5484D]/10 px-3 py-2 text-xs text-[#FF8A8E] transition-colors duration-150 hover:bg-[#E5484D]/20 active:scale-[0.98]"
               >
                 <span>Copy Red Captain Link</span>
                 {copiedKey === 'red' ? (
@@ -585,11 +591,11 @@ function LiveDraftArenaInner() {
             <button
               type="button"
               onClick={() => void copyLink('spec', spectatorLink)}
-              className="flex items-center justify-between rounded-lg border border-borderline bg-elevated px-3 py-2 text-xs text-slate-200 hover:border-slate-500"
+              className="flex items-center justify-between rounded-[4px] border border-white/[0.1] bg-[#1B1E24] px-3 py-2 text-xs text-[#F3F4F6] transition-colors duration-150 hover:border-white/[0.2] active:scale-[0.98]"
             >
               <span>Copy Spectator Link</span>
               {copiedKey === 'spec' ? (
-                <Check className="h-3.5 w-3.5 text-emerald-400" />
+                <Check className="h-3.5 w-3.5 text-[#34C77B]" />
               ) : (
                 <Copy className="h-3.5 w-3.5" />
               )}
@@ -598,7 +604,7 @@ function LiveDraftArenaInner() {
         )}
 
         {error && (
-          <div className="rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs text-red-300">
+          <div className="border-t border-[#E5484D]/30 bg-[#E5484D]/10 px-4 py-2 text-xs text-[#FF8A8E]">
             {error}
           </div>
         )}
@@ -606,16 +612,16 @@ function LiveDraftArenaInner() {
 
       {/* Ready-Up or Completed Banner */}
       {room.status === 'waiting' && (
-        <div className="esports-panel flex flex-col items-center justify-between gap-4 rounded-xl border-goldAccent/40 bg-goldAccent/5 p-4 sm:flex-row">
+        <div className="flex flex-col items-center justify-between gap-4 rounded-[6px] border border-[#E5A93C]/40 bg-[#14161A] px-5 py-4 sm:flex-row">
           <div className="space-y-1">
-            <h3 className="font-display text-lg font-bold uppercase text-white">
+            <h3 className="font-display text-lg font-bold uppercase text-[#F3F4F6]">
               {room.controlMode === 'bot'
                 ? `Ready to Face DraftBot (${room.botDifficulty === 'normal' ? 'Normal' : 'Pro'})`
                 : room.controlMode === 'solo'
                   ? 'Solo Sandbox Ready to Launch'
                   : 'Waiting for Both Captains to Ready Up'}
             </h3>
-            <p className="text-xs text-slate-300">
+            <p className="text-xs text-[#A1A7B3]">
               {room.controlMode === 'bot'
                 ? 'You play against the AI DraftBot which bans S+ threats and counter-picks automatically.'
                 : room.controlMode === 'solo'
@@ -632,7 +638,7 @@ function LiveDraftArenaInner() {
                 (role === 'blue' && room.blueReady) ||
                 (role === 'red' && room.redReady)
               }
-              className="inline-flex items-center gap-2 rounded-xl bg-goldAccent px-5 py-2.5 font-display text-base font-bold uppercase tracking-wider text-obsidian transition hover:brightness-110 disabled:opacity-50"
+              className="inline-flex shrink-0 items-center gap-2 rounded-[4px] bg-[#E5A93C] px-5 py-2 font-display text-base font-bold uppercase tracking-wider text-[#0D0E10] transition-transform duration-150 hover:bg-[#EEB64E] active:scale-[0.98] disabled:opacity-50"
             >
               {room.controlMode === 'solo' || room.controlMode === 'bot' ? (
                 <>
@@ -655,20 +661,19 @@ function LiveDraftArenaInner() {
       )}
 
       {room.status === 'completed' && (
-        <div className="esports-panel flex flex-col items-center justify-between gap-4 rounded-xl border-emerald-500/40 bg-emerald-500/10 p-4 sm:flex-row">
+        <div className="flex flex-col items-center justify-between gap-4 rounded-[6px] border border-[#34C77B]/40 bg-[#14161A] px-5 py-4 sm:flex-row">
           <div>
-            <h3 className="font-display text-xl font-bold uppercase text-emerald-300">
+            <h3 className="font-display text-xl font-bold uppercase text-[#34C77B]">
               Draft Locked & Saved
             </h3>
-            <p className="text-xs text-slate-300">
-              Review the full counter breakdown below or share the permanent
-              match summary link.
+            <p className="text-xs text-[#A1A7B3]">
+              Review the full counter breakdown below or open the permanent match report.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <Link
               href={`/draft/${room.code}`}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 px-4 py-2 font-display text-sm font-bold uppercase tracking-wider text-obsidian hover:brightness-110"
+              className="inline-flex items-center gap-1.5 rounded-[4px] bg-[#34C77B] px-4 py-2 font-display text-sm font-bold uppercase tracking-wider text-[#0D0E10] transition-transform duration-150 hover:brightness-105 active:scale-[0.98]"
             >
               <ExternalLink className="h-4 w-4" />
               View Shareable Draft Summary
@@ -677,7 +682,7 @@ function LiveDraftArenaInner() {
               <button
                 type="button"
                 onClick={handleRematch}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-borderline bg-elevated px-4 py-2 font-display text-sm font-bold uppercase tracking-wider text-white hover:border-slate-500"
+                className="inline-flex items-center gap-1.5 rounded-[4px] border border-white/[0.12] bg-[#1B1E24] px-4 py-2 font-display text-sm font-bold uppercase tracking-wider text-[#F3F4F6] transition-colors duration-150 hover:border-white/[0.24] active:scale-[0.98]"
               >
                 <RotateCcw className="h-4 w-4" />
                 Rematch
@@ -706,7 +711,7 @@ function LiveDraftArenaInner() {
         </div>
 
         {/* Center Hero Pool */}
-        <div className="esports-panel flex flex-col gap-3 rounded-xl p-4 xl:col-span-6">
+        <div className="flex flex-col gap-3 rounded-[6px] border border-white/[0.08] bg-[#14161A] p-4 xl:col-span-6">
           {/* Smart Recommendation Strip */}
           {room.status === 'active' && currentStep && (
             <RecommendationStrip
@@ -720,16 +725,16 @@ function LiveDraftArenaInner() {
           )}
 
           {/* Filters */}
-          <div className="flex flex-col gap-2.5 border-b border-borderline pb-3">
+          <div className="flex flex-col gap-2 border-b border-white/[0.08] pb-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="relative flex-1 min-w-[180px]">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <div className="relative min-w-[180px] flex-1">
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6E7480]" />
                 <input
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search hero..."
-                  className="w-full rounded-lg border border-borderline bg-obsidian py-1.5 pl-9 pr-3 text-sm text-white focus:border-blueGlow focus:outline-none"
+                  className="w-full rounded-[4px] border border-white/[0.1] bg-[#0D0E10] py-1.5 pl-9 pr-3 text-sm text-[#F3F4F6] placeholder:text-[#6E7480] focus:border-[#2E7CF6] focus:outline-none"
                 />
               </div>
 
@@ -739,10 +744,10 @@ function LiveDraftArenaInner() {
                     key={l}
                     type="button"
                     onClick={() => setLaneFilter(l)}
-                    className={`rounded px-2 py-1 font-mono text-[11px] transition ${
+                    className={`rounded-[3px] px-2.5 py-1 text-xs font-medium transition-colors duration-150 ${
                       laneFilter === l
-                        ? 'bg-blueTeam text-white'
-                        : 'bg-obsidian text-slate-400 hover:text-white'
+                        ? 'bg-[#2E7CF6] text-white'
+                        : 'bg-[#0D0E10] text-[#A1A7B3] hover:text-[#F3F4F6]'
                     }`}
                   >
                     {l}
@@ -758,10 +763,10 @@ function LiveDraftArenaInner() {
                     key={r}
                     type="button"
                     onClick={() => setRoleFilter(r)}
-                    className={`rounded px-2 py-0.5 font-mono text-[10px] transition ${
+                    className={`rounded-[3px] px-2 py-0.5 text-[11px] font-medium transition-colors duration-150 ${
                       roleFilter === r
-                        ? 'border border-goldAccent/50 bg-goldAccent/15 text-goldAccent'
-                        : 'bg-obsidian/70 text-slate-400 hover:text-white'
+                        ? 'border border-[#E5A93C]/60 bg-[#E5A93C]/15 text-[#E5A93C]'
+                        : 'bg-[#0D0E10] text-[#A1A7B3] hover:text-[#F3F4F6]'
                     }`}
                   >
                     {r === 'ALL' ? 'All Roles' : r}
@@ -769,14 +774,14 @@ function LiveDraftArenaInner() {
                 ))}
               </div>
 
-              <div className="flex items-center gap-1 rounded bg-obsidian p-0.5 font-mono text-[10px]">
+              <div className="flex items-center gap-0.5 rounded-[3px] border border-white/[0.08] bg-[#0D0E10] p-0.5 text-[11px] font-medium">
                 <button
                   type="button"
                   onClick={() => setSortBy('meta')}
-                  className={`rounded px-2 py-0.5 transition ${
+                  className={`rounded-[2px] px-2 py-0.5 transition-colors duration-150 ${
                     sortBy === 'meta'
-                      ? 'bg-elevated text-goldAccent'
-                      : 'text-slate-400 hover:text-white'
+                      ? 'bg-[#1B1E24] text-[#E5A93C]'
+                      : 'text-[#A1A7B3] hover:text-[#F3F4F6]'
                   }`}
                 >
                   Meta
@@ -784,10 +789,10 @@ function LiveDraftArenaInner() {
                 <button
                   type="button"
                   onClick={() => setSortBy('name')}
-                  className={`rounded px-2 py-0.5 transition ${
+                  className={`rounded-[2px] px-2 py-0.5 transition-colors duration-150 ${
                     sortBy === 'name'
-                      ? 'bg-elevated text-white'
-                      : 'text-slate-400 hover:text-white'
+                      ? 'bg-[#1B1E24] text-[#F3F4F6]'
+                      : 'text-[#A1A7B3] hover:text-[#F3F4F6]'
                   }`}
                 >
                   A–Z
@@ -797,7 +802,7 @@ function LiveDraftArenaInner() {
           </div>
 
           {/* Hero Grid */}
-          <div className="grid max-h-[420px] grid-cols-4 gap-2 overflow-y-auto pr-1 sm:grid-cols-5 md:grid-cols-6">
+          <div className="grid max-h-[420px] grid-cols-4 gap-1.5 overflow-y-auto pr-1 sm:grid-cols-5 md:grid-cols-6">
             {filteredHeroes.map((hero) => {
               const isUnavailable = unavailableIds.has(hero.id);
               const isSelected = selectedHeroId === hero.id;
@@ -810,14 +815,14 @@ function LiveDraftArenaInner() {
                   type="button"
                   disabled={!canAct || isUnavailable}
                   onClick={() => handleSelectHero(hero.id)}
-                  className={`flex flex-col items-center gap-1.5 rounded-lg border p-2 transition ${
+                  className={`flex flex-col items-center gap-1.5 rounded-[4px] border p-2 transition-colors duration-150 active:scale-[0.98] ${
                     isSelected
-                      ? 'border-goldAccent bg-goldAccent/15'
+                      ? 'border-[#E5A93C] bg-[#E5A93C]/12'
                       : isHoveredByEnemy
-                        ? 'border-sky-400/60 bg-sky-500/10'
+                        ? 'border-[#7BB2FF]/60 bg-[#2E7CF6]/10'
                         : isUnavailable
-                          ? 'border-borderline/40 bg-obsidian/30 cursor-not-allowed'
-                          : 'border-borderline bg-obsidian/70 hover:border-slate-500'
+                          ? 'cursor-not-allowed border-white/[0.04] bg-[#0D0E10]/50'
+                          : 'border-white/[0.08] bg-[#0D0E10] hover:border-white/[0.2]'
                   }`}
                 >
                   <HeroBadge
@@ -827,7 +832,7 @@ function LiveDraftArenaInner() {
                     selected={isSelected}
                     showTier
                   />
-                  <span className="w-full truncate text-center font-display text-xs font-semibold text-slate-200">
+                  <span className="w-full truncate text-center font-display text-xs font-semibold text-[#F3F4F6]">
                     {hero.name}
                   </span>
                 </button>
@@ -836,23 +841,23 @@ function LiveDraftArenaInner() {
           </div>
 
           {/* Lock-In Action Bar */}
-          <div className="mt-auto flex flex-col items-center justify-between gap-3 rounded-xl border border-borderline bg-obsidian/80 p-3 sm:flex-row">
+          <div className="mt-auto flex flex-col items-center justify-between gap-3 rounded-[4px] border border-white/[0.08] bg-[#0D0E10] p-3 sm:flex-row">
             <div className="flex items-center gap-3">
               {selectedHero ? (
                 <>
                   <HeroBadge hero={selectedHero} size="sm" selected priority />
                   <div>
-                    <p className="font-display text-base font-bold text-white">
+                    <p className="font-display text-base font-bold text-[#F3F4F6]">
                       {selectedHero.name}
                     </p>
-                    <p className="text-[11px] text-slate-400">
-                      {selectedHero.lanes.join(' / ')} •{' '}
+                    <p className="text-xs text-[#A1A7B3]">
+                      {selectedHero.lanes.join(' / ')} ·{' '}
                       {selectedHero.primaryRole}
                     </p>
                   </div>
                 </>
               ) : (
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-[#A1A7B3]">
                   {room.status !== 'active'
                     ? 'Draft is not currently active.'
                     : canAct
@@ -869,10 +874,10 @@ function LiveDraftArenaInner() {
               type="button"
               disabled={!canAct || !selectedHeroId}
               onClick={handleLockIn}
-              className={`inline-flex w-full items-center justify-center gap-2 rounded-xl px-6 py-2.5 font-display text-base font-bold uppercase tracking-wider transition sm:w-auto ${
+              className={`inline-flex w-full items-center justify-center gap-2 rounded-[4px] px-6 py-2.5 font-display text-base font-bold uppercase tracking-wider transition-transform duration-150 active:scale-[0.98] sm:w-auto ${
                 currentStep?.type === 'ban'
-                  ? 'bg-redTeam text-white hover:brightness-110 disabled:bg-slate-800 disabled:text-slate-500'
-                  : 'bg-goldAccent text-obsidian hover:brightness-110 disabled:bg-slate-800 disabled:text-slate-500'
+                  ? 'bg-[#E5484D] text-white hover:bg-[#EE565B] disabled:bg-[#1B1E24] disabled:text-[#6E7480]'
+                  : 'bg-[#E5A93C] text-[#0D0E10] hover:bg-[#EEB64E] disabled:bg-[#1B1E24] disabled:text-[#6E7480]'
               }`}
             >
               {currentStep?.type === 'ban' ? (
@@ -912,32 +917,32 @@ function LiveDraftArenaInner() {
 
       {/* Action Timeline Log */}
       {room.actions.length > 0 && (
-        <section className="esports-panel rounded-xl p-4">
-          <div className="mb-2.5 flex items-center gap-2 font-display text-sm font-bold uppercase tracking-wider text-slate-300">
-            <Swords className="h-4 w-4 text-blueGlow" />
+        <section className="rounded-[6px] border border-white/[0.08] bg-[#14161A] p-4">
+          <div className="mb-2.5 flex items-center gap-2 font-display text-sm font-bold uppercase tracking-wider text-[#A1A7B3]">
+            <Swords className="h-4 w-4 text-[#7BB2FF]" />
             Draft Action Timeline
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-1.5">
             {room.actions.map((act) => {
               const hero = getHeroById(act.heroId);
               return (
                 <div
                   key={act.stepIndex}
-                  className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-1 text-xs ${
+                  className={`inline-flex items-center gap-1.5 rounded-[3px] border px-2 py-1 text-xs ${
                     act.side === 'blue'
-                      ? 'border-blueTeam/30 bg-blueTeam/10 text-blueGlow'
-                      : 'border-redTeam/30 bg-redTeam/10 text-redGlow'
+                      ? 'border-[#2E7CF6]/35 bg-[#2E7CF6]/10 text-[#7BB2FF]'
+                      : 'border-[#E5484D]/35 bg-[#E5484D]/10 text-[#FF8A8E]'
                   }`}
                 >
-                  <span className="font-mono text-[10px] opacity-75">
+                  <span className="font-mono text-[10px] tabular-nums opacity-80">
                     #{act.stepIndex + 1}
                   </span>
-                  <span className="font-semibold uppercase">{act.type}:</span>
-                  <span className="text-white">
+                  <span className="font-semibold uppercase">{act.type}</span>
+                  <span className="text-[#F3F4F6]">
                     {hero ? hero.name : 'Skipped'}
                   </span>
                   {act.isAuto && (
-                    <span className="font-mono text-[9px] text-goldAccent">
+                    <span className="font-mono text-[9px] text-[#E5A93C]">
                       (AUTO)
                     </span>
                   )}
@@ -955,7 +960,7 @@ export default function LiveDraftRoomPage() {
   return (
     <Suspense
       fallback={
-        <div className="esports-panel rounded-2xl p-12 text-center text-slate-300">
+        <div className="rounded-[6px] border border-white/[0.08] bg-[#14161A] p-12 text-center text-[#A1A7B3]">
           Loading Draft Arena...
         </div>
       }

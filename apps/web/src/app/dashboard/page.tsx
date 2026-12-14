@@ -6,16 +6,7 @@ import {
   type DraftRoomState,
   type UserDashboardStats,
 } from '@draft-arena/shared';
-import {
-  Award,
-  BarChart3,
-  CheckCircle2,
-  ExternalLink,
-  Plus,
-  Swords,
-  Trash2,
-  User,
-} from 'lucide-react';
+import { ExternalLink, Plus, Trash2, User } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
@@ -64,7 +55,7 @@ export default function DashboardPage() {
 
   if (loading) {
     return (
-      <div className="esports-panel rounded-2xl p-12 text-center text-slate-300">
+      <div className="rounded-[6px] border border-white/[0.08] bg-[#14161A] p-12 text-center text-[#A1A7B3]">
         Loading Captain Dashboard...
       </div>
     );
@@ -77,108 +68,97 @@ export default function DashboardPage() {
     : undefined;
 
   return (
-    <div className="space-y-6">
-      {/* Captain Profile Banner */}
-      <section className="esports-panel flex flex-col justify-between gap-4 rounded-2xl p-6 sm:flex-row sm:items-center">
-        <div className="flex items-center gap-4">
-          <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-blueGlow/40 bg-blueTeam/15 text-blueGlow">
-            <User className="h-7 w-7" />
-          </div>
-          <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <h1 className="font-display text-3xl font-bold uppercase tracking-wide text-white">
-                {user.username}
-              </h1>
-              <span className="rounded border border-goldAccent/40 bg-goldAccent/15 px-2 py-0.5 font-mono text-xs font-semibold text-goldAccent">
-                {user.rankTier}
-              </span>
-              <span className="rounded border border-blueGlow/40 bg-blueTeam/15 px-2 py-0.5 font-mono text-xs text-blueGlow">
-                Main: {user.favoriteLane}
-              </span>
+    <div className="space-y-5">
+      {/* Unified Captain Dossier + Attached 4-Col Telemetry Rail */}
+      <section className="overflow-hidden rounded-[6px] border border-white/[0.08] bg-[#14161A] divide-y divide-white/[0.08]">
+        <div className="flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center">
+          <div className="flex items-center gap-4">
+            <div className="flex h-12 w-12 items-center justify-center rounded-[4px] border border-[#2E7CF6]/40 bg-[#2E7CF6]/12 text-[#7BB2FF]">
+              <User className="h-6 w-6" />
             </div>
-            <p className="text-xs text-slate-400">{user.email}</p>
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <h1 className="font-display text-3xl font-extrabold uppercase tracking-wide text-[#F3F4F6]">
+                  {user.username}
+                </h1>
+                <span className="rounded-[3px] border border-[#E5A93C]/40 bg-[#E5A93C]/12 px-2 py-0.5 font-mono text-xs font-semibold text-[#E5A93C]">
+                  {user.rankTier}
+                </span>
+                <span className="rounded-[3px] border border-[#2E7CF6]/40 bg-[#2E7CF6]/12 px-2 py-0.5 font-mono text-xs text-[#7BB2FF]">
+                  Main: {user.favoriteLane}
+                </span>
+              </div>
+              <p className="text-xs text-[#A1A7B3]">{user.email}</p>
+            </div>
           </div>
+
+          <Link
+            href="/"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-[4px] bg-[#2E7CF6] px-5 py-2.5 font-display text-base font-bold uppercase tracking-wider text-white transition-transform duration-150 hover:bg-[#3B87FF] active:scale-[0.98]"
+          >
+            <Plus className="h-4 w-4" />
+            New Draft Room
+          </Link>
         </div>
 
-        <Link
-          href="/"
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blueTeam to-sky-500 px-5 py-2.5 font-display text-base font-bold uppercase tracking-wider text-white hover:brightness-110"
-        >
-          <Plus className="h-4 w-4" />
-          New Draft Room
-        </Link>
+        {/* Hairline-divided Telemetry Rail */}
+        <div className="grid grid-cols-2 divide-x divide-y divide-white/[0.08] bg-[#0D0E10]/50 lg:grid-cols-4 lg:divide-y-0">
+          <div className="p-4">
+            <p className="text-xs font-medium text-[#A1A7B3]">Total Drafts</p>
+            <p className="mt-1 font-display text-3xl font-bold text-[#F3F4F6] tabular-nums">
+              {stats.totalDrafts}
+            </p>
+          </div>
+
+          <div className="p-4">
+            <p className="text-xs font-medium text-[#A1A7B3]">Completed</p>
+            <p className="mt-1 font-display text-3xl font-bold text-[#34C77B] tabular-nums">
+              {stats.completedDrafts}
+            </p>
+          </div>
+
+          <div className="p-4">
+            <p className="text-xs font-medium text-[#A1A7B3]">Avg Draft Edge</p>
+            <p className="mt-1 font-display text-3xl font-bold text-[#E5A93C] tabular-nums">
+              {stats.avgBlueAdvantage >= 0 ? '+' : ''}
+              {stats.avgBlueAdvantage}
+            </p>
+          </div>
+
+          <div className="p-4">
+            <p className="text-xs font-medium text-[#A1A7B3]">Most Picked</p>
+            <p className="mt-1 truncate font-display text-2xl font-bold text-[#F3F4F6]">
+              {topPickedHero ? topPickedHero.name : '—'}
+            </p>
+          </div>
+        </div>
       </section>
 
-      {/* 4 KPI Cards */}
-      <section className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <div className="esports-panel rounded-xl p-4 space-y-1">
-          <div className="flex items-center justify-between text-xs text-slate-400">
-            <span className="font-mono uppercase">Total Drafts</span>
-            <Swords className="h-4 w-4 text-blueGlow" />
-          </div>
-          <p className="font-display text-3xl font-bold text-white">
-            {stats.totalDrafts}
-          </p>
-        </div>
-
-        <div className="esports-panel rounded-xl p-4 space-y-1">
-          <div className="flex items-center justify-between text-xs text-slate-400">
-            <span className="font-mono uppercase">Completed</span>
-            <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-          </div>
-          <p className="font-display text-3xl font-bold text-emerald-300">
-            {stats.completedDrafts}
-          </p>
-        </div>
-
-        <div className="esports-panel rounded-xl p-4 space-y-1">
-          <div className="flex items-center justify-between text-xs text-slate-400">
-            <span className="font-mono uppercase">Avg Draft Edge</span>
-            <BarChart3 className="h-4 w-4 text-goldAccent" />
-          </div>
-          <p className="font-display text-3xl font-bold text-goldAccent">
-            {stats.avgBlueAdvantage >= 0 ? '+' : ''}
-            {stats.avgBlueAdvantage}
-          </p>
-        </div>
-
-        <div className="esports-panel rounded-xl p-4 space-y-1">
-          <div className="flex items-center justify-between text-xs text-slate-400">
-            <span className="font-mono uppercase">Most Picked</span>
-            <Award className="h-4 w-4 text-rose-400" />
-          </div>
-          <p className="truncate font-display text-2xl font-bold text-white">
-            {topPickedHero ? topPickedHero.name : '—'}
-          </p>
-        </div>
-      </section>
-
-      {/* Favorite Picked & Banned Heroes */}
-      <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <div className="esports-panel rounded-2xl p-5 space-y-3">
-          <h2 className="font-display text-lg font-bold uppercase tracking-wider text-blueGlow">
+      {/* Unified 2-Column Hero Pool Ledger */}
+      <section className="grid grid-cols-1 overflow-hidden rounded-[6px] border border-white/[0.08] bg-[#14161A] divide-y divide-white/[0.08] md:grid-cols-2 md:divide-x md:divide-y-0">
+        <div className="space-y-3 p-5">
+          <h2 className="font-display text-lg font-bold uppercase tracking-wider text-[#7BB2FF]">
             Top Picked Heroes in Your Drafts
           </h2>
           {stats.favoritePickedHeroes.length === 0 ? (
-            <p className="text-xs text-slate-400">
-              Complete picks inside a draft room to populate your hero pool
-              stats.
+            <p className="text-xs text-[#A1A7B3]">
+              Complete picks inside a draft room to populate your hero pool stats.
             </p>
           ) : (
-            <div className="flex flex-wrap gap-2.5">
+            <div className="flex flex-wrap gap-2">
               {stats.favoritePickedHeroes.map((item) => {
                 const hero = getHeroById(item.heroId);
                 if (!hero) return null;
                 return (
                   <div
                     key={item.heroId}
-                    className="flex items-center gap-2 rounded-lg border border-borderline bg-obsidian/70 px-2.5 py-1.5"
+                    className="flex items-center gap-2 rounded-[4px] border border-white/[0.08] bg-[#0D0E10] px-2.5 py-1.5"
                   >
                     <HeroBadge hero={hero} size="xs" priority />
-                    <span className="font-display text-sm font-bold text-white">
+                    <span className="font-display text-sm font-bold text-[#F3F4F6]">
                       {hero.name}
                     </span>
-                    <span className="rounded bg-elevated px-1.5 py-0.5 font-mono text-[10px] text-blueGlow">
+                    <span className="rounded-[2px] bg-[#1B1E24] px-1.5 py-0.5 font-mono text-[10px] text-[#7BB2FF] tabular-nums">
                       ×{item.count}
                     </span>
                   </div>
@@ -188,29 +168,29 @@ export default function DashboardPage() {
           )}
         </div>
 
-        <div className="esports-panel rounded-2xl p-5 space-y-3">
-          <h2 className="font-display text-lg font-bold uppercase tracking-wider text-redGlow">
+        <div className="space-y-3 p-5">
+          <h2 className="font-display text-lg font-bold uppercase tracking-wider text-[#FF8A8E]">
             Most Banned Heroes in Your Drafts
           </h2>
           {stats.favoriteBannedHeroes.length === 0 ? (
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-[#A1A7B3]">
               No banned heroes recorded yet.
             </p>
           ) : (
-            <div className="flex flex-wrap gap-2.5">
+            <div className="flex flex-wrap gap-2">
               {stats.favoriteBannedHeroes.map((item) => {
                 const hero = getHeroById(item.heroId);
                 if (!hero) return null;
                 return (
                   <div
                     key={item.heroId}
-                    className="flex items-center gap-2 rounded-lg border border-borderline bg-obsidian/70 px-2.5 py-1.5"
+                    className="flex items-center gap-2 rounded-[4px] border border-white/[0.08] bg-[#0D0E10] px-2.5 py-1.5"
                   >
                     <HeroBadge hero={hero} size="xs" banned priority />
-                    <span className="font-display text-sm font-bold text-white">
+                    <span className="font-display text-sm font-bold text-[#F3F4F6]">
                       {hero.name}
                     </span>
-                    <span className="rounded bg-elevated px-1.5 py-0.5 font-mono text-[10px] text-redGlow">
+                    <span className="rounded-[2px] bg-[#1B1E24] px-1.5 py-0.5 font-mono text-[10px] text-[#FF8A8E] tabular-nums">
                       ×{item.count}
                     </span>
                   </div>
@@ -221,58 +201,58 @@ export default function DashboardPage() {
         </div>
       </section>
 
-      {/* Saved Drafts History */}
-      <section className="esports-panel rounded-2xl p-6 space-y-4">
-        <div className="flex items-center justify-between border-b border-borderline pb-3">
-          <h2 className="font-display text-xl font-bold uppercase tracking-wider text-white">
+      {/* Saved Drafts History Ledger */}
+      <section className="overflow-hidden rounded-[6px] border border-white/[0.08] bg-[#14161A]">
+        <div className="flex items-center justify-between border-b border-white/[0.08] px-5 py-3.5">
+          <h2 className="font-display text-xl font-bold uppercase tracking-wider text-[#F3F4F6]">
             Your Saved Draft History
           </h2>
-          <span className="font-mono text-xs text-slate-400">
+          <span className="font-mono text-xs text-[#A1A7B3] tabular-nums">
             {drafts.length} saved rooms
           </span>
         </div>
 
         {drafts.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-borderline bg-obsidian/40 p-8 text-center text-sm text-slate-400">
+          <div className="p-8 text-center text-sm text-[#A1A7B3]">
             You haven&apos;t created any drafts while signed in yet. Click{' '}
-            <strong>New Draft Room</strong> above to start!
+            <strong className="text-[#F3F4F6]">New Draft Room</strong> above to start.
           </div>
         ) : (
-          <div className="space-y-3">
+          <div className="divide-y divide-white/[0.06]">
             {drafts.map((draft) => (
               <div
                 key={draft.code}
-                className="flex flex-col justify-between gap-3 rounded-xl border border-borderline bg-obsidian/70 p-4 md:flex-row md:items-center"
+                className="flex flex-col justify-between gap-3 px-5 py-3.5 transition-colors duration-150 hover:bg-[#1B1E24] md:flex-row md:items-center"
               >
                 <div className="space-y-2">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded bg-elevated px-2 py-0.5 font-mono text-xs font-bold text-goldAccent">
+                    <span className="rounded-[3px] border border-white/[0.1] bg-[#0D0E10] px-2 py-0.5 font-mono text-xs font-bold text-[#E5A93C] tabular-nums">
                       #{draft.code}
                     </span>
-                    <span className="font-display text-base font-bold text-blueGlow">
+                    <span className="font-display text-base font-bold text-[#7BB2FF]">
                       {draft.blueTeamName}
                     </span>
-                    <span className="text-xs text-slate-500">vs</span>
-                    <span className="font-display text-base font-bold text-redGlow">
+                    <span className="text-xs text-[#6E7480]">vs</span>
+                    <span className="font-display text-base font-bold text-[#FF8A8E]">
                       {draft.redTeamName}
                     </span>
                     <span
-                      className={`rounded px-2 py-0.5 font-mono text-[10px] uppercase ${
+                      className={`rounded-[2px] px-2 py-0.5 font-mono text-[10px] uppercase ${
                         draft.status === 'completed'
-                          ? 'bg-emerald-500/15 text-emerald-300'
-                          : 'bg-amber-500/15 text-amber-300'
+                          ? 'bg-[#34C77B]/15 text-[#34C77B]'
+                          : 'bg-[#E5A93C]/15 text-[#E5A93C]'
                       }`}
                     >
                       {draft.status}
                     </span>
-                    <span className="font-mono text-[10px] uppercase text-slate-400">
-                      {draft.controlMode} •{' '}
+                    <span className="font-mono text-[10px] uppercase text-[#A1A7B3]">
+                      {draft.controlMode}{' '}
                       {draft.mode === 'tournament_10ban' ? '10-BAN' : '6-BAN'}
                     </span>
                   </div>
 
                   <div className="flex flex-wrap items-center gap-3">
-                    <div className="flex -space-x-1">
+                    <div className="flex items-center gap-1">
                       {draft.bluePicks.map((id, i) => {
                         const hero = getHeroById(id);
                         return hero ? (
@@ -280,7 +260,7 @@ export default function DashboardPage() {
                         ) : null;
                       })}
                     </div>
-                    <div className="flex -space-x-1">
+                    <div className="flex items-center gap-1">
                       {draft.redPicks.map((id, i) => {
                         const hero = getHeroById(id);
                         return hero ? (
@@ -294,13 +274,13 @@ export default function DashboardPage() {
                 <div className="flex flex-wrap items-center gap-2">
                   <Link
                     href={`/room/${draft.code}`}
-                    className="inline-flex items-center gap-1 rounded-lg border border-borderline bg-elevated px-3 py-1.5 text-xs font-semibold text-white hover:border-slate-500"
+                    className="inline-flex items-center gap-1 rounded-[4px] border border-white/[0.12] bg-[#0D0E10] px-3 py-1.5 text-xs font-semibold text-[#F3F4F6] transition-colors duration-150 hover:border-white/[0.24]"
                   >
                     Enter Room
                   </Link>
                   <Link
                     href={`/draft/${draft.code}`}
-                    className="inline-flex items-center gap-1 rounded-lg border border-blueGlow/40 bg-blueTeam/15 px-3 py-1.5 text-xs font-semibold text-blueGlow hover:bg-blueTeam/25"
+                    className="inline-flex items-center gap-1 rounded-[4px] border border-[#2E7CF6]/40 bg-[#2E7CF6]/12 px-3 py-1.5 text-xs font-semibold text-[#7BB2FF] transition-colors duration-150 hover:bg-[#2E7CF6]/20"
                   >
                     <ExternalLink className="h-3.5 w-3.5" />
                     Verdict
@@ -309,7 +289,7 @@ export default function DashboardPage() {
                     type="button"
                     disabled={deletingCode === draft.code}
                     onClick={() => void handleDelete(draft.code)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-redTeam/40 bg-redTeam/10 px-2.5 py-1.5 text-xs font-semibold text-redGlow hover:bg-redTeam/20 disabled:opacity-50"
+                    className="inline-flex items-center gap-1 rounded-[4px] border border-[#E5484D]/40 bg-[#E5484D]/10 px-2.5 py-1.5 text-xs font-semibold text-[#FF8A8E] transition-colors duration-150 hover:bg-[#E5484D]/20 active:scale-[0.98] disabled:opacity-50"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                     Delete
