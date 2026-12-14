@@ -1,0 +1,83 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Hero {
+  id            String   @id
+  slug          String   @unique
+  name          String
+  title         String
+  primaryRole   String
+  secondaryRole String?
+  lanes         String[]
+  damageType    String
+  accentColor   String
+  imageUrl      String?
+  meta          Json?
+  stats         Json
+  counters      String[]
+  counteredBy   String[]
+  synergies     String[]
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model User {
+  id           String      @id @default(cuid())
+  username     String      @unique
+  email        String      @unique
+  passwordHash String
+  favoriteLane String      @default("Mid")
+  rankTier     String      @default("Mythical Glory")
+  createdAt    DateTime    @default(now())
+  rooms        DraftRoom[]
+}
+
+model DraftRoom {
+  id               String        @id @default(cuid())
+  code             String        @unique
+  mode             String
+  controlMode      String
+  botSide          String?
+  botDifficulty    String?
+  turnSeconds      Int
+  status           String
+  blueTeamName     String
+  redTeamName      String
+  blueReady        Boolean       @default(false)
+  redReady         Boolean       @default(false)
+  currentStepIndex Int           @default(0)
+  stepDeadlineAt   DateTime?
+  blueBans         Json
+  redBans          Json
+  bluePicks        Json
+  redPicks         Json
+  ownerUserId      String?
+  owner            User?         @relation(fields: [ownerUserId], references: [id], onDelete: SetNull)
+  createdAt        DateTime      @default(now())
+  completedAt      DateTime?
+  actions          DraftAction[]
+
+  @@index([status, createdAt])
+  @@index([ownerUserId, createdAt])
+}
+
+model DraftAction {
+  id        String    @id @default(cuid())
+  roomId    String
+  room      DraftRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  stepIndex Int
+  side      String
+  type      String
+  heroId    String?
+  isAuto    Boolean   @default(false)
+  timestamp DateTime  @default(now())
+
+  @@unique([roomId, stepIndex])
+  @@index([roomId, stepIndex])
+}

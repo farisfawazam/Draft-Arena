@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+.arena-grid-bg {
+  background-color: #090c12;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(37, 99, 235, 0.14), transparent 40%),
+    radial-gradient(circle at 82% 14%, rgba(220, 38, 38, 0.14), transparent 40%),
+    linear-gradient(to right, rgba(30, 41, 59, 0.28) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 41, 59, 0.28) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+}
+
+.esports-panel {
+  background: linear-gradient(180deg, rgba(22, 31, 48, 0.9) 0%, rgba(17, 23, 36, 0.96) 100%);
+  border: 1px solid #1e293b;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090c12;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}

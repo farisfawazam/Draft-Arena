@@ -1,0 +1,23 @@
+{
+  "name": "draft-arena",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Real-time MLBB Draft Pick Simulator & Counter Analyzer",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build:shared": "npm run build -w @draft-arena/shared",
+    "build": "npm run build:shared && npm run build -w @draft-arena/server && npm run build -w @draft-arena/web",
+    "dev": "concurrently -n server,web -c cyan,magenta \"npm run dev -w @draft-arena/server\" \"npm run dev -w @draft-arena/web\"",
+    "sync:heroes": "node scripts/sync-heroes.mjs",
+    "test": "npm run test -w @draft-arena/shared && npm run test -w @draft-arena/server",
+    "test:e2e": "playwright test",
+    "typecheck": "npm run typecheck -w @draft-arena/shared && npm run typecheck -w @draft-arena/server && npm run typecheck -w @draft-arena/web"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "concurrently": "^9.1.2"
+  }
+}

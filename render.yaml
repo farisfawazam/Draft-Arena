@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: draft-arena-server
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build:shared && npm run prisma:generate -w @draft-arena/server && npm run build -w @draft-arena/server
+    startCommand: npx prisma db push --schema=apps/server/prisma/schema.prisma && npm run seed -w @draft-arena/server && npm run start -w @draft-arena/server
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 4000
+      - key: STORAGE_MODE
+        value: prisma
+      - key: AUTO_SYNC_META
+        value: "true"
+      - key: META_SYNC_INTERVAL_MS
+        value: "21600000"
+      - key: CORS_ORIGIN
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true

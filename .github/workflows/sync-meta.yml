@@ -1,0 +1,52 @@
+name: Auto-Sync MLBB Meta
+
+on:
+  schedule:
+    - cron: '0 3 * * 1,4'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync latest MLBB Mythical Glory meta
+        run: npm run sync:heroes
+
+      - name: Check for dataset changes
+        id: diff
+        run: |
+          if git diff --quiet packages/shared/src/heroesData.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Verify shared build and test suite
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          npm run build:shared
+          npm run prisma:generate -w @draft-arena/server
+          npm test
+
+      - name: Commit and push updated meta snapshot
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add packages/shared/src/heroesData.json
+          git commit -m "chore(meta): auto-sync MLBB hero meta snapshot"
+          git push

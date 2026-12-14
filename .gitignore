@@ -1,0 +1,13 @@
+node_modules/
+.next/
+dist/
+.env
+.env.local
+coverage/
+*.log
+apps/server/prisma/dev.db
+playwright-report/
+test-results/
+e2e-artifacts/
+*.tsbuildinfo
+apps/web/next-env.d.ts
