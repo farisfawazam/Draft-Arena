@@ -38,12 +38,12 @@ A production-grade full-stack TypeScript monorepo for simulating **Mobile Legend
 
 ```mermaid
 flowchart LR
-  Web["Next.js 15 App (apps/web)"] <-->|Socket.IO + REST + Auth Cookie/Bearer| Server["Express + Socket.IO Server (apps/server)"]
-  Web -->|Imports pure domain logic| Shared["@draft-arena/shared (Engine + Analyzer)"]
-  Server -->|Imports schemas, state machine, analyzer| Shared
-  Server -->|Repository Pattern (Prisma or InMemory)| DB[(PostgreSQL 16)]
-  Sync["MetaSyncService (6h Worker) + GitHub Cron"] -->|Fetches live Glory WR/PR/BR| Upstream["arena.rone.dev (Official MLBB Stats)"]
-  Sync -->|Updates live catalog + DB| Server
+  Web["Next.js 15 App (apps/web)"] <-->|"Socket.IO, REST & Auth"| Server["Express + Socket.IO Server (apps/server)"]
+  Web -->|"Imports pure domain logic"| Shared["@draft-arena/shared (Engine + Analyzer)"]
+  Server -->|"Imports schemas & engine"| Shared
+  Server -->|"Prisma or InMemory Repository"| DB[("PostgreSQL 16")]
+  Sync["MetaSyncService (6h Worker) + GitHub Cron"] -->|"Fetches live Glory stats"| Upstream["arena.rone.dev (Official MLBB Stats)"]
+  Sync -->|"Updates live catalog & DB"| Server
 ```
 
 ---
