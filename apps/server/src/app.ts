@@ -102,6 +102,7 @@ export function createServerApp(
   const startedAt = Date.now();
 
   const app = express();
+  app.set('trust proxy', 1);
   app.use(helmet());
   app.use(
     cors({
@@ -169,6 +170,15 @@ export function createServerApp(
     const found = await repository.findUserById(payload.id);
     return found ? toPublicUser(found) : null;
   };
+
+  app.get('/', (_req, res) => {
+    res.json({
+      service: 'draft-arena-server',
+      status: 'ok',
+      health: '/health',
+      patchVersion: getMetaSnapshot().patchVersion,
+    });
+  });
 
   app.get('/health', async (_req, res) => {
     const dbOk = await repository.ping();
