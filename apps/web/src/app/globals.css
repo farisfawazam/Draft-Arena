@@ -68,6 +68,15 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* Custom broadcast range scrubber for replay timeline */
 .broadcast-slider {
   -webkit-appearance: none;

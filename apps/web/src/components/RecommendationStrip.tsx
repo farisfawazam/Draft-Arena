@@ -9,6 +9,7 @@ interface RecommendationStripProps {
   canAct: boolean;
   selectedHeroId: string | null;
   onSelectHero: (heroId: string) => void;
+  onQuickLockHero?: (heroId: string) => void;
 }
 
 export function RecommendationStrip({
@@ -18,24 +19,27 @@ export function RecommendationStrip({
   canAct,
   selectedHeroId,
   onSelectHero,
+  onQuickLockHero,
 }: RecommendationStripProps) {
   if (recommendations.length === 0) return null;
 
   return (
     <div className="rounded-[4px] border border-white/[0.09] bg-[#0B0D11] p-2.5">
-      <div className="mb-2 flex items-center justify-between">
+      <div className="mb-2 flex items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1.5 font-display text-xs font-bold uppercase tracking-wider text-[#F2C05E]">
-          <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-          {actionType === 'ban'
-            ? `Priority Ban Targets (${activeSide.toUpperCase()})`
-            : `Smart Counter & Synergy Picks (${activeSide.toUpperCase()})`}
+          <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <span className="truncate">
+            {actionType === 'ban'
+              ? `Priority Ban Targets (${activeSide.toUpperCase()})`
+              : `Smart Counter & Synergy Picks (${activeSide.toUpperCase()})`}
+          </span>
         </span>
-        <span className="text-[11px] text-[#8B92A0]">
-          {canAct ? 'Click to preview' : 'Live engine radar'}
+        <span className="hidden text-[11px] text-[#8B92A0] sm:inline">
+          {canAct ? 'Click to preview · 2× click to lock' : 'Live engine radar'}
         </span>
       </div>
 
-      <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+      <div className="grid grid-cols-2 gap-1.5">
         {recommendations.slice(0, 4).map((rec) => {
           const hero = getHeroById(rec.heroId);
           if (!hero) return null;
@@ -48,7 +52,12 @@ export function RecommendationStrip({
               disabled={!canAct}
               aria-pressed={isSelected}
               onClick={() => onSelectHero(hero.id)}
-              className={`flex items-center gap-2.5 rounded-[4px] border p-2 text-left transition-colors duration-150 ${
+              onDoubleClick={() => {
+                if (canAct && onQuickLockHero) {
+                  onQuickLockHero(hero.id);
+                }
+              }}
+              className={`flex min-w-0 items-center gap-2 rounded-[4px] border p-1.5 text-left transition-colors duration-150 sm:gap-2.5 sm:p-2 ${
                 isSelected
                   ? 'border-[#E5A93C] bg-[#E5A93C]/12 ring-1 ring-[#E5A93C]/40'
                   : 'border-white/[0.08] bg-[#12141A] hover:border-white/[0.2] hover:bg-[#1A1E27]'
@@ -57,19 +66,19 @@ export function RecommendationStrip({
               <HeroBadge hero={hero} size="sm" selected={isSelected} priority />
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between gap-1">
-                  <span className="truncate text-sm font-bold text-[#F4F6FA]">
+                  <span className="truncate text-xs font-bold text-[#F4F6FA] sm:text-sm">
                     {hero.name}
                   </span>
-                  <div className="flex items-center gap-1 tabular-nums">
-                    <span className="rounded-[2px] bg-[#1A1E27] px-1.5 py-0.5 font-mono text-[9px] font-bold text-[#B4BAC6]">
+                  <div className="flex shrink-0 items-center gap-1 tabular-nums">
+                    <span className="hidden rounded-[2px] bg-[#1A1E27] px-1.5 py-0.5 font-mono text-[9px] font-bold text-[#B4BAC6] sm:inline">
                       {hero.meta.tier}
                     </span>
-                    <span className="rounded-[2px] bg-[#E5A93C]/18 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#F2C05E]">
+                    <span className="rounded-[2px] bg-[#E5A93C]/18 px-1 py-0.5 font-mono text-[10px] font-semibold text-[#F2C05E] sm:px-1.5">
                       {Math.round(rec.score)}
                     </span>
                   </div>
                 </div>
-                <p className="truncate text-[11px] text-[#B4BAC6]">
+                <p className="truncate text-[10px] text-[#B4BAC6] sm:text-[11px]">
                   {rec.reasons[0] ??
                     (actionType === 'ban'
                       ? `${hero.meta.banRate}% BR`

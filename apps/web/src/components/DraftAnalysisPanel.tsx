@@ -207,7 +207,7 @@ export function DraftAnalysisPanel({
             </h3>
           </div>
 
-          <div className="flex shrink-0 items-center gap-2.5">
+          <div className="flex flex-wrap shrink-0 items-center gap-2.5">
             <div className="flex items-center gap-2 rounded-[4px] border border-[#2E7CF6]/35 bg-[#0B0D11] px-3 py-1.5">
               <span className="text-xs font-medium text-[#7BB2FF]">
                 {blueTeamName}
@@ -295,14 +295,14 @@ export function DraftAnalysisPanel({
           </div>
 
           <div className="space-y-1.5">
-            <div className="flex justify-between font-mono text-xs font-semibold tabular-nums">
-              <span className="text-[#7BB2FF]">
+            <div className="flex justify-between gap-2 font-mono text-xs font-semibold tabular-nums">
+              <span className="truncate text-[#7BB2FF]">
                 {blueTeamName} ({advantagePct}%)
               </span>
-              <span className="font-sans font-medium text-[#8B92A0]">
+              <span className="hidden font-sans font-medium text-[#8B92A0] sm:inline">
                 Draft Advantage Meter
               </span>
-              <span className="text-[#FF8A8E]">
+              <span className="truncate text-[#FF8A8E]">
                 {redTeamName} ({100 - advantagePct}%)
               </span>
             </div>

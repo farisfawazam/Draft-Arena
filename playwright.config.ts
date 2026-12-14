@@ -28,6 +28,7 @@ export default defineConfig({
         STORAGE_MODE: 'memory',
         AUTO_SYNC_META: 'false',
         CORS_ORIGIN: 'http://localhost:3000',
+        GEMINI_API_KEY: '',
       },
     },
     {

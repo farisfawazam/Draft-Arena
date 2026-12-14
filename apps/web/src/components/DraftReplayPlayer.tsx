@@ -307,7 +307,7 @@ export function DraftReplayPlayer({ room }: DraftReplayPlayerProps) {
               </div>
             </div>
 
-            <div className="grid grid-cols-5 gap-1.5">
+            <div className="grid grid-cols-5 gap-1 sm:gap-1.5">
               {col.picks.map((id, i) => {
                 const h = getHeroById(id);
                 const isHighlightedPick =
@@ -318,7 +318,7 @@ export function DraftReplayPlayer({ room }: DraftReplayPlayerProps) {
                 return (
                   <div
                     key={i}
-                    className={`flex flex-col items-center gap-1 rounded-[4px] border bg-[#0B0D11] p-1.5 transition-colors duration-150 ${
+                    className={`flex flex-col items-center gap-1 rounded-[4px] border bg-[#0B0D11] p-1 transition-colors duration-150 sm:p-1.5 ${
                       isHighlightedPick
                         ? 'border-[#E5A93C] ring-1 ring-[#E5A93C]/70'
                         : 'border-white/[0.08]'
@@ -327,12 +327,12 @@ export function DraftReplayPlayer({ room }: DraftReplayPlayerProps) {
                     {h ? (
                       <>
                         <HeroBadge hero={h} size="sm" priority />
-                        <span className="w-full truncate text-center font-mono text-[10px] text-[#F4F6FA]">
+                        <span className="w-full truncate text-center font-mono text-[9px] text-[#F4F6FA] sm:text-[10px]">
                           {h.name}
                         </span>
                       </>
                     ) : (
-                      <div className="flex h-12 items-center justify-center font-mono text-[10px] text-[#8B92A0]">
+                      <div className="flex h-12 items-center justify-center font-mono text-[9px] text-[#8B92A0] sm:text-[10px]">
                         {col.side === 'blue' ? `B${i + 1}` : `R${i + 1}`}
                       </div>
                     )}

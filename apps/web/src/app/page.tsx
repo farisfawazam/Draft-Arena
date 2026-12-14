@@ -290,7 +290,7 @@ export default function LobbyPage() {
               <span className="block text-xs font-semibold text-[#B4BAC6]">
                 Control Mode
               </span>
-              <div className={`${SEGMENT_TRACK} grid-cols-3`}>
+              <div className={`${SEGMENT_TRACK} grid-cols-1 sm:grid-cols-3`}>
                 <button
                   type="button"
                   aria-pressed={controlMode === 'bot'}
@@ -474,7 +474,7 @@ export default function LobbyPage() {
               <span className="block text-xs font-semibold text-[#B4BAC6]">
                 Turn Timer
               </span>
-              <div className={`${SEGMENT_TRACK} grid-cols-3`}>
+              <div className={`${SEGMENT_TRACK} grid-cols-1 sm:grid-cols-3`}>
                 {[30, 45, 60].map((sec) => (
                   <button
                     key={sec}
@@ -613,7 +613,7 @@ export default function LobbyPage() {
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between gap-4 md:justify-end">
+                <div className="flex flex-wrap items-center justify-between gap-2 sm:flex-nowrap sm:gap-4 md:justify-end">
                   <div className="flex items-center gap-1">
                     {draft.bluePicks.map((id, i) => {
                       const hero = getHeroById(id);

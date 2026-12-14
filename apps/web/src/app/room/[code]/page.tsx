@@ -351,6 +351,11 @@ function LiveDraftArenaInner() {
     socketRef.current?.emit('room:hover', { code, heroId });
   }
 
+  function handleQuickLockHero(heroId: string) {
+    if (!canAct || unavailableIds.has(heroId)) return;
+    socketRef.current?.emit('room:lock', { code, heroId });
+  }
+
   function handleReadyUp() {
     socketRef.current?.emit('room:ready', { code });
   }
@@ -474,18 +479,18 @@ function LiveDraftArenaInner() {
         </div>
 
         {/* 3-Zone MLBB Ban & Turn Stage */}
-        <div className="grid grid-cols-1 items-center gap-4 px-4 py-3.5 lg:grid-cols-12">
+        <div className="grid grid-cols-2 items-center gap-3 px-3 py-3 sm:px-4 lg:grid-cols-12 lg:gap-4 lg:py-3.5">
           {/* Blue Bans */}
-          <div className="flex flex-col gap-1.5 lg:col-span-4">
-            <div className="flex items-center justify-between">
-              <span className="font-display text-sm font-bold uppercase tracking-wider text-[#7BB2FF]">
+          <div className="order-2 flex flex-col gap-1.5 lg:order-1 lg:col-span-4">
+            <div className="flex items-center justify-between gap-2">
+              <span className="truncate font-display text-xs font-bold uppercase tracking-wider text-[#7BB2FF] sm:text-sm">
                 {room.blueTeamName} Bans
               </span>
-              <span className="font-mono text-[11px] text-[#8B92A0] tabular-nums">
+              <span className="shrink-0 font-mono text-[10px] text-[#8B92A0] tabular-nums sm:text-[11px]">
                 {room.blueBans.filter(Boolean).length}/{room.blueBans.length}
               </span>
             </div>
-            <div className="flex flex-wrap items-center gap-1.5">
+            <div className="flex flex-wrap items-center gap-1 sm:gap-1.5">
               {room.blueBans.map((heroId, idx) => {
                 const hero = getHeroById(heroId);
                 const isActiveBan =
@@ -501,7 +506,7 @@ function LiveDraftArenaInner() {
                   <div
                     key={`top-blue-ban-${idx}`}
                     title={hero ? `Banned: ${hero.name}` : `Blue Ban ${idx + 1}`}
-                    className={`flex h-11 w-11 items-center justify-center rounded-[4px] border transition-colors duration-150 ${
+                    className={`flex h-9 w-9 items-center justify-center rounded-[4px] border transition-colors duration-150 sm:h-11 sm:w-11 ${
                       isActiveBan
                         ? 'border-[#E5A93C] bg-[#E5A93C]/12 ring-1 ring-[#E5A93C]/60'
                         : 'border-white/[0.09] bg-[#0B0D11]'
@@ -526,7 +531,7 @@ function LiveDraftArenaInner() {
           </div>
 
           {/* Center Countdown Plate & Phase Readout */}
-          <div className="flex flex-col items-center justify-center gap-2 lg:col-span-4">
+          <div className="order-1 col-span-2 flex flex-col items-center justify-center gap-1.5 lg:order-2 lg:col-span-4 lg:gap-2">
             {room.status === 'active' && currentStep ? (
               <div className="flex items-center gap-3">
                 <span
@@ -627,16 +632,16 @@ function LiveDraftArenaInner() {
           </div>
 
           {/* Red Bans */}
-          <div className="flex flex-col gap-1.5 lg:col-span-4 lg:items-end">
-            <div className="flex w-full items-center justify-between lg:flex-row-reverse">
-              <span className="font-display text-sm font-bold uppercase tracking-wider text-[#FF8A8E]">
+          <div className="order-3 flex flex-col items-end gap-1.5 lg:col-span-4">
+            <div className="flex w-full flex-row-reverse items-center justify-between gap-2">
+              <span className="truncate font-display text-xs font-bold uppercase tracking-wider text-[#FF8A8E] sm:text-sm">
                 {room.redTeamName} Bans
               </span>
-              <span className="font-mono text-[11px] text-[#8B92A0] tabular-nums">
+              <span className="shrink-0 font-mono text-[10px] text-[#8B92A0] tabular-nums sm:text-[11px]">
                 {room.redBans.filter(Boolean).length}/{room.redBans.length}
               </span>
             </div>
-            <div className="flex flex-wrap items-center gap-1.5 lg:flex-row-reverse">
+            <div className="flex flex-row-reverse flex-wrap items-center gap-1 sm:gap-1.5">
               {room.redBans.map((heroId, idx) => {
                 const hero = getHeroById(heroId);
                 const isActiveBan =
@@ -652,7 +657,7 @@ function LiveDraftArenaInner() {
                   <div
                     key={`top-red-ban-${idx}`}
                     title={hero ? `Banned: ${hero.name}` : `Red Ban ${idx + 1}`}
-                    className={`flex h-11 w-11 items-center justify-center rounded-[4px] border transition-colors duration-150 ${
+                    className={`flex h-9 w-9 items-center justify-center rounded-[4px] border transition-colors duration-150 sm:h-11 sm:w-11 ${
                       isActiveBan
                         ? 'border-[#E5A93C] bg-[#E5A93C]/12 ring-1 ring-[#E5A93C]/60'
                         : 'border-white/[0.09] bg-[#0B0D11]'
@@ -831,10 +836,65 @@ function LiveDraftArenaInner() {
         </div>
       )}
 
-      {/* 3-Column Draft Arena */}
+      {/* Compact 5v5 Pick Tracker on Mobile/Tablet (< xl) */}
+      {room.status !== 'waiting' && (
+        <div className="broadcast-panel flex items-center justify-between gap-2 rounded-[6px] px-3 py-2 xl:hidden">
+          <div className="flex min-w-0 items-center gap-1">
+            {room.bluePicks.map((heroId, idx) => {
+              const hero = getHeroById(heroId);
+              const isActiveSlot =
+                currentStep?.side === 'blue' &&
+                currentStep.type === 'pick' &&
+                currentStep.slotIndex === idx;
+              return hero ? (
+                <HeroBadge key={`m-b-${idx}`} hero={hero} size="xs" />
+              ) : (
+                <span
+                  key={`m-b-${idx}`}
+                  className={`flex h-7 w-7 items-center justify-center rounded-[3px] border font-mono text-[9px] font-bold ${
+                    isActiveSlot
+                      ? 'border-[#E5A93C] bg-[#E5A93C]/15 text-[#F2C05E]'
+                      : 'border-white/[0.08] bg-[#0B0D11] text-[#8B92A0]'
+                  }`}
+                >
+                  B{idx + 1}
+                </span>
+              );
+            })}
+          </div>
+          <span className="shrink-0 font-mono text-[10px] font-bold text-[#8B92A0]">
+            VS
+          </span>
+          <div className="flex min-w-0 flex-row-reverse items-center gap-1">
+            {room.redPicks.map((heroId, idx) => {
+              const hero = getHeroById(heroId);
+              const isActiveSlot =
+                currentStep?.side === 'red' &&
+                currentStep.type === 'pick' &&
+                currentStep.slotIndex === idx;
+              return hero ? (
+                <HeroBadge key={`m-r-${idx}`} hero={hero} size="xs" />
+              ) : (
+                <span
+                  key={`m-r-${idx}`}
+                  className={`flex h-7 w-7 items-center justify-center rounded-[3px] border font-mono text-[9px] font-bold ${
+                    isActiveSlot
+                      ? 'border-[#E5A93C] bg-[#E5A93C]/15 text-[#F2C05E]'
+                      : 'border-white/[0.08] bg-[#0B0D11] text-[#8B92A0]'
+                  }`}
+                >
+                  R{idx + 1}
+                </span>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* 3-Column Draft Arena (Hero Pool first on < xl, 3-6-3 on xl+) */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
         {/* Blue Column */}
-        <div className="order-1 md:col-span-6 xl:order-1 xl:col-span-3">
+        <div className="order-2 md:col-span-6 xl:order-1 xl:col-span-3">
           <DraftSlotColumn
             side="blue"
             teamName={room.blueTeamName}
@@ -850,22 +910,91 @@ function LiveDraftArenaInner() {
         </div>
 
         {/* Center Hero Pool */}
-        <div className="broadcast-panel order-3 flex flex-col gap-3 rounded-[6px] p-4 md:col-span-12 xl:order-2 xl:col-span-6">
+        <div className="broadcast-panel order-1 flex flex-col gap-3 rounded-[6px] p-3 sm:p-4 md:col-span-12 xl:order-2 xl:col-span-6">
+          {/* Lock-In Action Bar: top of Center Console on lg+, sticky bottom thumb bar on mobile */}
+          <div className="order-4 sticky bottom-2 z-30 flex flex-col items-stretch justify-between gap-2.5 rounded-[4px] border border-white/[0.14] bg-[#0B0D11]/95 p-2.5 shadow-[0_-8px_24px_rgba(0,0,0,0.65)] backdrop-blur-md sm:flex-row sm:items-center sm:p-3 lg:order-1 lg:static lg:border-white/[0.09] lg:bg-[#0B0D11] lg:shadow-none lg:backdrop-blur-none">
+            <div className="flex min-w-0 items-center gap-3">
+              {selectedHero ? (
+                <>
+                  <HeroBadge hero={selectedHero} size="sm" selected priority />
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <p className="truncate text-sm font-bold text-[#F4F6FA]">
+                        {selectedHero.name}
+                      </p>
+                      <span className="shrink-0 rounded-[2px] bg-[#1A1E27] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#F2C05E]">
+                        {selectedHero.meta.tier}
+                      </span>
+                    </div>
+                    <p className="truncate text-xs text-[#B4BAC6] tabular-nums">
+                      {selectedHero.lanes.join(' / ')} ·{' '}
+                      {selectedHero.primaryRole} · WR {selectedHero.meta.winRate}%
+                    </p>
+                  </div>
+                </>
+              ) : (
+                <p className="text-xs text-[#B4BAC6]">
+                  {room.status !== 'active'
+                    ? 'Draft is not currently active.'
+                    : canAct
+                      ? `Select a hero to ${currentStep?.type ?? 'lock'}. Press / to search.`
+                      : room.controlMode === 'bot' &&
+                          currentStep?.side === room.botSide
+                        ? aiBotEnabled && room.botDifficulty !== 'normal'
+                          ? 'DraftBot (Gemini AI) is analyzing counters & thinking...'
+                          : 'DraftBot is analyzing counters & thinking...'
+                        : `Waiting for ${currentStep?.side.toUpperCase()} captain...`}
+                </p>
+              )}
+            </div>
+
+            <div className="flex w-full shrink-0 items-center gap-2 sm:w-auto">
+              {canAct && selectedHero && (
+                <span className="hidden font-mono text-[10px] text-[#8B92A0] lg:inline">
+                  2× click / Enter
+                </span>
+              )}
+              <button
+                type="button"
+                disabled={!canAct || !selectedHeroId}
+                onClick={handleLockIn}
+                className={`inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[4px] px-5 py-2 text-xs font-bold uppercase tracking-wider transition-all duration-150 active:scale-[0.98] sm:w-auto ${
+                  currentStep?.type === 'ban'
+                    ? 'bg-[#E5484D] text-white hover:bg-[#EE565B] disabled:bg-[#1A1E27] disabled:text-[#8B92A0]'
+                    : 'bg-[#E5A93C] text-[#0A0B0E] hover:bg-[#F2C05E] disabled:bg-[#1A1E27] disabled:text-[#8B92A0]'
+                }`}
+              >
+                {currentStep?.type === 'ban' ? (
+                  <>
+                    <Ban className="h-4 w-4" aria-hidden="true" /> Lock In Ban
+                  </>
+                ) : (
+                  <>
+                    <Lock className="h-4 w-4" aria-hidden="true" /> Lock In Pick
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+
           {/* Smart Recommendation Strip */}
           {room.status === 'active' && currentStep && (
-            <RecommendationStrip
-              recommendations={activeReport.nextRecommendations}
-              activeSide={currentStep.side}
-              actionType={currentStep.type}
-              canAct={canAct}
-              selectedHeroId={selectedHeroId}
-              onSelectHero={handleSelectHero}
-            />
+            <div className="order-1 lg:order-2">
+              <RecommendationStrip
+                recommendations={activeReport.nextRecommendations}
+                activeSide={currentStep.side}
+                actionType={currentStep.type}
+                canAct={canAct}
+                selectedHeroId={selectedHeroId}
+                onSelectHero={handleSelectHero}
+                onQuickLockHero={handleQuickLockHero}
+              />
+            </div>
           )}
 
           {/* Filters */}
-          <div className="flex flex-col gap-2 border-b border-white/[0.09] pb-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="order-2 flex flex-col gap-2 border-b border-white/[0.09] pb-3 lg:order-3">
+            <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
               <div className="relative min-w-[180px] flex-1">
                 <Search
                   className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8B92A0]"
@@ -883,7 +1012,7 @@ function LiveDraftArenaInner() {
                   }}
                   aria-label="Search hero"
                   placeholder="Search hero..."
-                  className="w-full rounded-[4px] border border-white/[0.1] bg-[#0B0D11] py-1.5 pl-9 pr-12 text-sm text-[#F4F6FA] placeholder:text-[#8B92A0] focus:border-[#2E7CF6] focus:outline-none"
+                  className="w-full rounded-[4px] border border-white/[0.1] bg-[#0B0D11] py-2 pl-9 pr-12 text-sm text-[#F4F6FA] placeholder:text-[#8B92A0] focus:border-[#2E7CF6] focus:outline-none sm:py-1.5"
                 />
                 {query ? (
                   <button
@@ -904,14 +1033,14 @@ function LiveDraftArenaInner() {
                 )}
               </div>
 
-              <div className="flex flex-wrap gap-1">
+              <div className="no-scrollbar flex flex-nowrap gap-1 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0">
                 {(['ALL', ...ALL_LANES] as const).map((l) => (
                   <button
                     key={l}
                     type="button"
                     aria-pressed={laneFilter === l}
                     onClick={() => setLaneFilter(l)}
-                    className={`rounded-[3px] px-2.5 py-1 text-xs font-medium transition-colors duration-150 ${
+                    className={`min-h-[34px] shrink-0 rounded-[3px] px-2.5 py-1 text-xs font-medium transition-colors duration-150 ${
                       laneFilter === l
                         ? 'bg-[#2E7CF6] text-white'
                         : 'bg-[#0B0D11] text-[#B4BAC6] hover:text-[#F4F6FA]'
@@ -923,15 +1052,15 @@ function LiveDraftArenaInner() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex flex-wrap gap-1">
+            <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+              <div className="no-scrollbar flex flex-nowrap gap-1 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0">
                 {ROLES.map((r) => (
                   <button
                     key={r}
                     type="button"
                     aria-pressed={roleFilter === r}
                     onClick={() => setRoleFilter(r)}
-                    className={`rounded-[3px] px-2 py-0.5 text-[11px] font-medium transition-colors duration-150 ${
+                    className={`min-h-[30px] shrink-0 rounded-[3px] px-2.5 py-0.5 text-[11px] font-medium transition-colors duration-150 ${
                       roleFilter === r
                         ? 'border border-[#E5A93C]/65 bg-[#E5A93C]/15 text-[#F2C05E]'
                         : 'bg-[#0B0D11] text-[#B4BAC6] hover:text-[#F4F6FA]'
@@ -942,19 +1071,21 @@ function LiveDraftArenaInner() {
                 ))}
               </div>
 
-              <div className="flex items-center gap-2">
-                <span className="font-mono text-[11px] text-[#8B92A0] tabular-nums">
-                  {filteredHeroes.length}/{catalogHeroes.length}
-                </span>
-                {hasActiveFilters && (
-                  <button
-                    type="button"
-                    onClick={resetFilters}
-                    className="rounded-[3px] border border-white/[0.1] bg-[#0B0D11] px-2 py-0.5 text-[11px] font-medium text-[#7BB2FF] hover:border-white/[0.2]"
-                  >
-                    Reset
-                  </button>
-                )}
+              <div className="flex items-center justify-between gap-2 sm:justify-end">
+                <div className="flex items-center gap-2">
+                  <span className="font-mono text-[11px] text-[#8B92A0] tabular-nums">
+                    {filteredHeroes.length}/{catalogHeroes.length}
+                  </span>
+                  {hasActiveFilters && (
+                    <button
+                      type="button"
+                      onClick={resetFilters}
+                      className="rounded-[3px] border border-white/[0.1] bg-[#0B0D11] px-2 py-0.5 text-[11px] font-medium text-[#7BB2FF] hover:border-white/[0.2]"
+                    >
+                      Reset
+                    </button>
+                  )}
+                </div>
                 <div className="flex items-center gap-0.5 rounded-[3px] border border-white/[0.08] bg-[#0B0D11] p-0.5 text-[11px] font-medium">
                   <button
                     type="button"
@@ -986,129 +1117,66 @@ function LiveDraftArenaInner() {
           </div>
 
           {/* Hero Grid */}
-          {filteredHeroes.length === 0 ? (
-            <div className="flex min-h-[260px] flex-col items-center justify-center gap-3 rounded-[4px] border border-white/[0.06] bg-[#0B0D11] p-6 text-center">
-              <p className="text-sm text-[#B4BAC6]">
-                No heroes match the active search or lane/role filters.
-              </p>
-              <button
-                type="button"
-                onClick={resetFilters}
-                className="rounded-[4px] border border-white/[0.12] bg-[#1A1E27] px-3.5 py-1.5 text-xs font-semibold text-[#F4F6FA] hover:border-white/[0.24]"
-              >
-                Reset filters
-              </button>
-            </div>
-          ) : (
-            <div className="grid max-h-[420px] grid-cols-4 gap-1.5 overflow-y-auto pr-1 sm:grid-cols-5 md:grid-cols-6">
-              {filteredHeroes.map((hero) => {
-                const isUnavailable = unavailableIds.has(hero.id);
-                const isSelected = selectedHeroId === hero.id;
-                const isHoveredByEnemy =
-                  !isSelected && liveHover?.heroId === hero.id;
-
-                return (
-                  <button
-                    key={hero.id}
-                    type="button"
-                    disabled={!canAct || isUnavailable}
-                    aria-pressed={isSelected}
-                    onClick={() => handleSelectHero(hero.id)}
-                    className={`flex flex-col items-center gap-1.5 rounded-[4px] border p-2 transition-colors duration-150 active:scale-[0.98] ${
-                      isSelected
-                        ? 'border-[#E5A93C] bg-[#E5A93C]/12 ring-1 ring-[#E5A93C]/50'
-                        : isHoveredByEnemy
-                          ? 'border-[#7BB2FF]/65 bg-[#2E7CF6]/12'
-                          : isUnavailable
-                            ? 'cursor-not-allowed border-white/[0.05] bg-[#0B0D11]/55'
-                            : 'border-white/[0.08] bg-[#0B0D11] hover:border-white/[0.22] hover:bg-[#1A1E27]/60'
-                    }`}
-                  >
-                    <HeroBadge
-                      hero={hero}
-                      size="md"
-                      disabled={isUnavailable}
-                      selected={isSelected}
-                      showTier
-                    />
-                    <span className="w-full truncate text-center text-xs font-semibold text-[#F4F6FA]">
-                      {hero.name}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          )}
-
-          {/* Lock-In Action Bar */}
-          <div className="mt-auto flex flex-col items-center justify-between gap-3 rounded-[4px] border border-white/[0.09] bg-[#0B0D11] p-3 sm:flex-row">
-            <div className="flex items-center gap-3">
-              {selectedHero ? (
-                <>
-                  <HeroBadge hero={selectedHero} size="sm" selected priority />
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <p className="text-sm font-bold text-[#F4F6FA]">
-                        {selectedHero.name}
-                      </p>
-                      <span className="rounded-[2px] bg-[#1A1E27] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#F2C05E]">
-                        {selectedHero.meta.tier}
-                      </span>
-                    </div>
-                    <p className="text-xs text-[#B4BAC6] tabular-nums">
-                      {selectedHero.lanes.join(' / ')} ·{' '}
-                      {selectedHero.primaryRole} · WR {selectedHero.meta.winRate}%
-                    </p>
-                  </div>
-                </>
-              ) : (
-                <p className="text-xs text-[#B4BAC6]">
-                  {room.status !== 'active'
-                    ? 'Draft is not currently active.'
-                    : canAct
-                      ? `Select a hero to ${currentStep?.type ?? 'lock'}. Press / to search.`
-                      : room.controlMode === 'bot' &&
-                          currentStep?.side === room.botSide
-                        ? aiBotEnabled && room.botDifficulty !== 'normal'
-                          ? 'DraftBot (Gemini AI) is analyzing counters & thinking...'
-                          : 'DraftBot is analyzing counters & thinking...'
-                        : `Waiting for ${currentStep?.side.toUpperCase()} captain...`}
+          <div className="order-3 lg:order-4">
+            {filteredHeroes.length === 0 ? (
+              <div className="flex min-h-[240px] flex-col items-center justify-center gap-3 rounded-[4px] border border-white/[0.06] bg-[#0B0D11] p-6 text-center">
+                <p className="text-sm text-[#B4BAC6]">
+                  No heroes match the active search or lane/role filters.
                 </p>
-              )}
-            </div>
+                <button
+                  type="button"
+                  onClick={resetFilters}
+                  className="rounded-[4px] border border-white/[0.12] bg-[#1A1E27] px-3.5 py-1.5 text-xs font-semibold text-[#F4F6FA] hover:border-white/[0.24]"
+                >
+                  Reset filters
+                </button>
+              </div>
+            ) : (
+              <div className="grid max-h-[360px] grid-cols-3 gap-1.5 overflow-y-auto pr-1 min-[420px]:grid-cols-4 sm:grid-cols-5 md:grid-cols-6 lg:max-h-[400px]">
+                {filteredHeroes.map((hero) => {
+                  const isUnavailable = unavailableIds.has(hero.id);
+                  const isSelected = selectedHeroId === hero.id;
+                  const isHoveredByEnemy =
+                    !isSelected && liveHover?.heroId === hero.id;
 
-            <div className="flex w-full items-center gap-2 sm:w-auto">
-              {canAct && selectedHero && (
-                <span className="hidden font-mono text-[10px] text-[#8B92A0] sm:inline">
-                  Enter
-                </span>
-              )}
-              <button
-                type="button"
-                disabled={!canAct || !selectedHeroId}
-                onClick={handleLockIn}
-                className={`inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-[4px] px-6 py-2 text-xs font-bold uppercase tracking-wider transition-all duration-150 active:scale-[0.98] sm:w-auto ${
-                  currentStep?.type === 'ban'
-                    ? 'bg-[#E5484D] text-white hover:bg-[#EE565B] disabled:bg-[#1A1E27] disabled:text-[#8B92A0]'
-                    : 'bg-[#E5A93C] text-[#0A0B0E] hover:bg-[#F2C05E] disabled:bg-[#1A1E27] disabled:text-[#8B92A0]'
-                }`}
-              >
-                {currentStep?.type === 'ban' ? (
-                  <>
-                    <Ban className="h-4 w-4" aria-hidden="true" /> Lock In Ban
-                  </>
-                ) : (
-                  <>
-                    <Lock className="h-4 w-4" aria-hidden="true" /> Lock In Pick
-                  </>
-                )}
-              </button>
-            </div>
+                  return (
+                    <button
+                      key={hero.id}
+                      type="button"
+                      disabled={!canAct || isUnavailable}
+                      aria-pressed={isSelected}
+                      onClick={() => handleSelectHero(hero.id)}
+                      onDoubleClick={() => handleQuickLockHero(hero.id)}
+                      className={`flex flex-col items-center gap-1.5 rounded-[4px] border p-2 transition-colors duration-150 active:scale-[0.98] ${
+                        isSelected
+                          ? 'border-[#E5A93C] bg-[#E5A93C]/12 ring-1 ring-[#E5A93C]/50'
+                          : isHoveredByEnemy
+                            ? 'border-[#7BB2FF]/65 bg-[#2E7CF6]/12'
+                            : isUnavailable
+                              ? 'cursor-not-allowed border-white/[0.05] bg-[#0B0D11]/55'
+                              : 'border-white/[0.08] bg-[#0B0D11] hover:border-white/[0.22] hover:bg-[#1A1E27]/60'
+                      }`}
+                    >
+                      <HeroBadge
+                        hero={hero}
+                        size="md"
+                        disabled={isUnavailable}
+                        selected={isSelected}
+                        showTier
+                      />
+                      <span className="w-full truncate text-center text-xs font-semibold text-[#F4F6FA]">
+                        {hero.name}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
         </div>
 
         {/* Red Column */}
-        <div className="order-2 md:col-span-6 xl:order-3 xl:col-span-3">
+        <div className="order-3 md:col-span-6 xl:order-3 xl:col-span-3">
           <DraftSlotColumn
             side="red"
             teamName={room.redTeamName}

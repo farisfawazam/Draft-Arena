@@ -268,58 +268,62 @@ function HeroesPageInner() {
         </div>
 
         {/* Lane + Role Filters */}
-        <div className="flex flex-wrap items-center gap-1.5 px-5 py-3">
-          <button
-            type="button"
-            aria-pressed={lane === 'ALL'}
-            onClick={() => setLane('ALL')}
-            className={`rounded-[3px] px-2.5 py-1 text-xs font-medium transition-colors duration-150 ${
-              lane === 'ALL'
-                ? 'bg-[#2E7CF6] text-white'
-                : 'bg-[#0B0D11] text-[#B4BAC6] hover:text-[#F4F6FA]'
-            }`}
-          >
-            All Lanes
-          </button>
-          {ALL_LANES.map((l) => (
+        <div className="flex flex-col gap-2 px-4 py-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-1.5 sm:px-5">
+          <div className="no-scrollbar flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0">
             <button
-              key={l}
               type="button"
-              aria-pressed={lane === l}
-              onClick={() => setLane(l)}
-              className={`rounded-[3px] px-2.5 py-1 text-xs font-medium transition-colors duration-150 ${
-                lane === l
+              aria-pressed={lane === 'ALL'}
+              onClick={() => setLane('ALL')}
+              className={`min-h-[32px] shrink-0 rounded-[3px] px-2.5 py-1 text-xs font-medium transition-colors duration-150 ${
+                lane === 'ALL'
                   ? 'bg-[#2E7CF6] text-white'
                   : 'bg-[#0B0D11] text-[#B4BAC6] hover:text-[#F4F6FA]'
               }`}
             >
-              {l}
+              All Lanes
             </button>
-          ))}
+            {ALL_LANES.map((l) => (
+              <button
+                key={l}
+                type="button"
+                aria-pressed={lane === l}
+                onClick={() => setLane(l)}
+                className={`min-h-[32px] shrink-0 rounded-[3px] px-2.5 py-1 text-xs font-medium transition-colors duration-150 ${
+                  lane === l
+                    ? 'bg-[#2E7CF6] text-white'
+                    : 'bg-[#0B0D11] text-[#B4BAC6] hover:text-[#F4F6FA]'
+                }`}
+              >
+                {l}
+              </button>
+            ))}
+          </div>
 
-          <span className="mx-1.5 h-4 w-px bg-white/[0.09]" />
+          <span className="mx-1.5 hidden h-4 w-px bg-white/[0.09] sm:inline-block" />
 
-          {ROLES.map((r) => (
-            <button
-              key={r}
-              type="button"
-              aria-pressed={role === r}
-              onClick={() => setRole(r)}
-              className={`rounded-[3px] px-2.5 py-1 text-xs font-medium transition-colors duration-150 ${
-                role === r
-                  ? 'border border-[#E5A93C]/55 bg-[#E5A93C]/15 text-[#F2C05E]'
-                  : 'bg-[#0B0D11] text-[#B4BAC6] hover:text-[#F4F6FA]'
-              }`}
-            >
-              {r === 'ALL' ? 'All Roles' : r}
-            </button>
-          ))}
+          <div className="no-scrollbar flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0">
+            {ROLES.map((r) => (
+              <button
+                key={r}
+                type="button"
+                aria-pressed={role === r}
+                onClick={() => setRole(r)}
+                className={`min-h-[32px] shrink-0 rounded-[3px] px-2.5 py-1 text-xs font-medium transition-colors duration-150 ${
+                  role === r
+                    ? 'border border-[#E5A93C]/55 bg-[#E5A93C]/15 text-[#F2C05E]'
+                    : 'bg-[#0B0D11] text-[#B4BAC6] hover:text-[#F4F6FA]'
+                }`}
+              >
+                {r === 'ALL' ? 'All Roles' : r}
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* Tier Filters & Sort Controls */}
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-[#0B0D11]/55 px-5 py-3">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="mr-1 inline-flex items-center gap-1 text-xs font-medium text-[#B4BAC6]">
+        <div className="flex flex-col gap-2.5 bg-[#0B0D11]/55 px-4 py-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3 sm:px-5">
+          <div className="no-scrollbar flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0">
+            <span className="mr-1 inline-flex shrink-0 items-center gap-1 text-xs font-medium text-[#B4BAC6]">
               <Flame className="h-3.5 w-3.5 text-[#E5484D]" aria-hidden="true" />{' '}
               Tier
             </span>
@@ -329,7 +333,7 @@ function HeroesPageInner() {
                 type="button"
                 aria-pressed={tier === t}
                 onClick={() => setTier(t)}
-                className={`rounded-[3px] border px-2.5 py-1 font-mono text-xs font-semibold transition-colors duration-150 ${
+                className={`min-h-[32px] shrink-0 rounded-[3px] border px-2.5 py-1 font-mono text-xs font-semibold transition-colors duration-150 ${
                   tier === t
                     ? 'border-[#E5484D]/75 bg-[#E5484D]/20 text-white'
                     : 'border-white/[0.09] bg-[#0B0D11] text-[#B4BAC6] hover:text-[#F4F6FA]'
@@ -340,27 +344,29 @@ function HeroesPageInner() {
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="mr-1 font-mono text-[11px] text-[#8B92A0] tabular-nums">
+          <div className="no-scrollbar flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0">
+            <span className="mr-1 shrink-0 font-mono text-[11px] text-[#8B92A0] tabular-nums">
               {filteredHeroes.length}/{catalogHeroes.length}
             </span>
             {hasActiveFilters && (
               <button
                 type="button"
                 onClick={resetFilters}
-                className="mr-1 rounded-[3px] border border-white/[0.1] bg-[#12141A] px-2 py-1 text-xs font-medium text-[#7BB2FF] hover:border-white/[0.2]"
+                className="mr-1 shrink-0 rounded-[3px] border border-white/[0.1] bg-[#12141A] px-2 py-1 text-xs font-medium text-[#7BB2FF] hover:border-white/[0.2]"
               >
                 Reset
               </button>
             )}
-            <span className="mr-1 text-xs font-medium text-[#B4BAC6]">Sort</span>
+            <span className="mr-1 shrink-0 text-xs font-medium text-[#B4BAC6]">
+              Sort
+            </span>
             {SORT_OPTIONS.map((opt) => (
               <button
                 key={opt.value}
                 type="button"
                 aria-pressed={sortBy === opt.value}
                 onClick={() => setSortBy(opt.value)}
-                className={`rounded-[3px] px-2.5 py-1 text-xs font-medium transition-colors duration-150 ${
+                className={`min-h-[32px] shrink-0 rounded-[3px] px-2.5 py-1 text-xs font-medium transition-colors duration-150 ${
                   sortBy === opt.value
                     ? 'border border-[#2E7CF6]/55 bg-[#1A1E27] text-[#7BB2FF]'
                     : 'bg-[#0B0D11] text-[#B4BAC6] hover:text-[#F4F6FA]'
@@ -373,8 +379,8 @@ function HeroesPageInner() {
         </div>
       </div>
 
-      {/* Mobile Selected Hero Bar */}
-      <div className="broadcast-panel flex items-center justify-between gap-3 rounded-[6px] px-4 py-2.5 lg:hidden">
+      {/* Mobile Sticky Selected Hero Bar */}
+      <div className="broadcast-panel sticky top-[56px] z-20 flex items-center justify-between gap-3 rounded-[6px] bg-[#12141A]/95 px-4 py-2.5 backdrop-blur-md lg:hidden">
         <div className="flex min-w-0 items-center gap-2.5">
           <HeroBadge hero={selectedHero} size="sm" selected showTier priority />
           <div className="min-w-0">
