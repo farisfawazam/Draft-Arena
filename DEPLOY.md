@@ -1,52 +1,49 @@
 # Free Production Deployment Guide
 
-Deploy **DraftArena** online with zero monthly cost. Choose **Option A** if you want a **100% free, zero-credit-card** setup, or **Option B** if you use Render Blueprints.
+Deploy **DraftArena** online with zero monthly cost and **zero credit card required** using **Neon (Postgres + Neon Functions)** and **Vercel (Next.js 15)**.
 
 ---
 
-## Option A: 100% Free, No Credit Card (Neon + Hugging Face Spaces + Vercel)
+## Option A: 100% Free, No Credit Card (Neon Postgres + Neon Functions + Vercel)
 
-### Step 1: PostgreSQL Database on Neon
-1. Sign in at [neon.tech](https://neon.tech) and create a project (e.g. `draft-arena`).
-2. Copy the **Connection String** (`postgresql://...?sslmode=require`) from **Connect**.
-3. Push the Prisma schema and seed the 133-hero catalog from your repo root:
+### Step 1: PostgreSQL + Backend API on Neon Functions
+1. Authenticate and link your Neon project:
+   ```powershell
+   npm i -g neon@latest
+   neon login
+   neon init -y --agent antigravity --org-id <org-id> --project-id <project-id>
+   ```
+2. Push the Prisma schema and seed the 133 MLBB heroes into Neon:
    ```powershell
    npx prisma db push --schema=apps/server/prisma/schema.prisma
    npx tsx --env-file=.env apps/server/prisma/seed.ts
    ```
-
-### Step 2: Backend Server on Hugging Face Spaces (Docker, No Card Required)
-1. Go to [huggingface.co/new-space](https://huggingface.co/new-space) and create a Space:
-   - **Space name:** `draft-arena-server`
-   - **Space SDK:** **Docker** → **Blank**
-   - **Hardware:** **CPU basic · 2 vCPU · 16 GB · FREE**
-   - **Visibility:** Public (or Private)
-2. Open your Space **Settings → Variables and secrets**, and add these **Secrets**:
-   - `DATABASE_URL`: your Neon PostgreSQL connection string (`postgresql://...?sslmode=require`)
-   - `JWT_SECRET`: a long random secret string (e.g. 32+ chars)
-   - `CORS_ORIGIN`: `http://localhost:3000` *(you will update this with your Vercel URL in Step 4)*
-   - `GEMINI_API_KEY` *(optional)*: key from [aistudio.google.com](https://aistudio.google.com) for Gemini AI Coach playbooks (falls back automatically to Tactical Rule Engine if omitted)
-   *(Port `7860` and `STORAGE_MODE=prisma` are already set in [apps/server/Dockerfile.hf](apps/server/Dockerfile.hf).)*
-3. Push the backend to your Hugging Face Space using [scripts/deploy-hf.ps1](scripts/deploy-hf.ps1) (replace `<hf-username>` with your Hugging Face username; use a Hugging Face Access Token with `write` scope as the password when Git prompts):
+3. Build `@draft-arena/shared` and deploy [functions/api/index.ts](functions/api/index.ts) declared in [neon.ts](neon.ts):
    ```powershell
-   .\scripts\deploy-hf.ps1 -SpaceUrl https://huggingface.co/spaces/<hf-username>/draft-arena-server
+   npm run build:shared
+   neon deploy --env .env
+   neon functions get api
    ```
-4. Wait for the Space status to become **Running**, then verify your direct Space URL (`https://<hf-username>-draft-arena-server.hf.space/health`) returns `{ "status": "ok", "storageMode": "prisma", "dbOk": true }`.
+4. Copy the `URL` printed by `neon functions get api` (without trailing slash, e.g. `https://<branch-id>-api.compute.<region>.aws.neon.tech`) and verify `<URL>/health` returns `{ "status": "ok", "storageMode": "prisma", "dbOk": true }`.
 
-### Step 3: Frontend Web App on Vercel
+### Step 2: Frontend Web App on Vercel (No Credit Card Required)
 1. Go to [vercel.com/new](https://vercel.com/new) and import `farisfawazam/Draft-Arena`.
 2. Set **Root Directory** to `apps/web` (uses [apps/web/vercel.json](apps/web/vercel.json)).
 3. Add Environment Variable:
-   - `NEXT_PUBLIC_API_URL`: `https://<hf-username>-draft-arena-server.hf.space` *(no trailing slash)*
+   - `NEXT_PUBLIC_API_URL`: your Neon Function URL *(without trailing slash)*
 4. Click **Deploy** and copy your Vercel URL (e.g. `https://draft-arena.vercel.app`).
+   *(Note: [apps/web/src/lib/socket.ts](apps/web/src/lib/socket.ts) automatically switches to native WebSockets `/ws` whenever `NEXT_PUBLIC_API_URL` points to `*.neon.tech`, while keeping Socket.IO for local dev.)*
 
-### Step 4: Final Cross-Origin Verification
-1. Back in your Hugging Face Space **Settings → Variables and secrets**, update `CORS_ORIGIN` to your Vercel URL (e.g. `https://draft-arena.vercel.app`, no trailing slash). The Space restarts automatically.
-2. Open your Vercel URL, confirm the navbar shows **Engine Live (prisma)**, and test **vs Smart Bot**, **Login / Dashboard**, **Draft Replay**, and **Generate AI Coach Playbook**.
+### Step 3: Lock Down `CORS_ORIGIN` (Recommended)
+Once you have your production Vercel URL, tighten CORS on your Neon Function:
+```powershell
+neon functions deploy api --src functions/api/index.ts --env CORS_ORIGIN=https://<your-app>.vercel.app
+```
+Then open your Vercel URL and confirm the navbar displays **Engine Live (prisma)** and live drafting works end-to-end.
 
 ---
 
-## Option B: Neon + Render + Vercel
+## Option B: Neon + Render Blueprint + Vercel
 
 ### Step 1: PostgreSQL Database on Neon
 1. Sign in at [neon.tech](https://neon.tech) and create a new project (`draft-arena`).
@@ -68,8 +65,3 @@ Deploy **DraftArena** online with zero monthly cost. Choose **Option A** if you 
 3. Add Environment Variable:
    - `NEXT_PUBLIC_API_URL`: your Render URL (e.g. `https://draft-arena-server.onrender.com`)
 4. Deploy and copy your Vercel URL.
-
-### Step 4: Final Cross-Origin Verification
-1. Paste your Vercel URL into Render's `CORS_ORIGIN` env var and save.
-2. Verify `https://<your-render-url>/health` returns `{ "status": "ok", "storageMode": "prisma", "dbOk": true }`.
-3. Add your Vercel Live Demo link to the top of `README.md`!
