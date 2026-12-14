@@ -457,4 +457,77 @@ describe('DraftArena Server REST + Socket.IO', () => {
     const logoutRes = await request(serverApp.app).post('/api/auth/logout');
     expect(logoutRes.status).toBe(200);
   });
+
+  it('generates AI Coach playbook using rule-engine fallback and Gemini when configured', async () => {
+    const created = await request(serverApp.app).post('/api/rooms').send({
+      mode: 'ranked_6ban',
+      controlMode: 'solo',
+      blueTeamName: 'ONIC',
+      redTeamName: 'RRQ',
+    });
+    const code = created.body.room.code as string;
+
+    // 1. Default rule-engine fallback when no GEMINI_API_KEY
+    const fallbackRes = await request(serverApp.app).post(
+      `/api/rooms/${code}/coach`,
+    );
+    expect(fallbackRes.status).toBe(200);
+    expect(fallbackRes.body.playbook.source).toBe('rule-engine');
+    expect(fallbackRes.body.playbook.earlyGamePlan.blue.length).toBeGreaterThan(
+      10,
+    );
+
+    // 2. Mocked Gemini response when geminiApiKey + coachFetchImpl are provided
+    await serverApp.close();
+    serverApp = createServerApp({
+      repository: new InMemoryDraftRepository(),
+      corsOrigin: '*',
+      geminiApiKey: 'test-gemini-key',
+      coachFetchImpl: async () => ({
+        ok: true,
+        status: 200,
+        json: async () => ({
+          candidates: [
+            {
+              content: {
+                parts: [
+                  {
+                    text: JSON.stringify({
+                      overview: 'ONIC holds strong early tempo.',
+                      earlyGamePlan: {
+                        blue: 'Invade red jungle at level 2.',
+                        red: 'Trade Turtle safely.',
+                      },
+                      midLatePlan: {
+                        blue: 'Siege mid turret with Lord.',
+                        red: 'Scale to 4 items.',
+                      },
+                      teamfightExecution: {
+                        blue: 'Layer CC onto enemy backline.',
+                        red: 'Peel for marksman.',
+                      },
+                      mvpReason: 'Fredrinn and Fanny dictate tempo.',
+                    }),
+                  },
+                ],
+              },
+            },
+          ],
+        }),
+      }),
+    });
+
+    const created2 = await request(serverApp.app).post('/api/rooms').send({
+      mode: 'ranked_6ban',
+      controlMode: 'solo',
+    });
+    const code2 = created2.body.room.code as string;
+
+    const geminiRes = await request(serverApp.app).post(
+      `/api/rooms/${code2}/coach`,
+    );
+    expect(geminiRes.status).toBe(200);
+    expect(geminiRes.body.playbook.source).toBe('gemini');
+    expect(geminiRes.body.playbook.overview).toContain('ONIC');
+  });
 });

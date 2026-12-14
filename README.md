@@ -83,9 +83,10 @@ Starts PostgreSQL 16, pushes the Prisma schema, seeds the 133-hero catalog, and 
 
 ## Free Production Deployment (Neon + Render + Vercel)
 
-1. **Database (Neon Postgres)**: Create a free PostgreSQL database at [neon.tech](https://neon.tech) and copy the `DATABASE_URL` connection string.
-2. **Backend (Render)**: Connect this repo on Render using [render.yaml](render.yaml), set `DATABASE_URL`, `JWT_SECRET`, and `CORS_ORIGIN` (your Vercel URL), and deploy.
-3. **Frontend (Vercel)**: Import this repo on Vercel with Root Directory set to `apps/web` (uses [apps/web/vercel.json](apps/web/vercel.json)), set `NEXT_PUBLIC_API_URL` to your Render backend URL, and deploy.
+See the full step-by-step guide in [DEPLOY.md](DEPLOY.md) (uses [render.yaml](render.yaml) and [apps/web/vercel.json](apps/web/vercel.json)).
+
+- **Draft Replay & Web Audio SFX**: Step-by-step replay scrubber on `/draft/[code]` plus synthesized ban/lock/countdown audio cues (with mute toggle).
+- **AI Coach Match Playbook**: Generates early-game, mid/late, teamfight, and MVP strategy via Gemini API (`GEMINI_API_KEY`) with automatic local Tactical Rule Engine fallback.
 
 ---
 
@@ -99,6 +100,7 @@ Starts PostgreSQL 16, pushes the Prisma schema, seeds the 133-hero catalog, and 
 | `POST /api/auth/register` / `login` / `logout` / `GET /api/auth/me` | Captain account authentication (`scrypt` + HMAC session token) |
 | `GET /api/dashboard` / `DELETE /api/dashboard/drafts/:code` | Personal draft analytics, favorite heroes, and saved draft management |
 | `POST /api/rooms` / `GET /api/rooms/:code` | Create room (`bot` / `solo` / `versus`) and fetch live state + `DraftAnalysisReport` |
+| `POST /api/rooms/:code/coach` | Generate AI Coach Playbook (Gemini API or tactical rule-engine fallback) |
 | `GET /api/drafts` / `POST /api/analyze` | List recent completed drafts / stateless lineup evaluation |
 | `room:join` / `room:ready` / `room:hover` / `room:lock` / `room:rematch` | Real-time Socket.IO draft synchronization & bot automation |
 

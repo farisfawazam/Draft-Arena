@@ -10,7 +10,9 @@ import { ArrowLeft, Check, Copy, Download, Plus, Trophy } from 'lucide-react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { AiCoachPanel } from '@/components/AiCoachPanel';
 import { DraftAnalysisPanel } from '@/components/DraftAnalysisPanel';
+import { DraftReplayPlayer } from '@/components/DraftReplayPlayer';
 import { HeroBadge } from '@/components/HeroBadge';
 import { getRoom } from '@/lib/api';
 import { downloadDraftCardPng } from '@/lib/exportDraftCard';
@@ -220,6 +222,14 @@ export default function DraftSummaryPage() {
           </div>
         ))}
       </div>
+
+      <AiCoachPanel
+        roomCode={room.code}
+        blueTeamName={room.blueTeamName}
+        redTeamName={room.redTeamName}
+      />
+
+      <DraftReplayPlayer room={room} />
 
       <DraftAnalysisPanel
         analysis={analysis}

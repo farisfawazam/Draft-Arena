@@ -193,3 +193,18 @@ export interface DraftAnalysisReport {
   blueCounterItems: ItemCounterAdvice[];
   redCounterItems: ItemCounterAdvice[];
 }
+
+export interface AiCoachPlaybook {
+  source: 'gemini' | 'rule-engine';
+  model?: string;
+  generatedAt: string;
+  overview: string;
+  earlyGamePlan: { blue: string; red: string };
+  midLatePlan: { blue: string; red: string };
+  teamfightExecution: { blue: string; red: string };
+  mvpCandidates: {
+    blueHeroId: string | null;
+    redHeroId: string | null;
+    reason: string;
+  };
+}

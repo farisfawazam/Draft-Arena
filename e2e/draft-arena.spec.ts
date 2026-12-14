@@ -55,16 +55,19 @@ test.describe('DraftArena E2E + Visual QA', () => {
     await expect(page.getByRole('button', { name: /Lock In Ban/i })).toBeVisible();
 
     // Verify priority recommendation portraits loaded (naturalWidth > 0)
-    await page.waitForTimeout(1500);
-    const loadedRecImages = await page.evaluate(() => {
-      const imgs = Array.from(
-        document.querySelectorAll('img[fetchpriority="high"]'),
-      ).slice(0, 4);
-      return imgs.filter(
-        (img) => (img as HTMLImageElement).complete && (img as HTMLImageElement).naturalWidth > 0,
-      ).length;
-    });
-    expect(loadedRecImages).toBeGreaterThanOrEqual(3);
+    await expect(async () => {
+      const loadedRecImages = await page.evaluate(() => {
+        const imgs = Array.from(
+          document.querySelectorAll('img[fetchpriority="high"]'),
+        ).slice(0, 4);
+        return imgs.filter(
+          (img) =>
+            (img as HTMLImageElement).complete &&
+            (img as HTMLImageElement).naturalWidth > 0,
+        ).length;
+      });
+      expect(loadedRecImages).toBeGreaterThanOrEqual(3);
+    }).toPass({ timeout: 10_000 });
 
     // Lock Blue Ban 1 -> Bot auto-locks Red Ban 1
     await page.getByRole('button', { name: 'Fanny' }).first().click();
@@ -81,10 +84,21 @@ test.describe('DraftArena E2E + Visual QA', () => {
       fullPage: true,
     });
 
-    // 3. Verify saved draft appears in /dashboard
+    // 3. Verify saved draft appears in /dashboard and open Verdict -> AI Coach & Replay
     await page.getByRole('link', { name: /Dashboard/i }).first().click();
     await page.waitForURL(/\/dashboard/);
     await expect(page.getByText('1 saved rooms')).toBeVisible();
+
+    await page.getByRole('link', { name: /Verdict/i }).first().click();
+    await page.waitForURL(/\/draft\/[A-Z0-9]+/);
+    await expect(page.getByText(/Draft Replay/i)).toBeVisible();
+    await page
+      .getByRole('button', { name: /Generate AI Coach Playbook/i })
+      .click();
+    await expect(page.getByText(/Early Game \(0–5m\)/i)).toBeVisible({
+      timeout: 8000,
+    });
+    await expect(page.getByText('MVP Watch:')).toBeVisible();
 
     expect(errors).toEqual([]);
   });

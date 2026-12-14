@@ -1,4 +1,5 @@
 import type {
+  AiCoachPlaybook,
   AuthUser,
   CreateRoomInput,
   DraftAnalysisReport,
@@ -214,4 +215,14 @@ export async function deleteSavedDraft(code: string): Promise<void> {
   await fetchJson(`/api/dashboard/drafts/${encodeURIComponent(code)}`, {
     method: 'DELETE',
   });
+}
+
+export async function generateAiCoachPlaybook(
+  code: string,
+): Promise<AiCoachPlaybook> {
+  const data = await fetchJson<{ playbook: AiCoachPlaybook }>(
+    `/api/rooms/${encodeURIComponent(code)}/coach`,
+    { method: 'POST' },
+  );
+  return data.playbook;
 }

@@ -33,6 +33,7 @@ import {
   type DraftRepository,
   type StoredUserRecord,
 } from './repositories/draftRepository';
+import { generateCoachPlaybook } from './services/aiCoachService';
 import {
   hashPassword,
   parseCookieHeader,
@@ -50,6 +51,8 @@ export interface ServerAppOptions {
   autoSyncMeta?: boolean;
   metaSyncIntervalMs?: number;
   metaFetchImpl?: FetchLike;
+  coachFetchImpl?: FetchLike;
+  geminiApiKey?: string;
   botThinkDelayMs?: number;
   botLockDelayMs?: number;
 }
@@ -125,6 +128,8 @@ export function createServerApp(
   const createRoomLimiter = createSimpleRateLimiter(60_000, 60);
   const metaSyncLimiter = createSimpleRateLimiter(60_000, 10);
   const authLimiter = createSimpleRateLimiter(60_000, 30);
+  const coachLimiter = createSimpleRateLimiter(60_000, 15);
+  const isProd = process.env.NODE_ENV === 'production';
 
   const toPublicUser = (user: StoredUserRecord): AuthUser => ({
     id: user.id,
@@ -138,7 +143,8 @@ export function createServerApp(
   const setSessionCookie = (res: Response, token: string): void => {
     res.cookie(SESSION_COOKIE_NAME, token, {
       httpOnly: true,
-      sameSite: 'lax',
+      sameSite: isProd ? 'none' : 'lax',
+      secure: isProd,
       path: '/',
       maxAge: 7 * 24 * 60 * 60 * 1000,
     });
@@ -271,7 +277,11 @@ export function createServerApp(
   });
 
   app.post('/api/auth/logout', (_req, res) => {
-    res.clearCookie(SESSION_COOKIE_NAME, { path: '/' });
+    res.clearCookie(SESSION_COOKIE_NAME, {
+      path: '/',
+      sameSite: isProd ? 'none' : 'lax',
+      secure: isProd,
+    });
     res.json({ ok: true });
   });
 
@@ -373,6 +383,23 @@ export function createServerApp(
       room,
       analysis: analyzeDraft(room),
     });
+  });
+
+  app.post('/api/rooms/:code/coach', coachLimiter, async (req, res) => {
+    const code = String(req.params.code ?? '').trim().toUpperCase();
+    const room = await roomManager.getRoomState(code);
+    if (!room) {
+      res.status(404).json({ error: `Room ${code} not found.` });
+      return;
+    }
+
+    const analysis = analyzeDraft(room);
+    const playbook = await generateCoachPlaybook(room, analysis, {
+      apiKey: options.geminiApiKey,
+      fetchImpl: options.coachFetchImpl,
+    });
+
+    res.json({ playbook });
   });
 
   app.get('/api/drafts', async (req, res) => {

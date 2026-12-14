@@ -28,6 +28,8 @@ import {
   Search,
   Share2,
   Swords,
+  Volume2,
+  VolumeX,
 } from 'lucide-react';
 import Link from 'next/link';
 import { useParams, useSearchParams } from 'next/navigation';
@@ -38,6 +40,14 @@ import { HeroBadge } from '@/components/HeroBadge';
 import { RecommendationStrip } from '@/components/RecommendationStrip';
 import { fetchHeroesSnapshot, getRoom } from '@/lib/api';
 import { createDraftSocket, type TypedDraftSocket } from '@/lib/socket';
+import {
+  isSoundMuted,
+  playBanSound,
+  playDraftCompleteSound,
+  playLockSound,
+  playTickSound,
+  setSoundMuted,
+} from '@/lib/soundEffects';
 
 const ROLES: (HeroRole | 'ALL')[] = [
   'ALL',
@@ -83,8 +93,16 @@ function LiveDraftArenaInner() {
   const [shareOpen, setShareOpen] = useState(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [storedTokens, setStoredTokens] = useState<StoredTokens>({});
+  const [muted, setMuted] = useState(false);
 
   const socketRef = useRef<TypedDraftSocket | null>(null);
+  const prevActionCountRef = useRef<number | null>(null);
+  const prevStatusRef = useRef<string | null>(null);
+  const lastTickSecRef = useRef<number>(0);
+
+  useEffect(() => {
+    setMuted(isSoundMuted());
+  }, []);
 
   // Resolve token from URL or sessionStorage
   useEffect(() => {
@@ -186,6 +204,43 @@ function LiveDraftArenaInner() {
     const id = setInterval(update, 150);
     return () => clearInterval(id);
   }, [room?.status, room?.stepDeadlineAt]);
+
+  // Trigger Web Audio SFX on new draft actions, 5s countdown ticks, and completion
+  useEffect(() => {
+    if (!room) return;
+    const count = room.actions.length;
+    if (prevActionCountRef.current !== null && count > prevActionCountRef.current) {
+      const latest = room.actions[count - 1];
+      if (latest?.type === 'ban') playBanSound();
+      else if (latest?.type === 'pick') playLockSound();
+    }
+    prevActionCountRef.current = count;
+
+    if (
+      prevStatusRef.current === 'active' &&
+      room.status === 'completed'
+    ) {
+      playDraftCompleteSound();
+    }
+    prevStatusRef.current = room.status;
+  }, [room]);
+
+  useEffect(() => {
+    if (room?.status === 'active' && secondsLeft > 0 && secondsLeft <= 5) {
+      if (lastTickSecRef.current !== secondsLeft) {
+        lastTickSecRef.current = secondsLeft;
+        playTickSound();
+      }
+    } else {
+      lastTickSecRef.current = 0;
+    }
+  }, [room?.status, secondsLeft]);
+
+  function toggleMute() {
+    const next = !muted;
+    setMuted(next);
+    setSoundMuted(next);
+  }
 
   const currentStep = useMemo(() => (room ? getCurrentStep(room) : null), [room]);
   const unavailableIds = useMemo(
@@ -303,6 +358,18 @@ function LiveDraftArenaInner() {
           </div>
 
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={toggleMute}
+              title={muted ? 'Unmute SFX' : 'Mute SFX'}
+              className="inline-flex items-center gap-1 rounded-md border border-borderline bg-obsidian px-2.5 py-1 font-mono text-xs text-slate-300 hover:border-slate-500"
+            >
+              {muted ? (
+                <VolumeX className="h-3.5 w-3.5 text-slate-500" />
+              ) : (
+                <Volume2 className="h-3.5 w-3.5 text-goldAccent" />
+              )}
+            </button>
             <span className="inline-flex items-center gap-1.5 rounded-md border border-borderline bg-obsidian px-2.5 py-1 font-mono text-xs text-slate-300">
               <Eye className="h-3.5 w-3.5 text-slate-400" />
               {spectatorCount}
