@@ -1,37 +1,65 @@
 # DraftArena — Real-Time MLBB Draft Pick Simulator & Counter Analyzer
 
-A full-stack TypeScript monorepo for simulating **Mobile Legends: Bang Bang (MLBB)** 5v5 draft picks in real time, featuring server-authoritative turn timers, two-captain WebSocket rooms, spectator mode, and a deterministic counter & team-composition analyzer.
+[![CI](https://github.com/farisfawazam/Draft-Arena/actions/workflows/ci.yml/badge.svg)](https://github.com/farisfawazam/Draft-Arena/actions/workflows/ci.yml)
+[![Auto-Sync MLBB Meta](https://github.com/farisfawazam/Draft-Arena/actions/workflows/sync-meta.yml/badge.svg)](https://github.com/farisfawazam/Draft-Arena/actions/workflows/sync-meta.yml)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?logo=typescript&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-15-000000?logo=nextdotjs&logoColor=white)
+![Socket.IO](https://img.shields.io/badge/Socket.IO-Realtime-010101?logo=socketdotio&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Prisma-4169E1?logo=postgresql&logoColor=white)
+![Playwright](https://img.shields.io/badge/Playwright-E2E-2EAD33?logo=playwright&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
+
+A production-grade full-stack TypeScript monorepo for simulating **Mobile Legends: Bang Bang (MLBB)** 5v5 draft picks in real time — featuring an authentic in-game broadcast layout, AI Smart Draft Bot, live Mythical Glory patch auto-sync (all **133 heroes**), server-authoritative turn timers, counter & item build analysis, PNG draft card export, and captain authentication with a personal analytics dashboard.
+
+---
+
+## Visual Showcase
+
+### 1. Live In-Game MLBB Draft Arena & Smart Counter Picks
+![Live Draft Arena](docs/screenshots/02-live-draft.png)
+*Authentic 3-zone MLBB broadcast header (Blue/Red ban bars + turn timer), mirrored 5v5 pick banners, live hover previews, and phase-aware counter recommendations (`Khufra` recommended vs `Fanny` + `Ling`).*
+
+### 2. Executive Draft Verdict & Counter Item Recommendations
+![Draft Verdict and Counter Items](docs/screenshots/03-draft-verdict.png)
+*Post-draft breakdown with Team Grades (`S`–`C`), Win Conditions, Biggest Threats, Key Counter Matchups, Recommended Counter Items (`Dominance Ice`, `Athena's Shield`, `Blade Armor`, `Wind of Nature`, etc.), and 1-click PNG Card export.*
+
+### 3. Lobby (`vs Smart Bot`, `Solo Sandbox`, `2-Captain Live`)
+![Arena Lobby](docs/screenshots/01-lobby.png)
+
+### 4. Live Mythical Glory Tier List & Counter Encyclopedia (133 Heroes)
+![Heroes Tier List](docs/screenshots/04-heroes-meta.png)
+
+### 5. Captain Account & Personal Analytics Dashboard
+![Captain Dashboard](docs/screenshots/05-dashboard.png)
+
+---
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-  Web["Next.js 15 App (apps/web)"] <-->|Socket.IO + REST| Server["Express + Socket.IO Server (apps/server)"]
+  Web["Next.js 15 App (apps/web)"] <-->|Socket.IO + REST + Auth Cookie/Bearer| Server["Express + Socket.IO Server (apps/server)"]
   Web -->|Imports pure domain logic| Shared["@draft-arena/shared (Engine + Analyzer)"]
   Server -->|Imports schemas, state machine, analyzer| Shared
-  Server -->|Prisma ORM (or InMemory Repo)| DB[(PostgreSQL 16)]
+  Server -->|Repository Pattern (Prisma or InMemory)| DB[(PostgreSQL 16)]
+  Sync["MetaSyncService (6h Worker) + GitHub Cron"] -->|Fetches live Glory WR/PR/BR| Upstream["arena.rone.dev (Official MLBB Stats)"]
+  Sync -->|Updates live catalog + DB| Server
 ```
 
-## Key Features
+---
 
-- **Authentic Draft Formats**:
-  - **Tournament 10-Ban (MPL)**: 20-step sequence (Ban Phase 1 → Pick Phase 1 → Ban Phase 2 → Pick Phase 2).
-  - **Ranked 6-Ban**: 16-step sequence (Ban Phase → Pick Phase).
-- **Real-Time Multiplayer, Smart Bot & Solo Sandbox**:
-  - **vs Smart Bot**: Play Blue or Red against `DraftBot Pro` / `DraftBot Normal` that automatically bans `S+` threats and counter-picks your lineup in real time.
-  - **Solo Sandbox**: Test drafts single-handedly with 1-click start.
-  - **2-Captain Live (`versus`)**: Cryptographic captain tokens (`blueToken`, `redToken`) + shareable spectator links with live hover previews and synchronized countdowns.
-- **Server-Authoritative State Machine & Timers**:
-  - Rejects out-of-turn or duplicate picks; auto-skips expired ban turns and auto-locks hovered/top-recommended heroes on expired pick turns.
-- **Live Counter & Composition Analyzer**:
-  - Full catalog of 133 MLBB heroes synced with live **Mythical Glory (7d)** win rate, pick rate, ban rate, and `S+`–`C` tier list.
-  - **2-Layer Auto-Update**:
-    - **Runtime Background Sync (`MetaSyncService`)**: Server automatically refreshes patch version, hero stats, and new heroes every 6 hours (`AUTO_SYNC_META=true`, `META_SYNC_INTERVAL_MS=21600000`) and persists updates to PostgreSQL without rebuilding. Trigger anytime via `POST /api/meta/sync` or the **Sync Live Meta** button in `/heroes`.
-    - **Scheduled GitHub Actions Cron (`.github/workflows/sync-meta.yml`)**: Runs every Monday & Thursday (`0 3 * * 1,4` UTC) or manually via `workflow_dispatch`, verifies tests, and commits updated `heroesData.json` snapshots.
-  - Phase-aware recommendations: prioritizes high ban-rate `S+` threats and ally counters during Ban Phase, and counter-picks, synergy, lane balance, and current-patch meta strength during Pick Phase.
-  - Evaluates physical/magic damage split, durability/CC/mobility/burst averages, optimal lane coverage, key counter matchups, **recommended counter items** (Dominance Ice, Athena's Shield, Blade Armor, Winter Crown, etc.), and **1-click PNG Draft Card export**.
-- **Production-Ready Engineering**:
-  - Strict TypeScript across npm workspaces, Zod validation, Vitest unit & integration tests (REST + Socket.IO), multi-stage Dockerfiles, `docker-compose.yml`, and GitHub Actions CI.
+## Engineering Highlights
+
+- **Strict TypeScript Monorepo (`packages/shared`, `apps/server`, `apps/web`)**: Zero-IO pure domain package shared across frontend & backend (`strict: true`, `noUncheckedIndexedAccess: true`), eliminating contract drift.
+- **Server-Authoritative Draft State Machine**: Enforces authentic **MPL Tournament 10-Ban** (20 steps) and **Ranked 6-Ban** (16 steps) turn orders, validates captain tokens, handles server-side turn timers, and automates AI Smart Bot hover & lock sequences.
+- **2-Layer Live Meta Auto-Sync**:
+  - **Runtime Background Worker (`MetaSyncService`)**: Automatically fetches live Mythical Glory (7d) win/pick/ban rates, patch versions, and newly released heroes every 6 hours (`POST /api/meta/sync` for manual trigger).
+  - **GitHub Actions Cron Bot (`.github/workflows/sync-meta.yml`)**: Runs twice weekly (`0 3 * * 1,4` UTC), runs tests, and commits updated snapshots automatically.
+- **Phase-Aware Counter, Verdict & Item Engine**: Scores `S+` ban priorities during Ban Phase; evaluates counter matchups, synergies, damage balance, optimal 5-lane assignment (`EXP`, `Jungle`, `Mid`, `Gold`, `Roam`), team grades, win conditions, and counter-item builds during Pick Phase.
+- **Auth & Repository Abstraction**: Password hashing via Node `scryptSync` + `timingSafeEqual` and HMAC-SHA256 signed session tokens (`httpOnly` cookie + Bearer fallback), backed by interchangeable `InMemoryDraftRepository` and `PrismaDraftRepository`.
+- **Full Verification & CI**: 20 Vitest unit & REST/Socket.IO integration tests, Playwright E2E browser tests, multi-stage Dockerfiles, and GitHub Actions CI.
+
+---
 
 ## Quickstart (Zero-Docker Local Memory Mode)
 
@@ -42,8 +70,8 @@ npm run prisma:generate -w @draft-arena/server
 npm run dev
 ```
 
-- Web UI: `http://localhost:3000`
-- API & WebSocket Server: `http://localhost:4000`
+- **Web UI**: `http://localhost:3000`
+- **API & WebSocket Server**: `http://localhost:4000`
 
 ## Full Stack with PostgreSQL & Docker
 
@@ -53,27 +81,28 @@ docker compose up --build
 
 Starts PostgreSQL 16, pushes the Prisma schema, seeds the 133-hero catalog, and boots both `@draft-arena/server` and `@draft-arena/web`.
 
+## Free Production Deployment (Neon + Render + Vercel)
+
+1. **Database (Neon Postgres)**: Create a free PostgreSQL database at [neon.tech](https://neon.tech) and copy the `DATABASE_URL` connection string.
+2. **Backend (Render)**: Connect this repo on Render using [render.yaml](render.yaml), set `DATABASE_URL`, `JWT_SECRET`, and `CORS_ORIGIN` (your Vercel URL), and deploy.
+3. **Frontend (Vercel)**: Import this repo on Vercel with Root Directory set to `apps/web` (uses [apps/web/vercel.json](apps/web/vercel.json)), set `NEXT_PUBLIC_API_URL` to your Render backend URL, and deploy.
+
+---
+
 ## API & WebSocket Contracts
 
 | Endpoint / Event | Purpose |
 | --- | --- |
-| `GET /health` | Server health, active storage mode (`memory` / `prisma`), DB status |
-| `GET /api/heroes?q=&lane=&role=&tier=&sortBy=` | Filter & sort 133-hero catalog + patch meta snapshot |
-| `GET /api/meta/status` | View background meta auto-sync status and patch info |
-| `POST /api/meta/sync` | Trigger immediate live meta sync from upstream API |
-| `POST /api/rooms` | Create draft room and issue Blue/Red/Solo tokens |
-| `GET /api/rooms/:code` | Fetch room snapshot + live `DraftAnalysisReport` |
-| `GET /api/drafts` | List recent completed drafts |
-| `POST /api/analyze` | Stateless draft lineup evaluation |
-| `room:join` / `room:ready` | Join with token (or as spectator) and ready up |
-| `room:hover` / `room:lock` | Broadcast live hover and lock hero for active turn |
-| `room:rematch` | Reset room for another draft |
+| `GET /health` | Server health, storage mode (`memory` / `prisma`), DB status, live patch version |
+| `GET /api/heroes?q=&lane=&role=&tier=&sortBy=` | Filter & sort 133-hero catalog + live patch meta snapshot |
+| `GET /api/meta/status` / `POST /api/meta/sync` | Inspect background auto-sync status or trigger immediate patch sync |
+| `POST /api/auth/register` / `login` / `logout` / `GET /api/auth/me` | Captain account authentication (`scrypt` + HMAC session token) |
+| `GET /api/dashboard` / `DELETE /api/dashboard/drafts/:code` | Personal draft analytics, favorite heroes, and saved draft management |
+| `POST /api/rooms` / `GET /api/rooms/:code` | Create room (`bot` / `solo` / `versus`) and fetch live state + `DraftAnalysisReport` |
+| `GET /api/drafts` / `POST /api/analyze` | List recent completed drafts / stateless lineup evaluation |
+| `room:join` / `room:ready` / `room:hover` / `room:lock` / `room:rematch` | Real-time Socket.IO draft synchronization & bot automation |
 
-## Free Production Deployment (Neon + Render + Vercel)
-
-1. **Database (Neon Postgres)**: Create a free PostgreSQL database at [neon.tech](https://neon.tech) and copy the `DATABASE_URL` connection string.
-2. **Backend (Render)**: Connect this repo on Render using [render.yaml](render.yaml), set `DATABASE_URL` and `CORS_ORIGIN` (your Vercel URL), and deploy.
-3. **Frontend (Vercel)**: Import this repo on Vercel with Root Directory set to `apps/web` (uses `apps/web/vercel.json`), set `NEXT_PUBLIC_API_URL` to your Render backend URL, and deploy.
+---
 
 ## Testing & Verification
 
