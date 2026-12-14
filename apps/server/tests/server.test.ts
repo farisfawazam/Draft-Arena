@@ -1,9 +1,11 @@
 import {
+  createInitialRoomState,
   getMetaSnapshot,
   HEROES,
   RONE_POSITIONS_URL,
   RONE_RANK_URL,
   RONE_VERSION_URL,
+  startDraftRoom,
   updateHeroCatalog,
   type FetchLike,
   type RoomJoinedPayload,
@@ -14,6 +16,7 @@ import request from 'supertest';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { createServerApp, type ServerAppInstance } from '../src/app';
 import { InMemoryDraftRepository } from '../src/repositories/draftRepository';
+import { chooseSmartBotHero } from '../src/services/aiBotService';
 
 function waitForEvent<T>(socket: Socket, event: string): Promise<T> {
   return new Promise((resolve, reject) => {
@@ -529,5 +532,91 @@ describe('DraftArena Server REST + Socket.IO', () => {
     expect(geminiRes.status).toBe(200);
     expect(geminiRes.body.playbook.source).toBe('gemini');
     expect(geminiRes.body.playbook.overview).toContain('ONIC');
+  });
+
+  it('uses Gemini tactical selector for Pro Bot with strict legal validation and heuristic fallback', async () => {
+    let state = startDraftRoom(
+      createInitialRoomState({
+        code: 'AIBOT1',
+        mode: 'ranked_6ban',
+        controlMode: 'bot',
+        botSide: 'red',
+        botDifficulty: 'pro',
+        turnSeconds: 30,
+        blueTeamName: 'Player',
+        redTeamName: 'GeminiBot',
+      }),
+    );
+    state = {
+      ...state,
+      currentStepIndex: 7, // Red Pick 1
+      bluePicks: ['fanny', null, null, null, null],
+      blueBans: ['marcel', 'masha', 'sun'],
+      redBans: ['obsidia', 'belerick', 'nolan'],
+    };
+
+    // 1. Without API key -> heuristic fallback
+    const heuristicDecision = await chooseSmartBotHero(state, { apiKey: '' });
+    expect(heuristicDecision?.source).toBe('heuristic');
+    expect(heuristicDecision?.heroId).toBeTruthy();
+
+    // 2. With valid Gemini candidate response (e.g. khufra vs fanny) -> gemini source
+    const geminiDecision = await chooseSmartBotHero(state, {
+      apiKey: 'test-key',
+      fetchImpl: async () => ({
+        ok: true,
+        status: 200,
+        json: async () => ({
+          candidates: [
+            {
+              content: {
+                parts: [
+                  {
+                    text: JSON.stringify({
+                      heroId: 'khufra',
+                      reason: 'Hard counters Fanny mobility early.',
+                    }),
+                  },
+                ],
+              },
+            },
+          ],
+        }),
+      }),
+    });
+    expect(geminiDecision?.source).toBe('gemini');
+    expect(geminiDecision?.heroId).toBe('khufra');
+
+    // 3. Hallucinated / already-picked heroId -> safely falls back to heuristic
+    const fallbackOnInvalid = await chooseSmartBotHero(state, {
+      apiKey: 'test-key',
+      fetchImpl: async () => ({
+        ok: true,
+        status: 200,
+        json: async () => ({
+          candidates: [
+            {
+              content: {
+                parts: [{ text: JSON.stringify({ heroId: 'fanny' }) }],
+              },
+            },
+          ],
+        }),
+      }),
+    });
+    expect(fallbackOnInvalid?.source).toBe('heuristic');
+    expect(fallbackOnInvalid?.heroId).not.toBe('fanny');
+
+    // 4. API failure -> safely falls back to heuristic
+    const fallbackOnError = await chooseSmartBotHero(state, {
+      apiKey: 'test-key',
+      fetchImpl: async () => ({
+        ok: false,
+        status: 429,
+        json: async () => ({}),
+      }),
+    });
+    expect(fallbackOnError?.source).toBe('heuristic');
+    expect(fallbackOnError?.heroId).toBeTruthy();
   });
 });

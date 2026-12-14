@@ -22,6 +22,10 @@ export default defineConfig({
           value: process.env.GEMINI_MODEL ?? "gemini-2.5-flash",
           required: false,
         },
+        GEMINI_BOT_MODEL: {
+          value: process.env.GEMINI_BOT_MODEL ?? "gemini-2.5-flash",
+          required: false,
+        },
       },
     },
   },

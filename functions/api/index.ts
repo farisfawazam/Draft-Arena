@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import {
   analyzeDraft,
   analyzeDraftSchema,
+  analyzeTeam,
   applyDraftAction,
   canLockHero,
   chooseBotHero,
@@ -17,6 +18,7 @@ import {
   lockHeroSchema,
   loginSchema,
   readyRoomSchema,
+  recommendHeroes,
   registerSchema,
   rematchRoomSchema,
   searchHeroes,
@@ -731,6 +733,108 @@ async function generateCoachPlaybook(
   }
 }
 
+async function chooseSmartBotHero(
+  state: DraftRoomState,
+): Promise<{ heroId: string; source: 'gemini' | 'heuristic' } | null> {
+  const step = getCurrentStep(state);
+  if (!step) return null;
+
+  const fallbackHeroId = chooseBotHero(state);
+  if (!fallbackHeroId) return null;
+
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (state.botDifficulty === 'normal' || !apiKey) {
+    return { heroId: fallbackHeroId, source: 'heuristic' };
+  }
+
+  const candidates = recommendHeroes(state, step.side, 14);
+  if (candidates.length === 0) {
+    return { heroId: fallbackHeroId, source: 'heuristic' };
+  }
+
+  const candidateIds = new Set(candidates.map((c) => c.heroId));
+  const botSide: Side = step.side;
+  const enemySide: Side = botSide === 'blue' ? 'red' : 'blue';
+
+  const allyPicks = botSide === 'blue' ? state.bluePicks : state.redPicks;
+  const enemyPicks = enemySide === 'blue' ? state.bluePicks : state.redPicks;
+  const allyBans = botSide === 'blue' ? state.blueBans : state.redBans;
+  const enemyBans = enemySide === 'blue' ? state.blueBans : state.redBans;
+
+  const allyAnalysis = analyzeTeam(allyPicks, botSide);
+  const enemyAnalysis = analyzeTeam(enemyPicks, enemySide);
+
+  const candidateLines = candidates
+    .map((c) => {
+      const h = getHeroById(c.heroId);
+      if (!h) return null;
+      return `- ${h.id} (${h.name}): lanes=[${h.lanes.join('/')}], role=${h.primaryRole}, dmg=${h.damageType}, tier=${h.meta.tier}, WR=${h.meta.winRate}%, BR=${h.meta.banRate}%, notes=[${c.reasons.join('; ')}]`;
+    })
+    .filter((line): line is string => Boolean(line))
+    .join('\n');
+
+  const prompt = [
+    'You are a pro Mobile Legends: Bang Bang (MLBB) MPL drafter.',
+    `Task: Pick the single strongest ${step.type.toUpperCase()} for ${botSide.toUpperCase()} side during ${step.phaseLabel}.`,
+    `Mode: ${state.mode} | Step ${state.currentStepIndex + 1}`,
+    `Allied Picks: [${joinHeroNames(allyPicks)}] | Unfilled Ally Lanes: [${allyAnalysis.missingLanes.join(', ') || 'Complete'}]`,
+    `Enemy Picks: [${joinHeroNames(enemyPicks)}] | Unfilled Enemy Lanes: [${enemyAnalysis.missingLanes.join(', ') || 'Complete'}]`,
+    `Bans: Blue=[${joinHeroNames(allyBans)}], Red=[${joinHeroNames(enemyBans)}]`,
+    step.type === 'ban'
+      ? 'Ban Strategy: Deny S+ priority meta threats, target unfilled enemy lanes in Ban Phase 2, or ban hard counters to your current picks.'
+      : 'Pick Strategy: Secure flex/meta power early, fill missing ally lanes cleanly, balance physical/magic damage + frontline CC, and counter enemy picks.',
+    'Candidate legal hero IDs (you MUST choose one exact id from this list):',
+    candidateLines,
+    'Return ONLY valid JSON: {"heroId":"<exact_id_from_list>","reason":"<short 6-10 word reason>"}',
+  ].join('\n');
+
+  const model =
+    process.env.GEMINI_BOT_MODEL ?? process.env.GEMINI_MODEL ?? 'gemini-2.5-flash';
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 4000);
+
+  try {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      signal: controller.signal,
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: {
+          responseMimeType: 'application/json',
+          temperature: 0.25,
+          maxOutputTokens: 160,
+        },
+      }),
+    });
+
+    if (!res.ok) return { heroId: fallbackHeroId, source: 'heuristic' };
+    const payload = (await res.json()) as {
+      candidates?: { content?: { parts?: { text?: string }[] } }[];
+    };
+    const rawText = payload?.candidates?.[0]?.content?.parts?.[0]?.text;
+    if (!rawText) return { heroId: fallbackHeroId, source: 'heuristic' };
+
+    const parsed = JSON.parse(rawText) as { heroId?: string };
+    const chosenId = typeof parsed.heroId === 'string' ? parsed.heroId.trim() : '';
+
+    if (
+      chosenId &&
+      candidateIds.has(chosenId) &&
+      canLockHero(state, botSide, chosenId).ok
+    ) {
+      return { heroId: chosenId, source: 'gemini' };
+    }
+
+    return { heroId: fallbackHeroId, source: 'heuristic' };
+  } catch {
+    return { heroId: fallbackHeroId, source: 'heuristic' };
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
 // ---------------------------------------------------------------------------
 // Realtime Draft State, Smart Bot & Cross-Isolate WebSocket Sync
 // ---------------------------------------------------------------------------
@@ -745,6 +849,7 @@ const clients = new Map<WebSocket, SocketClientEntry>();
 const roomPollSnapshots = new Map<string, string>();
 const botTimers = new Map<string, ReturnType<typeof setTimeout>>();
 const turnTimers = new Map<string, ReturnType<typeof setTimeout>>();
+const botInFlight = new Map<string, number>();
 
 let metaSyncStatus = {
   isSyncing: false,
@@ -797,6 +902,7 @@ function broadcastRoomHover(
 }
 
 function clearRoomTimers(code: string): void {
+  botInFlight.delete(code);
   const bt = botTimers.get(code);
   if (bt) {
     clearTimeout(bt);
@@ -862,10 +968,34 @@ function scheduleRoomTimers(state: DraftRoomState): void {
     const botSide: Side = state.botSide ?? 'red';
     if (step.side === botSide) {
       const expectedStepIndex = state.currentStepIndex;
-      const chosenHeroId = chooseBotHero(state);
-      if (!chosenHeroId) return;
+      const expectedCreatedAt = state.createdAt;
+      botInFlight.set(state.code, expectedStepIndex);
 
-      const bt = setTimeout(() => {
+      void Promise.all([
+        chooseSmartBotHero(state),
+        new Promise<void>((resolve) => {
+          const t = setTimeout(resolve, 750);
+          t.unref?.();
+          botTimers.set(state.code, t);
+        }),
+      ]).then(async ([decision]) => {
+        if (botInFlight.get(state.code) !== expectedStepIndex) return;
+
+        const current = await getRoomByCode(state.code);
+        if (
+          !current ||
+          current.status !== 'active' ||
+          current.currentStepIndex !== expectedStepIndex ||
+          current.createdAt !== expectedCreatedAt
+        ) {
+          return;
+        }
+        const activeStep = getCurrentStep(current);
+        if (!activeStep || activeStep.side !== botSide) return;
+
+        const chosenHeroId = decision?.heroId ?? chooseBotHero(current);
+        if (!chosenHeroId) return;
+
         broadcastRoomHover(state.code, chosenHeroId, botSide);
 
         const lockTimer = setTimeout(() => {
@@ -874,12 +1004,13 @@ function scheduleRoomTimers(state: DraftRoomState): void {
             if (
               !latest ||
               latest.status !== 'active' ||
-              latest.currentStepIndex !== expectedStepIndex
+              latest.currentStepIndex !== expectedStepIndex ||
+              latest.createdAt !== expectedCreatedAt
             ) {
               return;
             }
-            const activeStep = getCurrentStep(latest);
-            if (!activeStep || activeStep.side !== botSide) return;
+            const lockStep = getCurrentStep(latest);
+            if (!lockStep || lockStep.side !== botSide) return;
 
             const validation = canLockHero(latest, botSide, chosenHeroId);
             const resolved = validation.ok
@@ -887,6 +1018,7 @@ function scheduleRoomTimers(state: DraftRoomState): void {
               : chooseBotHero(latest);
             if (!resolved) return;
 
+            botInFlight.delete(state.code);
             const nextState = applyDraftAction(latest, {
               side: botSide,
               heroId: resolved,
@@ -899,9 +1031,7 @@ function scheduleRoomTimers(state: DraftRoomState): void {
         }, 400);
         lockTimer.unref?.();
         botTimers.set(state.code, lockTimer);
-      }, 750);
-      bt.unref?.();
-      botTimers.set(state.code, bt);
+      });
     }
   }
 }
@@ -995,6 +1125,7 @@ app.get('/health', async (c) => {
     uptimeSeconds: Math.floor((Date.now() - startedAt) / 1000),
     patchVersion: getMetaSnapshot().patchVersion,
     heroCount: HEROES.length,
+    aiBotEnabled: Boolean(process.env.GEMINI_API_KEY),
   });
 });
 

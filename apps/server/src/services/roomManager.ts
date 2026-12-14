@@ -12,11 +12,13 @@ import {
   type ClientToServerEvents,
   type CreateRoomInput,
   type DraftRoomState,
+  type FetchLike,
   type ServerToClientEvents,
   type Side,
 } from '@draft-arena/shared';
 import type { Server, Socket } from 'socket.io';
 import type { DraftRepository } from '../repositories/draftRepository';
+import { chooseSmartBotHero } from './aiBotService';
 
 interface ManagedRoom {
   state: DraftRoomState;
@@ -32,6 +34,8 @@ interface ManagedRoom {
 export interface RoomManagerOptions {
   botThinkDelayMs?: number;
   botLockDelayMs?: number;
+  geminiApiKey?: string;
+  botFetchImpl?: FetchLike;
 }
 
 const ROOM_CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -55,6 +59,8 @@ export class RoomManager {
   private io: Server<ClientToServerEvents, ServerToClientEvents> | null = null;
   private readonly botThinkDelayMs: number;
   private readonly botLockDelayMs: number;
+  private readonly geminiApiKey?: string;
+  private readonly botFetchImpl?: FetchLike;
 
   constructor(
     private readonly repository: DraftRepository,
@@ -62,6 +68,8 @@ export class RoomManager {
   ) {
     this.botThinkDelayMs = options.botThinkDelayMs ?? 750;
     this.botLockDelayMs = options.botLockDelayMs ?? 400;
+    this.geminiApiKey = options.geminiApiKey;
+    this.botFetchImpl = options.botFetchImpl;
   }
 
   attachIo(io: Server<ClientToServerEvents, ServerToClientEvents>): void {
@@ -210,14 +218,34 @@ export class RoomManager {
     const step = getCurrentStep(managed.state);
     if (!step || step.side !== botSide) return;
 
-    const chosenHeroId = chooseBotHero(managed.state);
-    if (!chosenHeroId) return;
+    const snapshotState = managed.state;
+    const expectedStepIndex = snapshotState.currentStepIndex;
+    const expectedCreatedAt = snapshotState.createdAt;
 
-    managed.botHoverTimer = setTimeout(() => {
+    void Promise.all([
+      chooseSmartBotHero(snapshotState, {
+        apiKey: this.geminiApiKey,
+        fetchImpl: this.botFetchImpl,
+      }),
+      new Promise<void>((resolve) => {
+        managed.botHoverTimer = setTimeout(resolve, this.botThinkDelayMs);
+      }),
+    ]).then(([decision]) => {
       const current = this.rooms.get(code);
-      if (!current || current.state.status !== 'active') return;
+      if (
+        !current ||
+        current.state.status !== 'active' ||
+        current.state.currentStepIndex !== expectedStepIndex ||
+        current.state.createdAt !== expectedCreatedAt
+      ) {
+        return;
+      }
+
       const activeStep = getCurrentStep(current.state);
       if (!activeStep || activeStep.side !== botSide) return;
+
+      const chosenHeroId = decision?.heroId ?? chooseBotHero(current.state);
+      if (!chosenHeroId) return;
 
       current.state = {
         ...current.state,
@@ -231,7 +259,7 @@ export class RoomManager {
       current.botLockTimer = setTimeout(() => {
         void this.executeBotLock(code, botSide, chosenHeroId);
       }, this.botLockDelayMs);
-    }, this.botThinkDelayMs);
+    });
   }
 
   private async executeBotLock(

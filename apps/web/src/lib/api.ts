@@ -69,6 +69,7 @@ export interface HealthResponse {
   uptimeSeconds: number;
   patchVersion?: string;
   heroCount?: number;
+  aiBotEnabled?: boolean;
 }
 
 export interface MetaSyncStatus {

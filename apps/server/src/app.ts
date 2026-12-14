@@ -55,6 +55,7 @@ export interface ServerAppOptions {
   geminiApiKey?: string;
   botThinkDelayMs?: number;
   botLockDelayMs?: number;
+  botFetchImpl?: FetchLike;
 }
 
 export interface ServerAppInstance {
@@ -115,6 +116,8 @@ export function createServerApp(
   const roomManager = new RoomManager(repository, {
     botThinkDelayMs: options.botThinkDelayMs,
     botLockDelayMs: options.botLockDelayMs,
+    geminiApiKey: options.geminiApiKey,
+    botFetchImpl: options.botFetchImpl,
   });
   const metaSyncService = new MetaSyncService({
     repository,
@@ -189,6 +192,7 @@ export function createServerApp(
       uptimeSeconds: Math.floor((Date.now() - startedAt) / 1000),
       patchVersion: getMetaSnapshot().patchVersion,
       heroCount: HEROES.length,
+      aiBotEnabled: Boolean(options.geminiApiKey ?? process.env.GEMINI_API_KEY),
     });
   });
 

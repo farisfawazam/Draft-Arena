@@ -16,7 +16,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
 import { HeroBadge } from '@/components/HeroBadge';
 import { LobbyRecentSkeleton } from '@/components/Skeleton';
-import { createRoom, listRecentDrafts } from '@/lib/api';
+import { createRoom, getHealth, listRecentDrafts } from '@/lib/api';
 
 const SEGMENT_TRACK =
   'grid gap-1 rounded-[4px] border border-white/[0.08] bg-[#0B0D11] p-1';
@@ -42,6 +42,7 @@ export default function LobbyPage() {
   const [joinCode, setJoinCode] = useState('');
   const [recentDrafts, setRecentDrafts] = useState<DraftRoomState[]>([]);
   const [loadingRecent, setLoadingRecent] = useState(true);
+  const [aiBotEnabled, setAiBotEnabled] = useState(false);
 
   const priorityWatch = useMemo(
     () =>
@@ -53,6 +54,13 @@ export default function LobbyPage() {
 
   useEffect(() => {
     let mounted = true;
+    getHealth()
+      .then((h) => {
+        if (mounted) setAiBotEnabled(Boolean(h.aiBotEnabled));
+      })
+      .catch(() => {
+        // Ignore if backend is offline on initial render
+      });
     listRecentDrafts(8)
       .then((drafts) => {
         if (mounted) setRecentDrafts(drafts);
@@ -368,9 +376,16 @@ export default function LobbyPage() {
               </div>
 
               <div className="space-y-1.5">
-                <span className="block text-xs font-semibold text-[#B4BAC6]">
-                  Bot Difficulty
-                </span>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="block text-xs font-semibold text-[#B4BAC6]">
+                    Bot Difficulty
+                  </span>
+                  {aiBotEnabled && (
+                    <span className="rounded-[2px] border border-[#E5A93C]/40 bg-[#E5A93C]/12 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#F2C05E]">
+                      Gemini AI Active
+                    </span>
+                  )}
+                </div>
                 <div className="grid grid-cols-2 gap-1.5">
                   <button
                     type="button"

@@ -41,7 +41,7 @@ import { DraftSlotColumn } from '@/components/DraftSlotColumn';
 import { HeroBadge } from '@/components/HeroBadge';
 import { RecommendationStrip } from '@/components/RecommendationStrip';
 import { RoomArenaSkeleton } from '@/components/Skeleton';
-import { fetchHeroesSnapshot, getRoom } from '@/lib/api';
+import { fetchHeroesSnapshot, getHealth, getRoom } from '@/lib/api';
 import { createDraftSocket, type TypedDraftSocket } from '@/lib/socket';
 import {
   isSoundMuted,
@@ -103,6 +103,7 @@ function LiveDraftArenaInner() {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [storedTokens, setStoredTokens] = useState<StoredTokens>({});
   const [muted, setMuted] = useState(false);
+  const [aiBotEnabled, setAiBotEnabled] = useState(false);
 
   const socketRef = useRef<TypedDraftSocket | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
@@ -112,6 +113,15 @@ function LiveDraftArenaInner() {
 
   useEffect(() => {
     setMuted(isSoundMuted());
+    let active = true;
+    getHealth()
+      .then((h) => {
+        if (active) setAiBotEnabled(Boolean(h.aiBotEnabled));
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
   }, []);
 
   // Resolve token from URL or sessionStorage
@@ -1059,7 +1069,9 @@ function LiveDraftArenaInner() {
                       ? `Select a hero to ${currentStep?.type ?? 'lock'}. Press / to search.`
                       : room.controlMode === 'bot' &&
                           currentStep?.side === room.botSide
-                        ? 'DraftBot is analyzing counters & thinking...'
+                        ? aiBotEnabled && room.botDifficulty !== 'normal'
+                          ? 'DraftBot (Gemini AI) is analyzing counters & thinking...'
+                          : 'DraftBot is analyzing counters & thinking...'
                         : `Waiting for ${currentStep?.side.toUpperCase()} captain...`}
                 </p>
               )}

@@ -261,6 +261,23 @@ export function recommendHeroes(
         }
       }
 
+      if (enemies.length >= 2 && enemyAnalysis.missingLanes.length > 0) {
+        const targetLanes = hero.lanes.filter((lane) =>
+          enemyAnalysis.missingLanes.includes(lane),
+        );
+        if (
+          targetLanes.length > 0 &&
+          (hero.meta.tier === 'S+' ||
+            hero.meta.tier === 'S' ||
+            hero.meta.winRate >= 52)
+        ) {
+          score += 16;
+          reasons.push(`Targets enemy's unfilled ${targetLanes[0]}`);
+        } else if (targetLanes.length === 0) {
+          score -= 14;
+        }
+      }
+
       if (reasons.length === 0) {
         reasons.push(`${hero.meta.winRate}% WR • ${hero.lanes[0]}`);
       }
@@ -308,7 +325,7 @@ export function recommendHeroes(
       }
     }
 
-    // 4. Missing-lane fill bonus (+20)
+    // 4. Missing-lane fill bonus (+20) & lane-overlap guard (-26)
     const fillableMissing = hero.lanes.filter((lane) =>
       allyAnalysis.missingLanes.includes(lane),
     );
@@ -317,6 +334,8 @@ export function recommendHeroes(
       if (allies.length > 0) {
         reasons.push(`Fills ${fillableMissing[0]}`);
       }
+    } else if (allies.length >= 1 && allyAnalysis.missingLanes.length > 0) {
+      score -= 26;
     }
 
     // 5. Damage-balance bonus (+12)
