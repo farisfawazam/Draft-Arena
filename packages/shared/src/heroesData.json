@@ -1,7 +1,7 @@
 {
   "metaSnapshot": {
     "patchVersion": "2.1.18",
-    "syncedAt": "2026-12-17T09:12:28.397Z",
+    "syncedAt": "2026-12-21T10:00:46.587Z",
     "rankScope": "Mythical Glory (7d)",
     "source": "arena.rone.dev (Official MLBB Stats)"
   },
@@ -21,9 +21,9 @@
       "meta": {
         "tier": "S+",
         "winRate": 56.9,
-        "pickRate": 0.33,
-        "banRate": 66.7,
-        "metaScore": 87.5,
+        "pickRate": 0.32,
+        "banRate": 66.3,
+        "metaScore": 87.4,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -64,9 +64,9 @@
       "meta": {
         "tier": "S+",
         "winRate": 59.5,
-        "pickRate": 0.6,
-        "banRate": 58.7,
-        "metaScore": 86.8,
+        "pickRate": 0.59,
+        "banRate": 57.9,
+        "metaScore": 86.3,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -105,10 +105,10 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9c3daef5625bfade5c4cb8a219845dd3.png",
       "meta": {
         "tier": "S+",
-        "winRate": 52.6,
-        "pickRate": 2.12,
-        "banRate": 66.7,
-        "metaScore": 82.8,
+        "winRate": 52.7,
+        "pickRate": 2.09,
+        "banRate": 66.3,
+        "metaScore": 83,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -149,10 +149,10 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_117b5cdcc13232157075ce7b7f6177e9.png",
       "meta": {
         "tier": "S+",
-        "winRate": 52.3,
+        "winRate": 52.4,
         "pickRate": 1.5,
-        "banRate": 61.6,
-        "metaScore": 75.8,
+        "banRate": 61.2,
+        "metaScore": 76,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -190,10 +190,10 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png",
       "meta": {
         "tier": "S+",
-        "winRate": 50.8,
-        "pickRate": 1.57,
-        "banRate": 57.3,
-        "metaScore": 67.6,
+        "winRate": 51,
+        "pickRate": 1.54,
+        "banRate": 57,
+        "metaScore": 68.1,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -233,9 +233,9 @@
       "meta": {
         "tier": "S+",
         "winRate": 50.5,
-        "pickRate": 1.94,
-        "banRate": 47.9,
-        "metaScore": 64,
+        "pickRate": 1.89,
+        "banRate": 48,
+        "metaScore": 63.7,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -284,10 +284,10 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_71224844b111f09367df00e4f9b97753.png",
       "meta": {
         "tier": "S+",
-        "winRate": 50,
-        "pickRate": 0.76,
-        "banRate": 82.7,
-        "metaScore": 61.7,
+        "winRate": 50.1,
+        "pickRate": 0.75,
+        "banRate": 82.6,
+        "metaScore": 62,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -330,9 +330,9 @@
       "meta": {
         "tier": "S+",
         "winRate": 52.3,
-        "pickRate": 1.54,
-        "banRate": 34.9,
-        "metaScore": 61.4,
+        "pickRate": 1.52,
+        "banRate": 34.3,
+        "metaScore": 60.9,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -372,9 +372,9 @@
       "meta": {
         "tier": "S",
         "winRate": 54.4,
-        "pickRate": 1.27,
-        "banRate": 16.9,
-        "metaScore": 58.3,
+        "pickRate": 1.28,
+        "banRate": 17.2,
+        "metaScore": 58.5,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -413,10 +413,10 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ff4de3b0aabd1d2f6e184db1c831f6a9.png",
       "meta": {
         "tier": "S+",
-        "winRate": 52.6,
+        "winRate": 52.7,
         "pickRate": 0.59,
-        "banRate": 36.2,
-        "metaScore": 56.3,
+        "banRate": 36.4,
+        "metaScore": 56.8,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -468,9 +468,9 @@
       "meta": {
         "tier": "S",
         "winRate": 53.2,
-        "pickRate": 1.38,
-        "banRate": 19.3,
-        "metaScore": 55.4,
+        "pickRate": 1.36,
+        "banRate": 19.8,
+        "metaScore": 55.5,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -509,10 +509,10 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_0bd96658e5b8ec578226ea1622bd7231.png",
       "meta": {
         "tier": "S",
-        "winRate": 57.4,
-        "pickRate": 0.61,
-        "banRate": 0.9,
-        "metaScore": 55.1,
+        "winRate": 57.3,
+        "pickRate": 0.62,
+        "banRate": 1,
+        "metaScore": 55.2,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -552,9 +552,9 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6bbfac806f29d29f17fea9e98d2d2fee.png",
       "meta": {
         "tier": "S",
-        "winRate": 53.3,
-        "pickRate": 0.97,
-        "banRate": 20.7,
+        "winRate": 53.1,
+        "pickRate": 1.01,
+        "banRate": 21.6,
         "metaScore": 53.5,
         "rankSource": "Mythical Glory (7d)"
       },
@@ -581,6 +581,48 @@
       ]
     },
     {
+      "id": "bruno",
+      "slug": "bruno",
+      "name": "Bruno",
+      "title": "Finisher • Burst",
+      "primaryRole": "Marksman",
+      "lanes": [
+        "Gold"
+      ],
+      "damageType": "physical",
+      "accentColor": "#34D399",
+      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2a733ac5b7d1f97093e82940af6f5008.png",
+      "meta": {
+        "tier": "S",
+        "winRate": 55.2,
+        "pickRate": 1.27,
+        "banRate": 1.7,
+        "metaScore": 53.3,
+        "rankSource": "Mythical Glory (7d)"
+      },
+      "stats": {
+        "early": 5,
+        "mid": 7,
+        "late": 10,
+        "durability": 2,
+        "crowdControl": 2,
+        "mobility": 6,
+        "burst": 8
+      },
+      "counters": [
+        "hanabi",
+        "miya"
+      ],
+      "counteredBy": [
+        "gatotkaca",
+        "fredrinn"
+      ],
+      "synergies": [
+        "franco",
+        "khufra"
+      ]
+    },
+    {
       "id": "eudora",
       "slug": "eudora",
       "name": "Eudora",
@@ -594,10 +636,10 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_87b2a655b254c136dce8976e21935a80.png",
       "meta": {
         "tier": "S+",
-        "winRate": 50.7,
-        "pickRate": 1.6,
-        "banRate": 30.5,
-        "metaScore": 52.7,
+        "winRate": 50.8,
+        "pickRate": 1.61,
+        "banRate": 30.3,
+        "metaScore": 53.1,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -637,10 +679,10 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3ecd2c0843df7ec85044dafff6bf4553.png",
       "meta": {
         "tier": "S",
-        "winRate": 54.1,
-        "pickRate": 1.17,
-        "banRate": 10.3,
-        "metaScore": 52.7,
+        "winRate": 54.2,
+        "pickRate": 1.15,
+        "banRate": 10.2,
+        "metaScore": 52.9,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -678,45 +720,46 @@
       ]
     },
     {
-      "id": "bruno",
-      "slug": "bruno",
-      "name": "Bruno",
-      "title": "Finisher • Burst",
-      "primaryRole": "Marksman",
+      "id": "xavier",
+      "slug": "xavier",
+      "name": "Xavier",
+      "title": "Damage • Burst",
+      "primaryRole": "Mage",
       "lanes": [
-        "Gold"
+        "Mid"
       ],
-      "damageType": "physical",
-      "accentColor": "#34D399",
-      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2a733ac5b7d1f97093e82940af6f5008.png",
+      "damageType": "magic",
+      "accentColor": "#C084FC",
+      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_df0a8dfc494f85ed9bbc4512cc1e5d3c.png",
       "meta": {
-        "tier": "S",
-        "winRate": 55.2,
-        "pickRate": 1.2,
-        "banRate": 1.4,
-        "metaScore": 52.6,
+        "tier": "A",
+        "winRate": 52.6,
+        "pickRate": 2.44,
+        "banRate": 3.5,
+        "metaScore": 51.8,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
-        "early": 5,
-        "mid": 7,
-        "late": 10,
+        "early": 8,
+        "mid": 8,
+        "late": 9,
         "durability": 2,
-        "crowdControl": 2,
+        "crowdControl": 8,
         "mobility": 6,
-        "burst": 8
+        "burst": 10
       },
       "counters": [
         "hanabi",
-        "miya"
+        "faramis"
       ],
       "counteredBy": [
-        "gatotkaca",
-        "fredrinn"
+        "benedetta",
+        "hayabusa",
+        "natalia"
       ],
       "synergies": [
-        "franco",
-        "khufra"
+        "carmilla",
+        "atlas"
       ]
     },
     {
@@ -733,10 +776,10 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b1bdf46136cb8a7903dae6d58e8349cb.png",
       "meta": {
         "tier": "A",
-        "winRate": 56,
+        "winRate": 55.9,
         "pickRate": 0.27,
         "banRate": 6.3,
-        "metaScore": 51.7,
+        "metaScore": 51.3,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -773,49 +816,6 @@
       ]
     },
     {
-      "id": "xavier",
-      "slug": "xavier",
-      "name": "Xavier",
-      "title": "Damage • Burst",
-      "primaryRole": "Mage",
-      "lanes": [
-        "Mid"
-      ],
-      "damageType": "magic",
-      "accentColor": "#C084FC",
-      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_df0a8dfc494f85ed9bbc4512cc1e5d3c.png",
-      "meta": {
-        "tier": "A",
-        "winRate": 52.6,
-        "pickRate": 2.44,
-        "banRate": 3.3,
-        "metaScore": 51.7,
-        "rankSource": "Mythical Glory (7d)"
-      },
-      "stats": {
-        "early": 8,
-        "mid": 8,
-        "late": 9,
-        "durability": 2,
-        "crowdControl": 8,
-        "mobility": 6,
-        "burst": 10
-      },
-      "counters": [
-        "hanabi",
-        "faramis"
-      ],
-      "counteredBy": [
-        "benedetta",
-        "hayabusa",
-        "natalia"
-      ],
-      "synergies": [
-        "carmilla",
-        "atlas"
-      ]
-    },
-    {
       "id": "khufra",
       "slug": "khufra",
       "name": "Khufra",
@@ -831,8 +831,8 @@
         "tier": "A",
         "winRate": 55.5,
         "pickRate": 0.58,
-        "banRate": 5,
-        "metaScore": 51.2,
+        "banRate": 5.2,
+        "metaScore": 51.3,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -882,10 +882,10 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_bf16690876761b80822df90eb3320d69.png",
       "meta": {
         "tier": "A",
-        "winRate": 53.2,
-        "pickRate": 1.33,
-        "banRate": 6.2,
-        "metaScore": 47.8,
+        "winRate": 53.3,
+        "pickRate": 1.32,
+        "banRate": 6.3,
+        "metaScore": 48.2,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -911,49 +911,6 @@
       ]
     },
     {
-      "id": "gloo",
-      "slug": "gloo",
-      "name": "Gloo",
-      "title": "Regen • Control",
-      "primaryRole": "Tank",
-      "lanes": [
-        "Roam",
-        "EXP"
-      ],
-      "damageType": "magic",
-      "accentColor": "#F59E0B",
-      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c472fe0233e5ef84a3ac9ba4a229d09f.png",
-      "meta": {
-        "tier": "S+",
-        "winRate": 50.8,
-        "pickRate": 0.69,
-        "banRate": 31.2,
-        "metaScore": 46.7,
-        "rankSource": "Mythical Glory (7d)"
-      },
-      "stats": {
-        "early": 7,
-        "mid": 8,
-        "late": 7,
-        "durability": 10,
-        "crowdControl": 10,
-        "mobility": 5,
-        "burst": 3
-      },
-      "counters": [
-        "cecilion",
-        "chang_e"
-      ],
-      "counteredBy": [
-        "karrie",
-        "lesley"
-      ],
-      "synergies": [
-        "eudora",
-        "saber"
-      ]
-    },
-    {
       "id": "kalea",
       "slug": "kalea",
       "name": "Kalea",
@@ -968,10 +925,10 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4f3d4649e301c76daf20bd8811f3095c.png",
       "meta": {
         "tier": "A",
-        "winRate": 52.7,
-        "pickRate": 0.82,
-        "banRate": 14.5,
-        "metaScore": 46.5,
+        "winRate": 52.8,
+        "pickRate": 0.83,
+        "banRate": 14.8,
+        "metaScore": 47.1,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -998,6 +955,91 @@
       ]
     },
     {
+      "id": "gloo",
+      "slug": "gloo",
+      "name": "Gloo",
+      "title": "Regen • Control",
+      "primaryRole": "Tank",
+      "lanes": [
+        "Roam",
+        "EXP"
+      ],
+      "damageType": "magic",
+      "accentColor": "#F59E0B",
+      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c472fe0233e5ef84a3ac9ba4a229d09f.png",
+      "meta": {
+        "tier": "S+",
+        "winRate": 50.8,
+        "pickRate": 0.67,
+        "banRate": 30.5,
+        "metaScore": 46.2,
+        "rankSource": "Mythical Glory (7d)"
+      },
+      "stats": {
+        "early": 7,
+        "mid": 8,
+        "late": 7,
+        "durability": 10,
+        "crowdControl": 10,
+        "mobility": 5,
+        "burst": 3
+      },
+      "counters": [
+        "cecilion",
+        "chang_e"
+      ],
+      "counteredBy": [
+        "karrie",
+        "lesley"
+      ],
+      "synergies": [
+        "eudora",
+        "saber"
+      ]
+    },
+    {
+      "id": "rafaela",
+      "slug": "rafaela",
+      "name": "Rafaela",
+      "title": "Regen • Guard",
+      "primaryRole": "Support",
+      "lanes": [
+        "Roam"
+      ],
+      "damageType": "magic",
+      "accentColor": "#FB7185",
+      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_68277dce415742c4a98883151c693a07.png",
+      "meta": {
+        "tier": "A",
+        "winRate": 53.6,
+        "pickRate": 0.73,
+        "banRate": 7.1,
+        "metaScore": 45.5,
+        "rankSource": "Mythical Glory (7d)"
+      },
+      "stats": {
+        "early": 7,
+        "mid": 7,
+        "late": 7,
+        "durability": 6,
+        "crowdControl": 7,
+        "mobility": 6,
+        "burst": 2
+      },
+      "counters": [
+        "masha",
+        "barats"
+      ],
+      "counteredBy": [
+        "ling",
+        "hayabusa"
+      ],
+      "synergies": [
+        "freya",
+        "lapu_lapu"
+      ]
+    },
+    {
       "id": "aulus",
       "slug": "aulus",
       "name": "Aulus",
@@ -1012,10 +1054,10 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_1366d775809e52ee6526b5b58d93cdff.png",
       "meta": {
         "tier": "A",
-        "winRate": 53.9,
-        "pickRate": 0.51,
-        "banRate": 6.2,
-        "metaScore": 44.6,
+        "winRate": 54.1,
+        "pickRate": 0.53,
+        "banRate": 5.9,
+        "metaScore": 45.4,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -1043,48 +1085,6 @@
       ]
     },
     {
-      "id": "rafaela",
-      "slug": "rafaela",
-      "name": "Rafaela",
-      "title": "Regen • Guard",
-      "primaryRole": "Support",
-      "lanes": [
-        "Roam"
-      ],
-      "damageType": "magic",
-      "accentColor": "#FB7185",
-      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_68277dce415742c4a98883151c693a07.png",
-      "meta": {
-        "tier": "A",
-        "winRate": 53.4,
-        "pickRate": 0.72,
-        "banRate": 7.2,
-        "metaScore": 44.6,
-        "rankSource": "Mythical Glory (7d)"
-      },
-      "stats": {
-        "early": 7,
-        "mid": 7,
-        "late": 7,
-        "durability": 6,
-        "crowdControl": 7,
-        "mobility": 6,
-        "burst": 2
-      },
-      "counters": [
-        "masha",
-        "barats"
-      ],
-      "counteredBy": [
-        "ling",
-        "hayabusa"
-      ],
-      "synergies": [
-        "freya",
-        "lapu_lapu"
-      ]
-    },
-    {
       "id": "hanabi",
       "slug": "hanabi",
       "name": "Hanabi",
@@ -1098,10 +1098,10 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8a9c1966feb34e85d7bdcc1ed01ffb5d.png",
       "meta": {
         "tier": "A",
-        "winRate": 51.6,
-        "pickRate": 1.73,
+        "winRate": 51.8,
+        "pickRate": 1.74,
         "banRate": 2,
-        "metaScore": 41.8,
+        "metaScore": 42.7,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -1127,51 +1127,6 @@
       ]
     },
     {
-      "id": "kaja",
-      "slug": "kaja",
-      "name": "Kaja",
-      "title": "Initiator • Charge",
-      "primaryRole": "Support",
-      "lanes": [
-        "Roam"
-      ],
-      "damageType": "magic",
-      "accentColor": "#FB7185",
-      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d558bb881e18a070eaeda1e1fdc248a8.png",
-      "meta": {
-        "tier": "A",
-        "winRate": 50,
-        "pickRate": 0.8,
-        "banRate": 24.7,
-        "metaScore": 40.6,
-        "rankSource": "Mythical Glory (7d)"
-      },
-      "stats": {
-        "early": 7,
-        "mid": 8,
-        "late": 7,
-        "durability": 8,
-        "crowdControl": 7,
-        "mobility": 8,
-        "burst": 2
-      },
-      "counters": [
-        "layla",
-        "ixia",
-        "vexana"
-      ],
-      "counteredBy": [
-        "kagura",
-        "yi_sun_shin",
-        "suyou"
-      ],
-      "synergies": [
-        "odette",
-        "pharsa",
-        "ixia"
-      ]
-    },
-    {
       "id": "angela",
       "slug": "angela",
       "name": "Angela",
@@ -1185,10 +1140,10 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c7e0183956b2c2fd6d3fa0b18fe46917.png",
       "meta": {
         "tier": "A",
-        "winRate": 49.5,
-        "pickRate": 1.93,
-        "banRate": 11.5,
-        "metaScore": 39.7,
+        "winRate": 49.6,
+        "pickRate": 1.94,
+        "banRate": 11.6,
+        "metaScore": 40.3,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -1239,10 +1194,10 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_63040edd0cf15b815fcbbb8b2d08d7f7.png",
       "meta": {
         "tier": "A",
-        "winRate": 51.4,
-        "pickRate": 0.7,
-        "banRate": 13.7,
-        "metaScore": 39.7,
+        "winRate": 51.6,
+        "pickRate": 0.69,
+        "banRate": 12.9,
+        "metaScore": 40,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -1267,6 +1222,51 @@
         "atlas",
         "tigreal",
         "gatotkaca"
+      ]
+    },
+    {
+      "id": "kaja",
+      "slug": "kaja",
+      "name": "Kaja",
+      "title": "Initiator • Charge",
+      "primaryRole": "Support",
+      "lanes": [
+        "Roam"
+      ],
+      "damageType": "magic",
+      "accentColor": "#FB7185",
+      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d558bb881e18a070eaeda1e1fdc248a8.png",
+      "meta": {
+        "tier": "A",
+        "winRate": 49.9,
+        "pickRate": 0.78,
+        "banRate": 23.9,
+        "metaScore": 39.6,
+        "rankSource": "Mythical Glory (7d)"
+      },
+      "stats": {
+        "early": 7,
+        "mid": 8,
+        "late": 7,
+        "durability": 8,
+        "crowdControl": 7,
+        "mobility": 8,
+        "burst": 2
+      },
+      "counters": [
+        "layla",
+        "ixia",
+        "vexana"
+      ],
+      "counteredBy": [
+        "kagura",
+        "yi_sun_shin",
+        "suyou"
+      ],
+      "synergies": [
+        "odette",
+        "pharsa",
+        "ixia"
       ]
     },
     {
@@ -1326,9 +1326,9 @@
       "meta": {
         "tier": "A",
         "winRate": 51.5,
-        "pickRate": 1.35,
-        "banRate": 1.9,
-        "metaScore": 38.5,
+        "pickRate": 1.36,
+        "banRate": 2,
+        "metaScore": 38.6,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -1367,11 +1367,11 @@
       "accentColor": "#FB7185",
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_474cea36a4bfdc7bf7d94530853a99b2.png",
       "meta": {
-        "tier": "B",
-        "winRate": 53.8,
+        "tier": "A",
+        "winRate": 54,
         "pickRate": 0.09,
         "banRate": 0.2,
-        "metaScore": 37.7,
+        "metaScore": 38.6,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -1409,11 +1409,11 @@
       "accentColor": "#C084FC",
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8d965f05f84621a51f799aeb8fb5f4c4.png",
       "meta": {
-        "tier": "B",
-        "winRate": 50.3,
-        "pickRate": 1.75,
+        "tier": "A",
+        "winRate": 50.5,
+        "pickRate": 1.74,
         "banRate": 3.6,
-        "metaScore": 37.4,
+        "metaScore": 38.1,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -1454,8 +1454,8 @@
       "meta": {
         "tier": "B",
         "winRate": 52,
-        "pickRate": 0.89,
-        "banRate": 2.2,
+        "pickRate": 0.88,
+        "banRate": 2.3,
         "metaScore": 37.3,
         "rankSource": "Mythical Glory (7d)"
       },
@@ -1551,9 +1551,9 @@
       "meta": {
         "tier": "B",
         "winRate": 49.1,
-        "pickRate": 2.25,
-        "banRate": 4.7,
-        "metaScore": 36.7,
+        "pickRate": 2.18,
+        "banRate": 4.8,
+        "metaScore": 36.2,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -1579,6 +1579,49 @@
       ]
     },
     {
+      "id": "dyrroth",
+      "slug": "dyrroth",
+      "name": "Dyrroth",
+      "title": "Charge • Burst",
+      "primaryRole": "Fighter",
+      "lanes": [
+        "EXP",
+        "Jungle"
+      ],
+      "damageType": "physical",
+      "accentColor": "#FB923C",
+      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8ec13b59871b2862d773beac2d69fa3e.png",
+      "meta": {
+        "tier": "B",
+        "winRate": 51.3,
+        "pickRate": 1.17,
+        "banRate": 1.2,
+        "metaScore": 35.9,
+        "rankSource": "Mythical Glory (7d)"
+      },
+      "stats": {
+        "early": 7,
+        "mid": 8,
+        "late": 7,
+        "durability": 5,
+        "crowdControl": 2,
+        "mobility": 8,
+        "burst": 7
+      },
+      "counters": [
+        "gord",
+        "hanabi"
+      ],
+      "counteredBy": [
+        "vexana",
+        "belerick"
+      ],
+      "synergies": [
+        "franco",
+        "kaja"
+      ]
+    },
+    {
       "id": "fredrinn",
       "slug": "fredrinn",
       "name": "Fredrinn",
@@ -1594,10 +1637,10 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dea170bfd5f26c41fb04e5edf72afedb.png",
       "meta": {
         "tier": "B",
-        "winRate": 52.1,
-        "pickRate": 0.65,
+        "winRate": 52.2,
+        "pickRate": 0.64,
         "banRate": 1.4,
-        "metaScore": 35.5,
+        "metaScore": 35.8,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -1648,10 +1691,10 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6495be044c2d28106e200f6918391d54.png",
       "meta": {
         "tier": "B",
-        "winRate": 52.1,
-        "pickRate": 0.59,
-        "banRate": 2.1,
-        "metaScore": 35.4,
+        "winRate": 52.2,
+        "pickRate": 0.57,
+        "banRate": 2,
+        "metaScore": 35.6,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -1674,6 +1717,92 @@
       "synergies": [
         "mathilda",
         "angela"
+      ]
+    },
+    {
+      "id": "badang",
+      "slug": "badang",
+      "name": "Badang",
+      "title": "Charge • Burst",
+      "primaryRole": "Fighter",
+      "lanes": [
+        "Roam",
+        "EXP"
+      ],
+      "damageType": "physical",
+      "accentColor": "#FB923C",
+      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a81815e34246147b672d48209089da9c.png",
+      "meta": {
+        "tier": "B",
+        "winRate": 50.2,
+        "pickRate": 1.41,
+        "banRate": 5.6,
+        "metaScore": 35.5,
+        "rankSource": "Mythical Glory (7d)"
+      },
+      "stats": {
+        "early": 7,
+        "mid": 8,
+        "late": 7,
+        "durability": 4,
+        "crowdControl": 5,
+        "mobility": 8,
+        "burst": 9
+      },
+      "counters": [
+        "layla",
+        "odette"
+      ],
+      "counteredBy": [
+        "wanwan",
+        "ling"
+      ],
+      "synergies": [
+        "tigreal",
+        "luo_yi"
+      ]
+    },
+    {
+      "id": "lesley",
+      "slug": "lesley",
+      "name": "Lesley",
+      "title": "Finisher • Burst",
+      "primaryRole": "Marksman",
+      "secondaryRole": "Assassin",
+      "lanes": [
+        "Gold"
+      ],
+      "damageType": "physical",
+      "accentColor": "#34D399",
+      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_08770893183018333f54a98e63c41ee3.png",
+      "meta": {
+        "tier": "B",
+        "winRate": 48.4,
+        "pickRate": 2.21,
+        "banRate": 8.3,
+        "metaScore": 35.4,
+        "rankSource": "Mythical Glory (7d)"
+      },
+      "stats": {
+        "early": 5,
+        "mid": 7,
+        "late": 10,
+        "durability": 1,
+        "crowdControl": 2,
+        "mobility": 6,
+        "burst": 9
+      },
+      "counters": [
+        "gatotkaca",
+        "fredrinn"
+      ],
+      "counteredBy": [
+        "ling",
+        "lancelot"
+      ],
+      "synergies": [
+        "minotaur",
+        "baxia"
       ]
     },
     {
@@ -1744,10 +1873,10 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_0eb32187d08f14779585a8be53b83f01.png",
       "meta": {
         "tier": "B",
-        "winRate": 52.5,
+        "winRate": 52.4,
         "pickRate": 0.47,
         "banRate": 0.4,
-        "metaScore": 35.2,
+        "metaScore": 34.8,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -1773,135 +1902,6 @@
       ]
     },
     {
-      "id": "badang",
-      "slug": "badang",
-      "name": "Badang",
-      "title": "Charge • Burst",
-      "primaryRole": "Fighter",
-      "lanes": [
-        "Roam",
-        "EXP"
-      ],
-      "damageType": "physical",
-      "accentColor": "#FB923C",
-      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a81815e34246147b672d48209089da9c.png",
-      "meta": {
-        "tier": "B",
-        "winRate": 50.1,
-        "pickRate": 1.43,
-        "banRate": 5.6,
-        "metaScore": 35.2,
-        "rankSource": "Mythical Glory (7d)"
-      },
-      "stats": {
-        "early": 7,
-        "mid": 8,
-        "late": 7,
-        "durability": 4,
-        "crowdControl": 5,
-        "mobility": 8,
-        "burst": 9
-      },
-      "counters": [
-        "layla",
-        "odette"
-      ],
-      "counteredBy": [
-        "wanwan",
-        "ling"
-      ],
-      "synergies": [
-        "tigreal",
-        "luo_yi"
-      ]
-    },
-    {
-      "id": "lesley",
-      "slug": "lesley",
-      "name": "Lesley",
-      "title": "Finisher • Burst",
-      "primaryRole": "Marksman",
-      "secondaryRole": "Assassin",
-      "lanes": [
-        "Gold"
-      ],
-      "damageType": "physical",
-      "accentColor": "#34D399",
-      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_08770893183018333f54a98e63c41ee3.png",
-      "meta": {
-        "tier": "B",
-        "winRate": 48.4,
-        "pickRate": 2.2,
-        "banRate": 8,
-        "metaScore": 35.2,
-        "rankSource": "Mythical Glory (7d)"
-      },
-      "stats": {
-        "early": 5,
-        "mid": 7,
-        "late": 10,
-        "durability": 1,
-        "crowdControl": 2,
-        "mobility": 6,
-        "burst": 9
-      },
-      "counters": [
-        "gatotkaca",
-        "fredrinn"
-      ],
-      "counteredBy": [
-        "ling",
-        "lancelot"
-      ],
-      "synergies": [
-        "minotaur",
-        "baxia"
-      ]
-    },
-    {
-      "id": "dyrroth",
-      "slug": "dyrroth",
-      "name": "Dyrroth",
-      "title": "Charge • Burst",
-      "primaryRole": "Fighter",
-      "lanes": [
-        "EXP",
-        "Jungle"
-      ],
-      "damageType": "physical",
-      "accentColor": "#FB923C",
-      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8ec13b59871b2862d773beac2d69fa3e.png",
-      "meta": {
-        "tier": "B",
-        "winRate": 51.1,
-        "pickRate": 1.15,
-        "banRate": 1.1,
-        "metaScore": 34.9,
-        "rankSource": "Mythical Glory (7d)"
-      },
-      "stats": {
-        "early": 7,
-        "mid": 8,
-        "late": 7,
-        "durability": 5,
-        "crowdControl": 2,
-        "mobility": 8,
-        "burst": 7
-      },
-      "counters": [
-        "gord",
-        "hanabi"
-      ],
-      "counteredBy": [
-        "vexana",
-        "belerick"
-      ],
-      "synergies": [
-        "franco",
-        "kaja"
-      ]
-    },
-    {
       "id": "ling",
       "slug": "ling",
       "name": "Ling",
@@ -1915,10 +1915,10 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_017bade52b9fc94bbc12615de6d75c08.png",
       "meta": {
         "tier": "B",
-        "winRate": 51.4,
+        "winRate": 51.3,
         "pickRate": 0.94,
         "banRate": 0.8,
-        "metaScore": 34.4,
+        "metaScore": 33.9,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -1954,93 +1954,6 @@
       ]
     },
     {
-      "id": "bane",
-      "slug": "bane",
-      "name": "Bane",
-      "title": "Push • Burst",
-      "primaryRole": "Fighter",
-      "secondaryRole": "Mage",
-      "lanes": [
-        "Jungle",
-        "EXP"
-      ],
-      "damageType": "hybrid",
-      "accentColor": "#FB923C",
-      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_7e4e74bb161da0f477cc0d1819fa39e6.png",
-      "meta": {
-        "tier": "B",
-        "winRate": 52,
-        "pickRate": 0.43,
-        "banRate": 0.2,
-        "metaScore": 32.7,
-        "rankSource": "Mythical Glory (7d)"
-      },
-      "stats": {
-        "early": 7,
-        "mid": 8,
-        "late": 7,
-        "durability": 5,
-        "crowdControl": 4,
-        "mobility": 6,
-        "burst": 8
-      },
-      "counters": [
-        "hylos",
-        "belerick"
-      ],
-      "counteredBy": [
-        "vale",
-        "xavier"
-      ],
-      "synergies": [
-        "tigreal",
-        "luo_yi"
-      ]
-    },
-    {
-      "id": "kadita",
-      "slug": "kadita",
-      "name": "Kadita",
-      "title": "Burst • Charge",
-      "primaryRole": "Mage",
-      "secondaryRole": "Assassin",
-      "lanes": [
-        "Mid"
-      ],
-      "damageType": "magic",
-      "accentColor": "#C084FC",
-      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_99c0a77d0e01b06ad3f4351f8ef2869c.png",
-      "meta": {
-        "tier": "B",
-        "winRate": 50.9,
-        "pickRate": 0.91,
-        "banRate": 2,
-        "metaScore": 32.7,
-        "rankSource": "Mythical Glory (7d)"
-      },
-      "stats": {
-        "early": 7,
-        "mid": 8,
-        "late": 9,
-        "durability": 4,
-        "crowdControl": 8,
-        "mobility": 8,
-        "burst": 10
-      },
-      "counters": [
-        "aurora",
-        "eudora"
-      ],
-      "counteredBy": [
-        "clint",
-        "beatrix"
-      ],
-      "synergies": [
-        "atlas",
-        "tigreal"
-      ]
-    },
-    {
       "id": "cyclops",
       "slug": "cyclops",
       "name": "Cyclops",
@@ -2055,9 +1968,9 @@
       "meta": {
         "tier": "B",
         "winRate": 51.4,
-        "pickRate": 0.73,
+        "pickRate": 0.74,
         "banRate": 0.5,
-        "metaScore": 32.6,
+        "metaScore": 32.7,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -2169,6 +2082,137 @@
       ]
     },
     {
+      "id": "alice",
+      "slug": "alice",
+      "name": "Alice",
+      "title": "Charge • Regen",
+      "primaryRole": "Tank",
+      "secondaryRole": "Mage",
+      "lanes": [
+        "EXP",
+        "Jungle"
+      ],
+      "damageType": "magic",
+      "accentColor": "#F59E0B",
+      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_18300163a5a912a84adb52b8d59b4618.png",
+      "meta": {
+        "tier": "B",
+        "winRate": 50.3,
+        "pickRate": 0.77,
+        "banRate": 7.7,
+        "metaScore": 32.3,
+        "rankSource": "Mythical Glory (7d)"
+      },
+      "stats": {
+        "early": 7,
+        "mid": 8,
+        "late": 7,
+        "durability": 6,
+        "crowdControl": 7,
+        "mobility": 6,
+        "burst": 5
+      },
+      "counters": [
+        "cecilion",
+        "chang_e"
+      ],
+      "counteredBy": [
+        "baxia",
+        "martis"
+      ],
+      "synergies": [
+        "balmond",
+        "dyrroth"
+      ]
+    },
+    {
+      "id": "bane",
+      "slug": "bane",
+      "name": "Bane",
+      "title": "Push • Burst",
+      "primaryRole": "Fighter",
+      "secondaryRole": "Mage",
+      "lanes": [
+        "Jungle",
+        "EXP"
+      ],
+      "damageType": "hybrid",
+      "accentColor": "#FB923C",
+      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_7e4e74bb161da0f477cc0d1819fa39e6.png",
+      "meta": {
+        "tier": "B",
+        "winRate": 51.9,
+        "pickRate": 0.43,
+        "banRate": 0.2,
+        "metaScore": 32.3,
+        "rankSource": "Mythical Glory (7d)"
+      },
+      "stats": {
+        "early": 7,
+        "mid": 8,
+        "late": 7,
+        "durability": 5,
+        "crowdControl": 4,
+        "mobility": 6,
+        "burst": 8
+      },
+      "counters": [
+        "hylos",
+        "belerick"
+      ],
+      "counteredBy": [
+        "vale",
+        "xavier"
+      ],
+      "synergies": [
+        "tigreal",
+        "luo_yi"
+      ]
+    },
+    {
+      "id": "kadita",
+      "slug": "kadita",
+      "name": "Kadita",
+      "title": "Burst • Charge",
+      "primaryRole": "Mage",
+      "secondaryRole": "Assassin",
+      "lanes": [
+        "Mid"
+      ],
+      "damageType": "magic",
+      "accentColor": "#C084FC",
+      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_99c0a77d0e01b06ad3f4351f8ef2869c.png",
+      "meta": {
+        "tier": "B",
+        "winRate": 50.8,
+        "pickRate": 0.91,
+        "banRate": 2.1,
+        "metaScore": 32.3,
+        "rankSource": "Mythical Glory (7d)"
+      },
+      "stats": {
+        "early": 7,
+        "mid": 8,
+        "late": 9,
+        "durability": 4,
+        "crowdControl": 8,
+        "mobility": 8,
+        "burst": 10
+      },
+      "counters": [
+        "aurora",
+        "eudora"
+      ],
+      "counteredBy": [
+        "clint",
+        "beatrix"
+      ],
+      "synergies": [
+        "atlas",
+        "tigreal"
+      ]
+    },
+    {
       "id": "melissa",
       "slug": "melissa",
       "name": "Melissa",
@@ -2183,9 +2227,9 @@
       "meta": {
         "tier": "B",
         "winRate": 52,
-        "pickRate": 0.35,
-        "banRate": 0.5,
-        "metaScore": 32.3,
+        "pickRate": 0.34,
+        "banRate": 0.4,
+        "metaScore": 32.2,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -2218,58 +2262,6 @@
         "mathilda",
         "estes",
         "minotaur"
-      ]
-    },
-    {
-      "id": "moskov",
-      "slug": "moskov",
-      "name": "Moskov",
-      "title": "Spear of Quiescence",
-      "primaryRole": "Marksman",
-      "lanes": [
-        "Gold"
-      ],
-      "damageType": "physical",
-      "accentColor": "#8B5CF6",
-      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a60a866ab6752a7f66766e720da987ea.png",
-      "meta": {
-        "tier": "B",
-        "winRate": 50.8,
-        "pickRate": 1.02,
-        "banRate": 0.2,
-        "metaScore": 32.1,
-        "rankSource": "Mythical Glory (7d)"
-      },
-      "stats": {
-        "early": 5,
-        "mid": 8,
-        "late": 10,
-        "durability": 3,
-        "crowdControl": 6,
-        "mobility": 8,
-        "burst": 8
-      },
-      "counters": [
-        "brody",
-        "granger",
-        "harith",
-        "thamuz",
-        "balmond"
-      ],
-      "counteredBy": [
-        "hayabusa",
-        "fanny",
-        "tigreal",
-        "beatrix",
-        "lancelot",
-        "natalia"
-      ],
-      "synergies": [
-        "minotaur",
-        "angela",
-        "tigreal",
-        "fredrinn",
-        "gatotkaca"
       ]
     },
     {
@@ -2331,9 +2323,9 @@
       "meta": {
         "tier": "B",
         "winRate": 50.8,
-        "pickRate": 0.92,
-        "banRate": 1.4,
-        "metaScore": 32,
+        "pickRate": 0.9,
+        "banRate": 1.5,
+        "metaScore": 31.9,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -2370,47 +2362,55 @@
       ]
     },
     {
-      "id": "alice",
-      "slug": "alice",
-      "name": "Alice",
-      "title": "Charge • Regen",
-      "primaryRole": "Tank",
-      "secondaryRole": "Mage",
+      "id": "moskov",
+      "slug": "moskov",
+      "name": "Moskov",
+      "title": "Spear of Quiescence",
+      "primaryRole": "Marksman",
       "lanes": [
-        "EXP",
-        "Jungle"
+        "Gold"
       ],
-      "damageType": "magic",
-      "accentColor": "#F59E0B",
-      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_18300163a5a912a84adb52b8d59b4618.png",
+      "damageType": "physical",
+      "accentColor": "#8B5CF6",
+      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a60a866ab6752a7f66766e720da987ea.png",
       "meta": {
         "tier": "B",
-        "winRate": 50.2,
-        "pickRate": 0.78,
-        "banRate": 7.7,
-        "metaScore": 31.9,
+        "winRate": 50.7,
+        "pickRate": 1,
+        "banRate": 0.2,
+        "metaScore": 31.6,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
-        "early": 7,
+        "early": 5,
         "mid": 8,
-        "late": 7,
-        "durability": 6,
-        "crowdControl": 7,
-        "mobility": 6,
-        "burst": 5
+        "late": 10,
+        "durability": 3,
+        "crowdControl": 6,
+        "mobility": 8,
+        "burst": 8
       },
       "counters": [
-        "cecilion",
-        "chang_e"
+        "brody",
+        "granger",
+        "harith",
+        "thamuz",
+        "balmond"
       ],
       "counteredBy": [
-        "baxia",
-        "martis"
+        "hayabusa",
+        "fanny",
+        "tigreal",
+        "beatrix",
+        "lancelot",
+        "natalia"
       ],
       "synergies": [
-        "balmond",
-        "dyrroth"
+        "minotaur",
+        "angela",
+        "tigreal",
+        "fredrinn",
+        "gatotkaca"
       ]
     },
     {
@@ -2427,10 +2427,10 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5e7b297af7c6e32a420b897aa4998071.png",
       "meta": {
         "tier": "B",
-        "winRate": 51,
-        "pickRate": 0.7,
+        "winRate": 51.1,
+        "pickRate": 0.71,
         "banRate": 1,
-        "metaScore": 31,
+        "metaScore": 31.5,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -2470,8 +2470,8 @@
         "tier": "B",
         "winRate": 49.5,
         "pickRate": 0.93,
-        "banRate": 9.2,
-        "metaScore": 30.9,
+        "banRate": 9.7,
+        "metaScore": 31.2,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -2510,10 +2510,10 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d8f170087cb2d5b71bb22a0a4664a927.png",
       "meta": {
         "tier": "B",
-        "winRate": 51.8,
+        "winRate": 51.9,
         "pickRate": 0.27,
         "banRate": 0.2,
-        "metaScore": 30.7,
+        "metaScore": 31.1,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -2553,9 +2553,9 @@
       "meta": {
         "tier": "B",
         "winRate": 50.4,
-        "pickRate": 0.97,
+        "pickRate": 0.96,
         "banRate": 1.1,
-        "metaScore": 30.6,
+        "metaScore": 30.5,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -2592,58 +2592,92 @@
       ]
     },
     {
-      "id": "benedetta",
-      "slug": "benedetta",
-      "name": "Benedetta",
-      "title": "Shadow Ranger",
-      "primaryRole": "Assassin",
-      "secondaryRole": "Fighter",
+      "id": "dori",
+      "slug": "dori",
+      "name": "Dori",
+      "title": "Mage Hero",
+      "primaryRole": "Mage",
       "lanes": [
-        "EXP",
-        "Jungle"
+        "Mid"
       ],
-      "damageType": "physical",
-      "accentColor": "#6366F1",
-      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b4a5e537894bdc00787e80e4d3ada5dd.png",
+      "damageType": "magic",
+      "accentColor": "#C084FC",
+      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_85508d0fc419b16bc58e9e52db4ff44f.png",
       "meta": {
         "tier": "B",
-        "winRate": 51.1,
-        "pickRate": 0.49,
-        "banRate": 0.4,
-        "metaScore": 29.5,
+        "winRate": 52.1,
+        "pickRate": 0,
+        "banRate": 0,
+        "metaScore": 29.8,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
-        "early": 8,
-        "mid": 9,
-        "late": 7,
+        "early": 7,
+        "mid": 8,
+        "late": 9,
         "durability": 5,
-        "crowdControl": 5,
-        "mobility": 10,
-        "burst": 8
+        "crowdControl": 8,
+        "mobility": 6,
+        "burst": 6
       },
       "counters": [
-        "novaria",
-        "pharsa",
-        "brody",
-        "tigreal",
-        "jawhead",
-        "guinevere"
+        "gord",
+        "ixia",
+        "pharsa"
       ],
       "counteredBy": [
-        "khufra",
-        "paquito",
-        "franco",
-        "minotaur",
-        "minsitthar",
-        "phoveus"
+        "kagura",
+        "saber"
       ],
       "synergies": [
-        "mathilda",
-        "angela",
-        "luo_yi",
-        "johnson",
-        "gatotkaca"
+        "tigreal",
+        "minotaur"
+      ]
+    },
+    {
+      "id": "popol_and_kupa",
+      "slug": "popol-and-kupa",
+      "name": "Popol and Kupa",
+      "title": "Push • Burst",
+      "primaryRole": "Marksman",
+      "lanes": [
+        "Jungle",
+        "Gold"
+      ],
+      "damageType": "hybrid",
+      "accentColor": "#34D399",
+      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f37281ad588cf152cfafdd662f7edc9b.png",
+      "meta": {
+        "tier": "B",
+        "winRate": 51.5,
+        "pickRate": 0.31,
+        "banRate": 0.4,
+        "metaScore": 29.8,
+        "rankSource": "Mythical Glory (7d)"
+      },
+      "stats": {
+        "early": 5,
+        "mid": 8,
+        "late": 9,
+        "durability": 3,
+        "crowdControl": 7,
+        "mobility": 6,
+        "burst": 9
+      },
+      "counters": [
+        "brody",
+        "gord",
+        "yve"
+      ],
+      "counteredBy": [
+        "gusion",
+        "karina",
+        "hirara"
+      ],
+      "synergies": [
+        "marcel",
+        "tigreal",
+        "atlas"
       ]
     },
     {
@@ -2661,9 +2695,9 @@
       "meta": {
         "tier": "B",
         "winRate": 50.7,
-        "pickRate": 0.71,
+        "pickRate": 0.7,
         "banRate": 0.2,
-        "metaScore": 29.4,
+        "metaScore": 29.3,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -2711,9 +2745,9 @@
       "meta": {
         "tier": "B",
         "winRate": 51.3,
-        "pickRate": 0.37,
+        "pickRate": 0.36,
         "banRate": 0.1,
-        "metaScore": 29.3,
+        "metaScore": 29.2,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -2781,104 +2815,6 @@
       ]
     },
     {
-      "id": "popol_and_kupa",
-      "slug": "popol-and-kupa",
-      "name": "Popol and Kupa",
-      "title": "Push • Burst",
-      "primaryRole": "Marksman",
-      "lanes": [
-        "Jungle",
-        "Gold"
-      ],
-      "damageType": "hybrid",
-      "accentColor": "#34D399",
-      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f37281ad588cf152cfafdd662f7edc9b.png",
-      "meta": {
-        "tier": "B",
-        "winRate": 51.3,
-        "pickRate": 0.31,
-        "banRate": 0.4,
-        "metaScore": 29,
-        "rankSource": "Mythical Glory (7d)"
-      },
-      "stats": {
-        "early": 5,
-        "mid": 8,
-        "late": 9,
-        "durability": 3,
-        "crowdControl": 7,
-        "mobility": 6,
-        "burst": 9
-      },
-      "counters": [
-        "brody",
-        "gord",
-        "yve"
-      ],
-      "counteredBy": [
-        "gusion",
-        "karina",
-        "hirara"
-      ],
-      "synergies": [
-        "marcel",
-        "tigreal",
-        "atlas"
-      ]
-    },
-    {
-      "id": "beatrix",
-      "slug": "beatrix",
-      "name": "Beatrix",
-      "title": "Dawnbreak Soldier",
-      "primaryRole": "Marksman",
-      "lanes": [
-        "Gold"
-      ],
-      "damageType": "physical",
-      "accentColor": "#FB7185",
-      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4687eca874feec9017b448a0b9110d65.png",
-      "meta": {
-        "tier": "B",
-        "winRate": 50.1,
-        "pickRate": 0.85,
-        "banRate": 0.5,
-        "metaScore": 28.1,
-        "rankSource": "Mythical Glory (7d)"
-      },
-      "stats": {
-        "early": 7,
-        "mid": 8,
-        "late": 9,
-        "durability": 3,
-        "crowdControl": 1,
-        "mobility": 6,
-        "burst": 9
-      },
-      "counters": [
-        "wanwan",
-        "melissa",
-        "moskov",
-        "hylos",
-        "belerick"
-      ],
-      "counteredBy": [
-        "ling",
-        "paquito",
-        "claude",
-        "hayabusa",
-        "eudora"
-      ],
-      "synergies": [
-        "franco",
-        "chou",
-        "mathilda",
-        "tigreal",
-        "khufra",
-        "atlas"
-      ]
-    },
-    {
       "id": "sora",
       "slug": "sora",
       "name": "Sora",
@@ -2893,10 +2829,10 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8143d7bbd4318d7c699908e808de885e.png",
       "meta": {
         "tier": "B",
-        "winRate": 49.7,
-        "pickRate": 0.85,
-        "banRate": 3.6,
-        "metaScore": 28.1,
+        "winRate": 49.8,
+        "pickRate": 0.83,
+        "banRate": 3.7,
+        "metaScore": 28.4,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -2925,45 +2861,100 @@
       ]
     },
     {
-      "id": "odette",
-      "slug": "odette",
-      "name": "Odette",
-      "title": "Burst • Poke",
-      "primaryRole": "Mage",
+      "id": "atlas",
+      "slug": "atlas",
+      "name": "Atlas",
+      "title": "Crowd Control • Initiator",
+      "primaryRole": "Tank",
       "lanes": [
-        "Mid"
+        "Roam"
       ],
       "damageType": "magic",
-      "accentColor": "#C084FC",
-      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d9251718a8894546ba04cfa9ca68dedc.png",
+      "accentColor": "#F59E0B",
+      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d974ac796678180ff8724b88e192898b.png",
       "meta": {
         "tier": "B",
-        "winRate": 50.8,
-        "pickRate": 0.45,
-        "banRate": 0.1,
-        "metaScore": 27.8,
+        "winRate": 49.5,
+        "pickRate": 0.79,
+        "banRate": 5.8,
+        "metaScore": 28,
+        "rankSource": "Mythical Glory (7d)"
+      },
+      "stats": {
+        "early": 7,
+        "mid": 7,
+        "late": 7,
+        "durability": 9,
+        "crowdControl": 10,
+        "mobility": 5,
+        "burst": 1
+      },
+      "counters": [
+        "vexana",
+        "eudora"
+      ],
+      "counteredBy": [
+        "valir",
+        "moskov"
+      ],
+      "synergies": [
+        "vale",
+        "ixia"
+      ]
+    },
+    {
+      "id": "benedetta",
+      "slug": "benedetta",
+      "name": "Benedetta",
+      "title": "Shadow Ranger",
+      "primaryRole": "Assassin",
+      "secondaryRole": "Fighter",
+      "lanes": [
+        "EXP",
+        "Jungle"
+      ],
+      "damageType": "physical",
+      "accentColor": "#6366F1",
+      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b4a5e537894bdc00787e80e4d3ada5dd.png",
+      "meta": {
+        "tier": "B",
+        "winRate": 50.7,
+        "pickRate": 0.5,
+        "banRate": 0.4,
+        "metaScore": 27.9,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
         "early": 8,
-        "mid": 8,
-        "late": 9,
-        "durability": 3,
-        "crowdControl": 7,
-        "mobility": 6,
-        "burst": 10
+        "mid": 9,
+        "late": 7,
+        "durability": 5,
+        "crowdControl": 5,
+        "mobility": 10,
+        "burst": 8
       },
       "counters": [
-        "layla",
-        "irithel"
+        "novaria",
+        "pharsa",
+        "brody",
+        "tigreal",
+        "jawhead",
+        "guinevere"
       ],
       "counteredBy": [
+        "khufra",
+        "paquito",
+        "franco",
         "minotaur",
-        "edith"
+        "minsitthar",
+        "phoveus"
       ],
       "synergies": [
+        "mathilda",
+        "angela",
+        "luo_yi",
         "johnson",
-        "jawhead"
+        "gatotkaca"
       ]
     },
     {
@@ -3009,140 +3000,97 @@
       ]
     },
     {
-      "id": "atlas",
-      "slug": "atlas",
-      "name": "Atlas",
-      "title": "Crowd Control • Initiator",
-      "primaryRole": "Tank",
+      "id": "beatrix",
+      "slug": "beatrix",
+      "name": "Beatrix",
+      "title": "Dawnbreak Soldier",
+      "primaryRole": "Marksman",
       "lanes": [
-        "Roam"
+        "Gold"
       ],
-      "damageType": "magic",
-      "accentColor": "#F59E0B",
-      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d974ac796678180ff8724b88e192898b.png",
+      "damageType": "physical",
+      "accentColor": "#FB7185",
+      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4687eca874feec9017b448a0b9110d65.png",
       "meta": {
         "tier": "B",
-        "winRate": 49.3,
-        "pickRate": 0.82,
-        "banRate": 5.9,
-        "metaScore": 27.5,
+        "winRate": 50,
+        "pickRate": 0.84,
+        "banRate": 0.5,
+        "metaScore": 27.6,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
         "early": 7,
-        "mid": 7,
-        "late": 7,
-        "durability": 9,
-        "crowdControl": 10,
-        "mobility": 5,
-        "burst": 1
+        "mid": 8,
+        "late": 9,
+        "durability": 3,
+        "crowdControl": 1,
+        "mobility": 6,
+        "burst": 9
       },
       "counters": [
-        "vexana",
-        "eudora"
+        "wanwan",
+        "melissa",
+        "moskov",
+        "hylos",
+        "belerick"
       ],
       "counteredBy": [
-        "valir",
-        "moskov"
+        "ling",
+        "paquito",
+        "claude",
+        "hayabusa",
+        "eudora"
       ],
       "synergies": [
-        "vale",
-        "ixia"
+        "franco",
+        "chou",
+        "mathilda",
+        "tigreal",
+        "khufra",
+        "atlas"
       ]
     },
     {
-      "id": "gusion",
-      "slug": "gusion",
-      "name": "Gusion",
-      "title": "Burst • Magic Damage",
-      "primaryRole": "Assassin",
+      "id": "odette",
+      "slug": "odette",
+      "name": "Odette",
+      "title": "Burst • Poke",
+      "primaryRole": "Mage",
       "lanes": [
-        "Jungle",
         "Mid"
       ],
       "damageType": "magic",
-      "accentColor": "#38BDF8",
-      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c6cd232de60da5372a7101a203e56554.png",
+      "accentColor": "#C084FC",
+      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d9251718a8894546ba04cfa9ca68dedc.png",
       "meta": {
-        "tier": "C",
-        "winRate": 48.5,
-        "pickRate": 1.24,
-        "banRate": 2.1,
-        "metaScore": 25.2,
+        "tier": "B",
+        "winRate": 50.6,
+        "pickRate": 0.46,
+        "banRate": 0.1,
+        "metaScore": 27,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
-        "early": 9,
+        "early": 8,
         "mid": 8,
-        "late": 7,
+        "late": 9,
         "durability": 3,
-        "crowdControl": 1,
-        "mobility": 9,
+        "crowdControl": 7,
+        "mobility": 6,
         "burst": 10
       },
       "counters": [
         "layla",
-        "hanabi"
+        "irithel"
       ],
       "counteredBy": [
-        "franco",
-        "kaja"
-      ],
-      "synergies": [
-        "vexana",
-        "pharsa"
-      ]
-    },
-    {
-      "id": "joy",
-      "slug": "joy",
-      "name": "Joy",
-      "title": "Flash of Miracle",
-      "primaryRole": "Assassin",
-      "lanes": [
-        "Jungle",
-        "EXP"
-      ],
-      "damageType": "magic",
-      "accentColor": "#FACC15",
-      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d3a3a55c22000ae78732fed8cba2efef.png",
-      "meta": {
-        "tier": "C",
-        "winRate": 50.2,
-        "pickRate": 0.37,
-        "banRate": 0.8,
-        "metaScore": 25.1,
-        "rankSource": "Mythical Glory (7d)"
-      },
-      "stats": {
-        "early": 7,
-        "mid": 9,
-        "late": 8,
-        "durability": 5,
-        "crowdControl": 3,
-        "mobility": 10,
-        "burst": 8
-      },
-      "counters": [
-        "pharsa",
-        "cecilion",
-        "novaria",
-        "brody",
-        "xavier",
-        "vexana"
-      ],
-      "counteredBy": [
-        "khufra",
-        "franco",
         "minotaur",
-        "kagura",
-        "minsitthar"
+        "edith"
       ],
       "synergies": [
-        "angela",
-        "mathilda",
-        "fredrinn",
-        "hylos"
+        "johnson",
+        "jawhead"
       ]
     },
     {
@@ -3159,10 +3107,10 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_294576f2bd0dcbcc9041031969d0eb09.png",
       "meta": {
         "tier": "C",
-        "winRate": 49.7,
-        "pickRate": 0.64,
+        "winRate": 49.8,
+        "pickRate": 0.63,
         "banRate": 0.8,
-        "metaScore": 25,
+        "metaScore": 25.3,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -3200,134 +3148,46 @@
       ]
     },
     {
-      "id": "dori",
-      "slug": "dori",
-      "name": "Dori",
-      "title": "Mage Hero",
-      "primaryRole": "Mage",
-      "lanes": [
-        "Mid"
-      ],
-      "damageType": "magic",
-      "accentColor": "#C084FC",
-      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3807ff51bbe5c55921c0f926447524f1.png",
-      "meta": {
-        "tier": "C",
-        "winRate": 50,
-        "pickRate": 0.5,
-        "banRate": 0,
-        "metaScore": 24.8,
-        "rankSource": "Mythical Glory (7d)"
-      },
-      "stats": {
-        "early": 7,
-        "mid": 8,
-        "late": 9,
-        "durability": 5,
-        "crowdControl": 8,
-        "mobility": 6,
-        "burst": 6
-      },
-      "counters": [
-        "gord",
-        "ixia",
-        "pharsa"
-      ],
-      "counteredBy": [
-        "kagura",
-        "saber"
-      ],
-      "synergies": [
-        "tigreal",
-        "minotaur"
-      ]
-    },
-    {
-      "id": "yve",
-      "slug": "yve",
-      "name": "Yve",
-      "title": "Poke • Burst",
-      "primaryRole": "Mage",
-      "lanes": [
-        "Mid"
-      ],
-      "damageType": "magic",
-      "accentColor": "#C084FC",
-      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d9b0a1d92b1c4b3643d6332fd66aa8e6.png",
-      "meta": {
-        "tier": "C",
-        "winRate": 50.7,
-        "pickRate": 0.07,
-        "banRate": 0,
-        "metaScore": 24.5,
-        "rankSource": "Mythical Glory (7d)"
-      },
-      "stats": {
-        "early": 8,
-        "mid": 8,
-        "late": 9,
-        "durability": 4,
-        "crowdControl": 4,
-        "mobility": 6,
-        "burst": 10
-      },
-      "counters": [
-        "fredrinn",
-        "barats",
-        "aulus"
-      ],
-      "counteredBy": [
-        "yin",
-        "saber",
-        "karina"
-      ],
-      "synergies": [
-        "minotaur",
-        "gatotkaca",
-        "atlas"
-      ]
-    },
-    {
-      "id": "selena",
-      "slug": "selena",
-      "name": "Selena",
-      "title": "Initiator • Finisher",
+      "id": "gusion",
+      "slug": "gusion",
+      "name": "Gusion",
+      "title": "Burst • Magic Damage",
       "primaryRole": "Assassin",
-      "secondaryRole": "Mage",
       "lanes": [
+        "Jungle",
         "Mid"
       ],
       "damageType": "magic",
       "accentColor": "#38BDF8",
-      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c3f967121519ae40509c5b2fdf52b19d.png",
+      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c6cd232de60da5372a7101a203e56554.png",
       "meta": {
         "tier": "C",
-        "winRate": 48.1,
-        "pickRate": 1.3,
-        "banRate": 2.6,
-        "metaScore": 24.2,
+        "winRate": 48.4,
+        "pickRate": 1.26,
+        "banRate": 2.2,
+        "metaScore": 24.9,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
-        "early": 8,
+        "early": 9,
         "mid": 8,
-        "late": 8,
+        "late": 7,
         "durability": 3,
-        "crowdControl": 10,
+        "crowdControl": 1,
         "mobility": 9,
-        "burst": 9
+        "burst": 10
       },
       "counters": [
-        "gord",
-        "layla"
+        "layla",
+        "hanabi"
       ],
       "counteredBy": [
-        "hanabi",
-        "wanwan"
+        "franco",
+        "kaja"
       ],
       "synergies": [
-        "xavier",
-        "beatrix"
+        "vexana",
+        "pharsa"
       ]
     },
     {
@@ -3346,10 +3206,10 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_acd700708dc515f5c63a08f8835a9941.png",
       "meta": {
         "tier": "C",
-        "winRate": 49.1,
+        "winRate": 49.2,
         "pickRate": 0.46,
-        "banRate": 6.3,
-        "metaScore": 24.1,
+        "banRate": 6.5,
+        "metaScore": 24.7,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -3375,6 +3235,58 @@
       ]
     },
     {
+      "id": "joy",
+      "slug": "joy",
+      "name": "Joy",
+      "title": "Flash of Miracle",
+      "primaryRole": "Assassin",
+      "lanes": [
+        "Jungle",
+        "EXP"
+      ],
+      "damageType": "magic",
+      "accentColor": "#FACC15",
+      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d3a3a55c22000ae78732fed8cba2efef.png",
+      "meta": {
+        "tier": "C",
+        "winRate": 50.1,
+        "pickRate": 0.37,
+        "banRate": 0.8,
+        "metaScore": 24.6,
+        "rankSource": "Mythical Glory (7d)"
+      },
+      "stats": {
+        "early": 7,
+        "mid": 9,
+        "late": 8,
+        "durability": 5,
+        "crowdControl": 3,
+        "mobility": 10,
+        "burst": 8
+      },
+      "counters": [
+        "pharsa",
+        "cecilion",
+        "novaria",
+        "brody",
+        "xavier",
+        "vexana"
+      ],
+      "counteredBy": [
+        "khufra",
+        "franco",
+        "minotaur",
+        "kagura",
+        "minsitthar"
+      ],
+      "synergies": [
+        "angela",
+        "mathilda",
+        "fredrinn",
+        "hylos"
+      ]
+    },
+    {
       "id": "terizla",
       "slug": "terizla",
       "name": "Terizla",
@@ -3389,10 +3301,10 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c4bb270c28c7be663f57e993b0d6d3d8.png",
       "meta": {
         "tier": "C",
-        "winRate": 50.1,
+        "winRate": 50.2,
         "pickRate": 0.3,
         "banRate": 0.1,
-        "metaScore": 23.7,
+        "metaScore": 24.1,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -3443,10 +3355,10 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_554cdf13a7587fe08c5deed60132c61c.png",
       "meta": {
         "tier": "C",
-        "winRate": 50.1,
+        "winRate": 50.2,
         "pickRate": 0.25,
         "banRate": 0.2,
-        "metaScore": 23.4,
+        "metaScore": 23.8,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -3489,10 +3401,10 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b3a7602fe7ffd1e54bf8ea79ceadfa72.png",
       "meta": {
         "tier": "C",
-        "winRate": 49.2,
-        "pickRate": 0.65,
+        "winRate": 49.3,
+        "pickRate": 0.64,
         "banRate": 1.5,
-        "metaScore": 23.3,
+        "metaScore": 23.7,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -3518,6 +3430,49 @@
       ]
     },
     {
+      "id": "selena",
+      "slug": "selena",
+      "name": "Selena",
+      "title": "Initiator • Finisher",
+      "primaryRole": "Assassin",
+      "secondaryRole": "Mage",
+      "lanes": [
+        "Mid"
+      ],
+      "damageType": "magic",
+      "accentColor": "#38BDF8",
+      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c3f967121519ae40509c5b2fdf52b19d.png",
+      "meta": {
+        "tier": "C",
+        "winRate": 47.9,
+        "pickRate": 1.33,
+        "banRate": 2.6,
+        "metaScore": 23.6,
+        "rankSource": "Mythical Glory (7d)"
+      },
+      "stats": {
+        "early": 8,
+        "mid": 8,
+        "late": 8,
+        "durability": 3,
+        "crowdControl": 10,
+        "mobility": 9,
+        "burst": 9
+      },
+      "counters": [
+        "gord",
+        "layla"
+      ],
+      "counteredBy": [
+        "hanabi",
+        "wanwan"
+      ],
+      "synergies": [
+        "xavier",
+        "beatrix"
+      ]
+    },
+    {
       "id": "yi_sun_shin",
       "slug": "yi-sun-shin",
       "name": "Yi Sun-shin",
@@ -3532,10 +3487,10 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_961378be3f498d42c25b3defd1635ad1.png",
       "meta": {
         "tier": "C",
-        "winRate": 48.3,
-        "pickRate": 1.15,
+        "winRate": 48.4,
+        "pickRate": 1.13,
         "banRate": 1.5,
-        "metaScore": 23.3,
+        "metaScore": 23.6,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -3561,135 +3516,6 @@
       ]
     },
     {
-      "id": "akai",
-      "slug": "akai",
-      "name": "Akai",
-      "title": "Guard • Crowd Control",
-      "primaryRole": "Tank",
-      "lanes": [
-        "Roam"
-      ],
-      "damageType": "physical",
-      "accentColor": "#F59E0B",
-      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_28f223447f0174336ff0922d364d81d3.png",
-      "meta": {
-        "tier": "C",
-        "winRate": 49.8,
-        "pickRate": 0.33,
-        "banRate": 0.8,
-        "metaScore": 23.1,
-        "rankSource": "Mythical Glory (7d)"
-      },
-      "stats": {
-        "early": 7,
-        "mid": 8,
-        "late": 7,
-        "durability": 10,
-        "crowdControl": 10,
-        "mobility": 5,
-        "burst": 3
-      },
-      "counters": [
-        "eudora",
-        "odette"
-      ],
-      "counteredBy": [
-        "nana",
-        "diggie"
-      ],
-      "synergies": [
-        "saber",
-        "eudora"
-      ]
-    },
-    {
-      "id": "faramis",
-      "slug": "faramis",
-      "name": "Faramis",
-      "title": "Guard • Charge",
-      "primaryRole": "Support",
-      "secondaryRole": "Mage",
-      "lanes": [
-        "Mid",
-        "Roam"
-      ],
-      "damageType": "magic",
-      "accentColor": "#FB7185",
-      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_04e575d648d7f7ac1174f4369595c3a2.png",
-      "meta": {
-        "tier": "C",
-        "winRate": 50.2,
-        "pickRate": 0.11,
-        "banRate": 0.4,
-        "metaScore": 22.9,
-        "rankSource": "Mythical Glory (7d)"
-      },
-      "stats": {
-        "early": 7,
-        "mid": 8,
-        "late": 7,
-        "durability": 4,
-        "crowdControl": 1,
-        "mobility": 8,
-        "burst": 6
-      },
-      "counters": [
-        "saber",
-        "eudora"
-      ],
-      "counteredBy": [
-        "novaria",
-        "pharsa"
-      ],
-      "synergies": [
-        "leomord",
-        "martis"
-      ]
-    },
-    {
-      "id": "natalia",
-      "slug": "natalia",
-      "name": "Natalia",
-      "title": "Chase • Finisher",
-      "primaryRole": "Assassin",
-      "lanes": [
-        "Jungle",
-        "Roam"
-      ],
-      "damageType": "physical",
-      "accentColor": "#38BDF8",
-      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_fbb5065b6ff174d1a20ccf5b7f523514.png",
-      "meta": {
-        "tier": "C",
-        "winRate": 49.8,
-        "pickRate": 0.26,
-        "banRate": 1.5,
-        "metaScore": 22.9,
-        "rankSource": "Mythical Glory (7d)"
-      },
-      "stats": {
-        "early": 8,
-        "mid": 7,
-        "late": 8,
-        "durability": 1,
-        "crowdControl": 6,
-        "mobility": 10,
-        "burst": 8
-      },
-      "counters": [
-        "novaria",
-        "irithel"
-      ],
-      "counteredBy": [
-        "minsitthar",
-        "kaja"
-      ],
-      "synergies": [
-        "yi_sun_shin",
-        "vexana"
-      ]
-    },
-    {
       "id": "yin",
       "slug": "yin",
       "name": "Yin",
@@ -3706,9 +3532,9 @@
       "meta": {
         "tier": "C",
         "winRate": 49.7,
-        "pickRate": 0.38,
-        "banRate": 0.6,
-        "metaScore": 22.9,
+        "pickRate": 0.41,
+        "banRate": 0.7,
+        "metaScore": 23.2,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -3734,167 +3560,23 @@
       ]
     },
     {
-      "id": "hanzo",
-      "slug": "hanzo",
-      "name": "Hanzo",
+      "id": "yve",
+      "slug": "yve",
+      "name": "Yve",
       "title": "Poke • Burst",
-      "primaryRole": "Assassin",
-      "lanes": [
-        "Jungle"
-      ],
-      "damageType": "physical",
-      "accentColor": "#38BDF8",
-      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d2d28d2fcb060726fa27553920ca1a33.png",
-      "meta": {
-        "tier": "C",
-        "winRate": 49.3,
-        "pickRate": 0.37,
-        "banRate": 3.2,
-        "metaScore": 22.6,
-        "rankSource": "Mythical Glory (7d)"
-      },
-      "stats": {
-        "early": 9,
-        "mid": 8,
-        "late": 7,
-        "durability": 7,
-        "crowdControl": 2,
-        "mobility": 9,
-        "burst": 10
-      },
-      "counters": [
-        "layla",
-        "ixia",
-        "zhuxin"
-      ],
-      "counteredBy": [
-        "fanny",
-        "lancelot",
-        "arlott"
-      ],
-      "synergies": [
-        "aurora",
-        "belerick",
-        "tigreal"
-      ]
-    },
-    {
-      "id": "julian",
-      "slug": "julian",
-      "name": "Julian",
-      "title": "Chase • Magic Damage",
-      "primaryRole": "Assassin",
-      "secondaryRole": "Fighter",
-      "lanes": [
-        "Jungle",
-        "EXP"
-      ],
-      "damageType": "magic",
-      "accentColor": "#38BDF8",
-      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5511ddc0ad2789b525f32ef572b017eb.png",
-      "meta": {
-        "tier": "C",
-        "winRate": 49.2,
-        "pickRate": 0.59,
-        "banRate": 0.3,
-        "metaScore": 22.2,
-        "rankSource": "Mythical Glory (7d)"
-      },
-      "stats": {
-        "early": 9,
-        "mid": 8,
-        "late": 7,
-        "durability": 6,
-        "crowdControl": 7,
-        "mobility": 10,
-        "burst": 6
-      },
-      "counters": [
-        "cecilion",
-        "aldous"
-      ],
-      "counteredBy": [
-        "joy",
-        "harith"
-      ],
-      "synergies": [
-        "angela",
-        "diggie"
-      ]
-    },
-    {
-      "id": "novaria",
-      "slug": "novaria",
-      "name": "Novaria",
-      "title": "Star Rebel",
-      "primaryRole": "Mage",
-      "lanes": [
-        "Mid",
-        "Roam"
-      ],
-      "damageType": "magic",
-      "accentColor": "#60A5FA",
-      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_57eeea6d5bd8d21229de8df79751db9f.png",
-      "meta": {
-        "tier": "C",
-        "winRate": 47.8,
-        "pickRate": 1.22,
-        "banRate": 2.4,
-        "metaScore": 22.2,
-        "rankSource": "Mythical Glory (7d)"
-      },
-      "stats": {
-        "early": 7,
-        "mid": 8,
-        "late": 9,
-        "durability": 3,
-        "crowdControl": 4,
-        "mobility": 7,
-        "burst": 8
-      },
-      "counters": [
-        "lunox",
-        "valentina",
-        "kagura",
-        "vexana",
-        "eudora",
-        "odette"
-      ],
-      "counteredBy": [
-        "ling",
-        "fanny",
-        "yu_zhong",
-        "benedetta",
-        "saber",
-        "hayabusa"
-      ],
-      "synergies": [
-        "franco",
-        "nolan",
-        "terizla",
-        "brody",
-        "beatrix",
-        "layla"
-      ]
-    },
-    {
-      "id": "zhuxin",
-      "slug": "zhuxin",
-      "name": "Zhuxin",
-      "title": "Damage • Crowd Control",
       "primaryRole": "Mage",
       "lanes": [
         "Mid"
       ],
       "damageType": "magic",
       "accentColor": "#C084FC",
-      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_595f85bc90df3889c711c6b1f02dc02d.png",
+      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d9b0a1d92b1c4b3643d6332fd66aa8e6.png",
       "meta": {
         "tier": "C",
-        "winRate": 49.8,
-        "pickRate": 0.24,
-        "banRate": 0.4,
-        "metaScore": 22.2,
+        "winRate": 50.4,
+        "pickRate": 0.07,
+        "banRate": 0,
+        "metaScore": 23.2,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -3902,22 +3584,66 @@
         "mid": 8,
         "late": 9,
         "durability": 4,
-        "crowdControl": 9,
+        "crowdControl": 4,
         "mobility": 6,
-        "burst": 8
+        "burst": 10
       },
       "counters": [
-        "cyclops",
-        "popol_and_kupa"
+        "fredrinn",
+        "barats",
+        "aulus"
       ],
       "counteredBy": [
+        "yin",
         "saber",
-        "fanny"
+        "karina"
       ],
       "synergies": [
-        "cici",
-        "kimmy",
-        "belerick"
+        "minotaur",
+        "gatotkaca",
+        "atlas"
+      ]
+    },
+    {
+      "id": "akai",
+      "slug": "akai",
+      "name": "Akai",
+      "title": "Guard • Crowd Control",
+      "primaryRole": "Tank",
+      "lanes": [
+        "Roam"
+      ],
+      "damageType": "physical",
+      "accentColor": "#F59E0B",
+      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_28f223447f0174336ff0922d364d81d3.png",
+      "meta": {
+        "tier": "C",
+        "winRate": 49.7,
+        "pickRate": 0.33,
+        "banRate": 0.8,
+        "metaScore": 22.7,
+        "rankSource": "Mythical Glory (7d)"
+      },
+      "stats": {
+        "early": 7,
+        "mid": 8,
+        "late": 7,
+        "durability": 10,
+        "crowdControl": 10,
+        "mobility": 5,
+        "burst": 3
+      },
+      "counters": [
+        "eudora",
+        "odette"
+      ],
+      "counteredBy": [
+        "nana",
+        "diggie"
+      ],
+      "synergies": [
+        "saber",
+        "eudora"
       ]
     },
     {
@@ -3934,10 +3660,10 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_743edd1702084c4ed247908d698bca77.png",
       "meta": {
         "tier": "C",
-        "winRate": 48.5,
+        "winRate": 48.6,
         "pickRate": 0.96,
         "banRate": 0.4,
-        "metaScore": 22.1,
+        "metaScore": 22.5,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -3972,6 +3698,236 @@
         "brody",
         "atlas",
         "beatrix"
+      ]
+    },
+    {
+      "id": "zhuxin",
+      "slug": "zhuxin",
+      "name": "Zhuxin",
+      "title": "Damage • Crowd Control",
+      "primaryRole": "Mage",
+      "lanes": [
+        "Mid"
+      ],
+      "damageType": "magic",
+      "accentColor": "#C084FC",
+      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_595f85bc90df3889c711c6b1f02dc02d.png",
+      "meta": {
+        "tier": "C",
+        "winRate": 49.8,
+        "pickRate": 0.23,
+        "banRate": 0.4,
+        "metaScore": 22.1,
+        "rankSource": "Mythical Glory (7d)"
+      },
+      "stats": {
+        "early": 8,
+        "mid": 8,
+        "late": 9,
+        "durability": 4,
+        "crowdControl": 9,
+        "mobility": 6,
+        "burst": 8
+      },
+      "counters": [
+        "cyclops",
+        "popol_and_kupa"
+      ],
+      "counteredBy": [
+        "saber",
+        "fanny"
+      ],
+      "synergies": [
+        "cici",
+        "kimmy",
+        "belerick"
+      ]
+    },
+    {
+      "id": "julian",
+      "slug": "julian",
+      "name": "Julian",
+      "title": "Chase • Magic Damage",
+      "primaryRole": "Assassin",
+      "secondaryRole": "Fighter",
+      "lanes": [
+        "Jungle",
+        "EXP"
+      ],
+      "damageType": "magic",
+      "accentColor": "#38BDF8",
+      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5511ddc0ad2789b525f32ef572b017eb.png",
+      "meta": {
+        "tier": "C",
+        "winRate": 49.1,
+        "pickRate": 0.6,
+        "banRate": 0.4,
+        "metaScore": 21.9,
+        "rankSource": "Mythical Glory (7d)"
+      },
+      "stats": {
+        "early": 9,
+        "mid": 8,
+        "late": 7,
+        "durability": 6,
+        "crowdControl": 7,
+        "mobility": 10,
+        "burst": 6
+      },
+      "counters": [
+        "cecilion",
+        "aldous"
+      ],
+      "counteredBy": [
+        "joy",
+        "harith"
+      ],
+      "synergies": [
+        "angela",
+        "diggie"
+      ]
+    },
+    {
+      "id": "hanzo",
+      "slug": "hanzo",
+      "name": "Hanzo",
+      "title": "Poke • Burst",
+      "primaryRole": "Assassin",
+      "lanes": [
+        "Jungle"
+      ],
+      "damageType": "physical",
+      "accentColor": "#38BDF8",
+      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d2d28d2fcb060726fa27553920ca1a33.png",
+      "meta": {
+        "tier": "C",
+        "winRate": 49.1,
+        "pickRate": 0.37,
+        "banRate": 3.2,
+        "metaScore": 21.8,
+        "rankSource": "Mythical Glory (7d)"
+      },
+      "stats": {
+        "early": 9,
+        "mid": 8,
+        "late": 7,
+        "durability": 7,
+        "crowdControl": 2,
+        "mobility": 9,
+        "burst": 10
+      },
+      "counters": [
+        "layla",
+        "ixia",
+        "zhuxin"
+      ],
+      "counteredBy": [
+        "fanny",
+        "lancelot",
+        "arlott"
+      ],
+      "synergies": [
+        "aurora",
+        "belerick",
+        "tigreal"
+      ]
+    },
+    {
+      "id": "natalia",
+      "slug": "natalia",
+      "name": "Natalia",
+      "title": "Chase • Finisher",
+      "primaryRole": "Assassin",
+      "lanes": [
+        "Jungle",
+        "Roam"
+      ],
+      "damageType": "physical",
+      "accentColor": "#38BDF8",
+      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_fbb5065b6ff174d1a20ccf5b7f523514.png",
+      "meta": {
+        "tier": "C",
+        "winRate": 49.5,
+        "pickRate": 0.27,
+        "banRate": 1.5,
+        "metaScore": 21.8,
+        "rankSource": "Mythical Glory (7d)"
+      },
+      "stats": {
+        "early": 8,
+        "mid": 7,
+        "late": 8,
+        "durability": 1,
+        "crowdControl": 6,
+        "mobility": 10,
+        "burst": 8
+      },
+      "counters": [
+        "novaria",
+        "irithel"
+      ],
+      "counteredBy": [
+        "minsitthar",
+        "kaja"
+      ],
+      "synergies": [
+        "yi_sun_shin",
+        "vexana"
+      ]
+    },
+    {
+      "id": "novaria",
+      "slug": "novaria",
+      "name": "Novaria",
+      "title": "Star Rebel",
+      "primaryRole": "Mage",
+      "lanes": [
+        "Mid",
+        "Roam"
+      ],
+      "damageType": "magic",
+      "accentColor": "#60A5FA",
+      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_57eeea6d5bd8d21229de8df79751db9f.png",
+      "meta": {
+        "tier": "C",
+        "winRate": 47.6,
+        "pickRate": 1.25,
+        "banRate": 2.5,
+        "metaScore": 21.7,
+        "rankSource": "Mythical Glory (7d)"
+      },
+      "stats": {
+        "early": 7,
+        "mid": 8,
+        "late": 9,
+        "durability": 3,
+        "crowdControl": 4,
+        "mobility": 7,
+        "burst": 8
+      },
+      "counters": [
+        "lunox",
+        "valentina",
+        "kagura",
+        "vexana",
+        "eudora",
+        "odette"
+      ],
+      "counteredBy": [
+        "ling",
+        "fanny",
+        "yu_zhong",
+        "benedetta",
+        "saber",
+        "hayabusa"
+      ],
+      "synergies": [
+        "franco",
+        "nolan",
+        "terizla",
+        "brody",
+        "beatrix",
+        "layla"
       ]
     },
     {
@@ -4015,6 +3971,51 @@
       "synergies": [
         "gatotkaca",
         "xavier"
+      ]
+    },
+    {
+      "id": "aurora",
+      "slug": "aurora",
+      "name": "Aurora",
+      "title": "Crowd Control • Poke",
+      "primaryRole": "Mage",
+      "lanes": [
+        "Mid"
+      ],
+      "damageType": "magic",
+      "accentColor": "#C084FC",
+      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f9b2be0150361018bb98f941b9667c42.png",
+      "meta": {
+        "tier": "C",
+        "winRate": 49.1,
+        "pickRate": 0.56,
+        "banRate": 0.2,
+        "metaScore": 21.5,
+        "rankSource": "Mythical Glory (7d)"
+      },
+      "stats": {
+        "early": 8,
+        "mid": 8,
+        "late": 9,
+        "durability": 4,
+        "crowdControl": 10,
+        "mobility": 6,
+        "burst": 7
+      },
+      "counters": [
+        "leomord",
+        "thamuz",
+        "terizla"
+      ],
+      "counteredBy": [
+        "ling",
+        "kadita",
+        "guinevere"
+      ],
+      "synergies": [
+        "ixia",
+        "freya",
+        "karrie"
       ]
     },
     {
@@ -4070,48 +4071,47 @@
       ]
     },
     {
-      "id": "aurora",
-      "slug": "aurora",
-      "name": "Aurora",
-      "title": "Crowd Control • Poke",
-      "primaryRole": "Mage",
+      "id": "faramis",
+      "slug": "faramis",
+      "name": "Faramis",
+      "title": "Guard • Charge",
+      "primaryRole": "Support",
+      "secondaryRole": "Mage",
       "lanes": [
-        "Mid"
+        "Mid",
+        "Roam"
       ],
       "damageType": "magic",
-      "accentColor": "#C084FC",
-      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f9b2be0150361018bb98f941b9667c42.png",
+      "accentColor": "#FB7185",
+      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_04e575d648d7f7ac1174f4369595c3a2.png",
       "meta": {
         "tier": "C",
-        "winRate": 49,
-        "pickRate": 0.56,
-        "banRate": 0.2,
-        "metaScore": 21.1,
+        "winRate": 49.8,
+        "pickRate": 0.11,
+        "banRate": 0.4,
+        "metaScore": 21.2,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
-        "early": 8,
+        "early": 7,
         "mid": 8,
-        "late": 9,
+        "late": 7,
         "durability": 4,
-        "crowdControl": 10,
-        "mobility": 6,
-        "burst": 7
+        "crowdControl": 1,
+        "mobility": 8,
+        "burst": 6
       },
       "counters": [
-        "leomord",
-        "thamuz",
-        "terizla"
+        "saber",
+        "eudora"
       ],
       "counteredBy": [
-        "ling",
-        "kadita",
-        "guinevere"
+        "novaria",
+        "pharsa"
       ],
       "synergies": [
-        "ixia",
-        "freya",
-        "karrie"
+        "leomord",
+        "martis"
       ]
     },
     {
@@ -4129,9 +4129,9 @@
       "meta": {
         "tier": "C",
         "winRate": 48.3,
-        "pickRate": 0.91,
-        "banRate": 0.6,
-        "metaScore": 21,
+        "pickRate": 0.92,
+        "banRate": 0.7,
+        "metaScore": 21.1,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -4171,8 +4171,8 @@
       "meta": {
         "tier": "C",
         "winRate": 48.9,
-        "pickRate": 0.5,
-        "banRate": 1.1,
+        "pickRate": 0.49,
+        "banRate": 1.2,
         "metaScore": 20.7,
         "rankSource": "Mythical Glory (7d)"
       },
@@ -4212,10 +4212,10 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2a7a8d1531a1c4f8524880413535348d.png",
       "meta": {
         "tier": "C",
-        "winRate": 49.2,
+        "winRate": 49.3,
         "pickRate": 0.32,
         "banRate": 0.1,
-        "metaScore": 20.1,
+        "metaScore": 20.5,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -4241,6 +4241,48 @@
       ]
     },
     {
+      "id": "uranus",
+      "slug": "uranus",
+      "name": "Uranus",
+      "title": "Regen",
+      "primaryRole": "Tank",
+      "lanes": [
+        "EXP"
+      ],
+      "damageType": "magic",
+      "accentColor": "#F59E0B",
+      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2e15a0a506aaecd9b3de40a8cc9f7ec7.png",
+      "meta": {
+        "tier": "C",
+        "winRate": 49.3,
+        "pickRate": 0.28,
+        "banRate": 0.2,
+        "metaScore": 20.3,
+        "rankSource": "Mythical Glory (7d)"
+      },
+      "stats": {
+        "early": 7,
+        "mid": 8,
+        "late": 7,
+        "durability": 10,
+        "crowdControl": 2,
+        "mobility": 5,
+        "burst": 2
+      },
+      "counters": [
+        "tigreal",
+        "franco"
+      ],
+      "counteredBy": [
+        "layla",
+        "lesley"
+      ],
+      "synergies": [
+        "beatrix",
+        "hanabi"
+      ]
+    },
+    {
       "id": "khaleed",
       "slug": "khaleed",
       "name": "Khaleed",
@@ -4256,9 +4298,9 @@
       "meta": {
         "tier": "C",
         "winRate": 49.5,
-        "pickRate": 0.14,
+        "pickRate": 0.13,
         "banRate": 0.1,
-        "metaScore": 20,
+        "metaScore": 19.9,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -4284,45 +4326,46 @@
       ]
     },
     {
-      "id": "ruby",
-      "slug": "ruby",
-      "name": "Ruby",
-      "title": "Crowd Control • Regen",
+      "id": "alpha",
+      "slug": "alpha",
+      "name": "Alpha",
+      "title": "Charge • Damage",
       "primaryRole": "Fighter",
       "lanes": [
+        "Jungle",
         "EXP"
       ],
       "damageType": "physical",
       "accentColor": "#FB923C",
-      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4b96c75b136290576d849309722d4d20.png",
+      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_86c9f91f530727db6498f920d19180d1.png",
       "meta": {
         "tier": "C",
-        "winRate": 49,
-        "pickRate": 0.37,
-        "banRate": 0.2,
-        "metaScore": 19.7,
+        "winRate": 48.3,
+        "pickRate": 0.75,
+        "banRate": 0.3,
+        "metaScore": 19.6,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
-        "early": 7,
+        "early": 8,
         "mid": 8,
         "late": 7,
-        "durability": 9,
-        "crowdControl": 10,
-        "mobility": 6,
-        "burst": 2
+        "durability": 6,
+        "crowdControl": 7,
+        "mobility": 8,
+        "burst": 4
       },
       "counters": [
-        "aldous",
-        "guinevere"
+        "layla",
+        "ixia"
       ],
       "counteredBy": [
-        "wanwan",
-        "irithel"
+        "chou",
+        "gusion"
       ],
       "synergies": [
-        "pharsa",
-        "kadita"
+        "vexana",
+        "selena"
       ]
     },
     {
@@ -4340,7 +4383,7 @@
       "meta": {
         "tier": "C",
         "winRate": 48,
-        "pickRate": 0.91,
+        "pickRate": 0.9,
         "banRate": 0.2,
         "metaScore": 19.5,
         "rankSource": "Mythical Glory (7d)"
@@ -4380,92 +4423,6 @@
       ]
     },
     {
-      "id": "uranus",
-      "slug": "uranus",
-      "name": "Uranus",
-      "title": "Regen",
-      "primaryRole": "Tank",
-      "lanes": [
-        "EXP"
-      ],
-      "damageType": "magic",
-      "accentColor": "#F59E0B",
-      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2e15a0a506aaecd9b3de40a8cc9f7ec7.png",
-      "meta": {
-        "tier": "C",
-        "winRate": 49.1,
-        "pickRate": 0.28,
-        "banRate": 0.2,
-        "metaScore": 19.4,
-        "rankSource": "Mythical Glory (7d)"
-      },
-      "stats": {
-        "early": 7,
-        "mid": 8,
-        "late": 7,
-        "durability": 10,
-        "crowdControl": 2,
-        "mobility": 5,
-        "burst": 2
-      },
-      "counters": [
-        "tigreal",
-        "franco"
-      ],
-      "counteredBy": [
-        "layla",
-        "lesley"
-      ],
-      "synergies": [
-        "beatrix",
-        "hanabi"
-      ]
-    },
-    {
-      "id": "harley",
-      "slug": "harley",
-      "name": "Harley",
-      "title": "Burst • Poke",
-      "primaryRole": "Assassin",
-      "secondaryRole": "Mage",
-      "lanes": [
-        "Jungle",
-        "Mid"
-      ],
-      "damageType": "magic",
-      "accentColor": "#38BDF8",
-      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3aa6964c07a70f9b125da447f320e1ac.png",
-      "meta": {
-        "tier": "C",
-        "winRate": 48.3,
-        "pickRate": 0.65,
-        "banRate": 1,
-        "metaScore": 19.3,
-        "rankSource": "Mythical Glory (7d)"
-      },
-      "stats": {
-        "early": 9,
-        "mid": 8,
-        "late": 7,
-        "durability": 3,
-        "crowdControl": 1,
-        "mobility": 9,
-        "burst": 10
-      },
-      "counters": [
-        "cecilion",
-        "ixia"
-      ],
-      "counteredBy": [
-        "lolita",
-        "uranus"
-      ],
-      "synergies": [
-        "akai",
-        "khufra"
-      ]
-    },
-    {
       "id": "thamuz",
       "slug": "thamuz",
       "name": "Thamuz",
@@ -4480,10 +4437,10 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b5ad55e408b68acf6a86e7ff76f5f569.png",
       "meta": {
         "tier": "C",
-        "winRate": 48.5,
+        "winRate": 48.6,
         "pickRate": 0.54,
-        "banRate": 0.5,
-        "metaScore": 19,
+        "banRate": 0.6,
+        "metaScore": 19.5,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -4509,24 +4466,162 @@
       ]
     },
     {
-      "id": "alpha",
-      "slug": "alpha",
-      "name": "Alpha",
-      "title": "Charge • Damage",
+      "id": "ruby",
+      "slug": "ruby",
+      "name": "Ruby",
+      "title": "Crowd Control • Regen",
       "primaryRole": "Fighter",
       "lanes": [
-        "Jungle",
         "EXP"
       ],
       "damageType": "physical",
       "accentColor": "#FB923C",
-      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_86c9f91f530727db6498f920d19180d1.png",
+      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4b96c75b136290576d849309722d4d20.png",
+      "meta": {
+        "tier": "C",
+        "winRate": 48.8,
+        "pickRate": 0.37,
+        "banRate": 0.2,
+        "metaScore": 18.8,
+        "rankSource": "Mythical Glory (7d)"
+      },
+      "stats": {
+        "early": 7,
+        "mid": 8,
+        "late": 7,
+        "durability": 9,
+        "crowdControl": 10,
+        "mobility": 6,
+        "burst": 2
+      },
+      "counters": [
+        "aldous",
+        "guinevere"
+      ],
+      "counteredBy": [
+        "wanwan",
+        "irithel"
+      ],
+      "synergies": [
+        "pharsa",
+        "kadita"
+      ]
+    },
+    {
+      "id": "tigreal",
+      "slug": "tigreal",
+      "name": "Tigreal",
+      "title": "Warrior of Dawn",
+      "primaryRole": "Tank",
+      "lanes": [
+        "Roam"
+      ],
+      "damageType": "physical",
+      "accentColor": "#3B82F6",
+      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8b30576754be1a4f8bebd09df8d6bec7.png",
+      "meta": {
+        "tier": "C",
+        "winRate": 45.5,
+        "pickRate": 1.74,
+        "banRate": 6.4,
+        "metaScore": 18.7,
+        "rankSource": "Mythical Glory (7d)"
+      },
+      "stats": {
+        "early": 6,
+        "mid": 8,
+        "late": 9,
+        "durability": 9,
+        "crowdControl": 10,
+        "mobility": 4,
+        "burst": 3
+      },
+      "counters": [
+        "claude",
+        "moskov",
+        "melissa",
+        "estes",
+        "zilong",
+        "freya"
+      ],
+      "counteredBy": [
+        "diggie",
+        "valentina",
+        "karrie",
+        "wanwan",
+        "chang_e",
+        "zhask"
+      ],
+      "synergies": [
+        "pharsa",
+        "luo_yi",
+        "claude",
+        "vexana",
+        "odette"
+      ]
+    },
+    {
+      "id": "harley",
+      "slug": "harley",
+      "name": "Harley",
+      "title": "Burst • Poke",
+      "primaryRole": "Assassin",
+      "secondaryRole": "Mage",
+      "lanes": [
+        "Jungle",
+        "Mid"
+      ],
+      "damageType": "magic",
+      "accentColor": "#38BDF8",
+      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3aa6964c07a70f9b125da447f320e1ac.png",
       "meta": {
         "tier": "C",
         "winRate": 48.1,
-        "pickRate": 0.75,
-        "banRate": 0.2,
-        "metaScore": 18.8,
+        "pickRate": 0.66,
+        "banRate": 1,
+        "metaScore": 18.5,
+        "rankSource": "Mythical Glory (7d)"
+      },
+      "stats": {
+        "early": 9,
+        "mid": 8,
+        "late": 7,
+        "durability": 3,
+        "crowdControl": 1,
+        "mobility": 9,
+        "burst": 10
+      },
+      "counters": [
+        "cecilion",
+        "ixia"
+      ],
+      "counteredBy": [
+        "lolita",
+        "uranus"
+      ],
+      "synergies": [
+        "akai",
+        "khufra"
+      ]
+    },
+    {
+      "id": "phoveus",
+      "slug": "phoveus",
+      "name": "Phoveus",
+      "title": "Regen • Damage",
+      "primaryRole": "Fighter",
+      "lanes": [
+        "EXP"
+      ],
+      "damageType": "hybrid",
+      "accentColor": "#FB923C",
+      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_af21c0dd8b5308c27974bff900803a9a.png",
+      "meta": {
+        "tier": "C",
+        "winRate": 48.8,
+        "pickRate": 0.29,
+        "banRate": 0.6,
+        "metaScore": 18.5,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -4534,21 +4629,24 @@
         "mid": 8,
         "late": 7,
         "durability": 6,
-        "crowdControl": 7,
-        "mobility": 8,
-        "burst": 4
+        "crowdControl": 5,
+        "mobility": 6,
+        "burst": 8
       },
       "counters": [
-        "layla",
-        "ixia"
+        "wanwan",
+        "arlott",
+        "chou"
       ],
       "counteredBy": [
-        "chou",
-        "gusion"
+        "aurora",
+        "valir",
+        "vexana"
       ],
       "synergies": [
-        "vexana",
-        "selena"
+        "gatotkaca",
+        "minotaur",
+        "tigreal"
       ]
     },
     {
@@ -4565,10 +4663,10 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9cc074562291a02644a0ddae28eeaa42.png",
       "meta": {
         "tier": "C",
-        "winRate": 47.9,
-        "pickRate": 0.81,
+        "winRate": 47.8,
+        "pickRate": 0.8,
         "banRate": 0.7,
-        "metaScore": 18.6,
+        "metaScore": 18.1,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -4617,10 +4715,10 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_60e3e11da30f404c77fff9e22d3bdc72.png",
       "meta": {
         "tier": "C",
-        "winRate": 48.2,
-        "pickRate": 0.55,
+        "winRate": 48.1,
+        "pickRate": 0.54,
         "banRate": 0.7,
-        "metaScore": 18,
+        "metaScore": 17.5,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -4646,104 +4744,6 @@
       ]
     },
     {
-      "id": "tigreal",
-      "slug": "tigreal",
-      "name": "Tigreal",
-      "title": "Warrior of Dawn",
-      "primaryRole": "Tank",
-      "lanes": [
-        "Roam"
-      ],
-      "damageType": "physical",
-      "accentColor": "#3B82F6",
-      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8b30576754be1a4f8bebd09df8d6bec7.png",
-      "meta": {
-        "tier": "C",
-        "winRate": 45.3,
-        "pickRate": 1.76,
-        "banRate": 6.3,
-        "metaScore": 17.9,
-        "rankSource": "Mythical Glory (7d)"
-      },
-      "stats": {
-        "early": 6,
-        "mid": 8,
-        "late": 9,
-        "durability": 9,
-        "crowdControl": 10,
-        "mobility": 4,
-        "burst": 3
-      },
-      "counters": [
-        "claude",
-        "moskov",
-        "melissa",
-        "estes",
-        "zilong",
-        "freya"
-      ],
-      "counteredBy": [
-        "diggie",
-        "valentina",
-        "karrie",
-        "wanwan",
-        "chang_e",
-        "zhask"
-      ],
-      "synergies": [
-        "pharsa",
-        "luo_yi",
-        "claude",
-        "vexana",
-        "odette"
-      ]
-    },
-    {
-      "id": "phoveus",
-      "slug": "phoveus",
-      "name": "Phoveus",
-      "title": "Regen • Damage",
-      "primaryRole": "Fighter",
-      "lanes": [
-        "EXP"
-      ],
-      "damageType": "hybrid",
-      "accentColor": "#FB923C",
-      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_af21c0dd8b5308c27974bff900803a9a.png",
-      "meta": {
-        "tier": "C",
-        "winRate": 48.6,
-        "pickRate": 0.29,
-        "banRate": 0.6,
-        "metaScore": 17.6,
-        "rankSource": "Mythical Glory (7d)"
-      },
-      "stats": {
-        "early": 8,
-        "mid": 8,
-        "late": 7,
-        "durability": 6,
-        "crowdControl": 5,
-        "mobility": 6,
-        "burst": 8
-      },
-      "counters": [
-        "wanwan",
-        "arlott",
-        "chou"
-      ],
-      "counteredBy": [
-        "aurora",
-        "valir",
-        "vexana"
-      ],
-      "synergies": [
-        "gatotkaca",
-        "minotaur",
-        "tigreal"
-      ]
-    },
-    {
       "id": "kimmy",
       "slug": "kimmy",
       "name": "Kimmy",
@@ -4759,10 +4759,10 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_61295dfefd369004e5e4a7f4fc86647b.png",
       "meta": {
         "tier": "C",
-        "winRate": 47.8,
+        "winRate": 47.7,
         "pickRate": 0.73,
         "banRate": 0.5,
-        "metaScore": 17.5,
+        "metaScore": 17.1,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -4802,10 +4802,10 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_85ff988c6660b4d04f8dd3d40df988bb.png",
       "meta": {
         "tier": "C",
-        "winRate": 47.9,
-        "pickRate": 0.6,
+        "winRate": 47.8,
+        "pickRate": 0.63,
         "banRate": 1,
-        "metaScore": 17.2,
+        "metaScore": 17,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -4846,10 +4846,10 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f666faa5ec6be5353f10dcd1d8997a42.png",
       "meta": {
         "tier": "C",
-        "winRate": 47.6,
+        "winRate": 47.5,
         "pickRate": 0.64,
         "banRate": 1.2,
-        "metaScore": 16.4,
+        "metaScore": 16,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -4901,9 +4901,9 @@
       "meta": {
         "tier": "C",
         "winRate": 47.7,
-        "pickRate": 0.55,
+        "pickRate": 0.54,
         "banRate": 0.2,
-        "metaScore": 15.6,
+        "metaScore": 15.5,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -4943,10 +4943,10 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_cc8124b0eb6ca22d950b000744d69fbf.png",
       "meta": {
         "tier": "C",
-        "winRate": 47.8,
-        "pickRate": 0.42,
+        "winRate": 47.9,
+        "pickRate": 0.43,
         "banRate": 0.2,
-        "metaScore": 15,
+        "metaScore": 15.5,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -4972,6 +4972,49 @@
       ]
     },
     {
+      "id": "esmeralda",
+      "slug": "esmeralda",
+      "name": "Esmeralda",
+      "title": "Regen • Mixed Damage",
+      "primaryRole": "Tank",
+      "secondaryRole": "Mage",
+      "lanes": [
+        "EXP"
+      ],
+      "damageType": "magic",
+      "accentColor": "#F59E0B",
+      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4661a64a2c6b724e7b67032fcbface27.png",
+      "meta": {
+        "tier": "C",
+        "winRate": 46.8,
+        "pickRate": 0.85,
+        "banRate": 1.6,
+        "metaScore": 14.8,
+        "rankSource": "Mythical Glory (7d)"
+      },
+      "stats": {
+        "early": 8,
+        "mid": 8,
+        "late": 7,
+        "durability": 10,
+        "crowdControl": 6,
+        "mobility": 5,
+        "burst": 3
+      },
+      "counters": [
+        "akai",
+        "lolita"
+      ],
+      "counteredBy": [
+        "karrie",
+        "lesley"
+      ],
+      "synergies": [
+        "atlas",
+        "tigreal"
+      ]
+    },
+    {
       "id": "harith",
       "slug": "harith",
       "name": "Harith",
@@ -4986,10 +5029,10 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d228a823b477fdf6c458c829c2e62bcf.png",
       "meta": {
         "tier": "C",
-        "winRate": 48.1,
-        "pickRate": 0.24,
+        "winRate": 47.9,
+        "pickRate": 0.23,
         "banRate": 0.1,
-        "metaScore": 14.9,
+        "metaScore": 14,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -5025,46 +5068,45 @@
       ]
     },
     {
-      "id": "esmeralda",
-      "slug": "esmeralda",
-      "name": "Esmeralda",
-      "title": "Regen • Mixed Damage",
+      "id": "hylos",
+      "slug": "hylos",
+      "name": "Hylos",
+      "title": "Guard • Initiator",
       "primaryRole": "Tank",
-      "secondaryRole": "Mage",
       "lanes": [
-        "EXP"
+        "Roam"
       ],
       "damageType": "magic",
       "accentColor": "#F59E0B",
-      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4661a64a2c6b724e7b67032fcbface27.png",
+      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_195ad9af866afaab415ae23a6be13b45.png",
       "meta": {
         "tier": "C",
-        "winRate": 46.7,
-        "pickRate": 0.86,
-        "banRate": 1.6,
-        "metaScore": 14.5,
+        "winRate": 47.8,
+        "pickRate": 0.24,
+        "banRate": 0.1,
+        "metaScore": 13.6,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
-        "early": 8,
+        "early": 7,
         "mid": 8,
         "late": 7,
         "durability": 10,
-        "crowdControl": 6,
+        "crowdControl": 8,
         "mobility": 5,
-        "burst": 3
+        "burst": 2
       },
       "counters": [
-        "akai",
-        "lolita"
+        "layla",
+        "gord"
       ],
       "counteredBy": [
         "karrie",
         "lesley"
       ],
       "synergies": [
-        "atlas",
-        "tigreal"
+        "terizla",
+        "minsitthar"
       ]
     },
     {
@@ -5082,10 +5124,10 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_79224d297f14377ad2eda8543432330d.png",
       "meta": {
         "tier": "C",
-        "winRate": 48.2,
+        "winRate": 48,
         "pickRate": 0.06,
         "banRate": 0.2,
-        "metaScore": 14,
+        "metaScore": 13.2,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -5110,48 +5152,6 @@
         "alpha",
         "hanabi",
         "kadita"
-      ]
-    },
-    {
-      "id": "hylos",
-      "slug": "hylos",
-      "name": "Hylos",
-      "title": "Guard • Initiator",
-      "primaryRole": "Tank",
-      "lanes": [
-        "Roam"
-      ],
-      "damageType": "magic",
-      "accentColor": "#F59E0B",
-      "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_195ad9af866afaab415ae23a6be13b45.png",
-      "meta": {
-        "tier": "C",
-        "winRate": 47.7,
-        "pickRate": 0.24,
-        "banRate": 0.1,
-        "metaScore": 13.2,
-        "rankSource": "Mythical Glory (7d)"
-      },
-      "stats": {
-        "early": 7,
-        "mid": 8,
-        "late": 7,
-        "durability": 10,
-        "crowdControl": 8,
-        "mobility": 5,
-        "burst": 2
-      },
-      "counters": [
-        "layla",
-        "gord"
-      ],
-      "counteredBy": [
-        "karrie",
-        "lesley"
-      ],
-      "synergies": [
-        "terizla",
-        "minsitthar"
       ]
     },
     {
@@ -5224,9 +5224,9 @@
       "meta": {
         "tier": "C",
         "winRate": 44.2,
-        "pickRate": 1.5,
+        "pickRate": 1.51,
         "banRate": 1.4,
-        "metaScore": 12,
+        "metaScore": 12.1,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -5275,10 +5275,10 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_bd87c30b6c7de6ae3b5aa56162c48c8b.png",
       "meta": {
         "tier": "C",
-        "winRate": 47.3,
-        "pickRate": 0.28,
+        "winRate": 47.2,
+        "pickRate": 0.29,
         "banRate": 0.2,
-        "metaScore": 11.9,
+        "metaScore": 11.5,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -5318,10 +5318,10 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6abf0c552b59b8ca4cbc1af3662ef176.png",
       "meta": {
         "tier": "C",
-        "winRate": 46.4,
-        "pickRate": 0.52,
-        "banRate": 3.1,
-        "metaScore": 11.5,
+        "winRate": 46.3,
+        "pickRate": 0.54,
+        "banRate": 3.2,
+        "metaScore": 11.3,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -5363,10 +5363,10 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ee1e0d80d87bb614a0c552ef028f85ce.png",
       "meta": {
         "tier": "C",
-        "winRate": 45.6,
-        "pickRate": 0.95,
-        "banRate": 1.1,
-        "metaScore": 10.3,
+        "winRate": 45.7,
+        "pickRate": 0.97,
+        "banRate": 1.2,
+        "metaScore": 10.9,
         "rankSource": "Mythical Glory (7d)"
       },
       "stats": {
@@ -5406,7 +5406,7 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_df9a6990b1946d045e4d3a46c90725cf.png",
       "meta": {
         "tier": "C",
-        "winRate": 45.5,
+        "winRate": 45.6,
         "pickRate": 0.36,
         "banRate": 0.2,
         "metaScore": 10,
@@ -5449,7 +5449,7 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_80e408203869ca99302af195ac4f756c.png",
       "meta": {
         "tier": "C",
-        "winRate": 45.3,
+        "winRate": 44.9,
         "pickRate": 0.05,
         "banRate": 0.1,
         "metaScore": 10,
@@ -5534,8 +5534,8 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_158209b180032c4564b8f3bde8c48888.png",
       "meta": {
         "tier": "C",
-        "winRate": 44.3,
-        "pickRate": 1.03,
+        "winRate": 44.2,
+        "pickRate": 1.06,
         "banRate": 2.1,
         "metaScore": 10,
         "rankSource": "Mythical Glory (7d)"
@@ -5588,8 +5588,8 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3391df36d6dcc54dd1c417098e15ec59.png",
       "meta": {
         "tier": "C",
-        "winRate": 42.2,
-        "pickRate": 0.79,
+        "winRate": 41.8,
+        "pickRate": 0.82,
         "banRate": 1.8,
         "metaScore": 10,
         "rankSource": "Mythical Glory (7d)"
@@ -5640,8 +5640,8 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9bed3c0095335606e0ce616c6e5a8553.png",
       "meta": {
         "tier": "C",
-        "winRate": 42.5,
-        "pickRate": 0.94,
+        "winRate": 42.3,
+        "pickRate": 0.96,
         "banRate": 2.6,
         "metaScore": 10,
         "rankSource": "Mythical Glory (7d)"
@@ -5696,8 +5696,8 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_96f9dbbc096e0f0a28f9b9e587d06a9c.png",
       "meta": {
         "tier": "C",
-        "winRate": 44,
-        "pickRate": 0.32,
+        "winRate": 43.9,
+        "pickRate": 0.33,
         "banRate": 0.1,
         "metaScore": 10,
         "rankSource": "Mythical Glory (7d)"
@@ -5740,7 +5740,7 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f8b8c8964d3202b7b762947ac96f1ed3.png",
       "meta": {
         "tier": "C",
-        "winRate": 45.8,
+        "winRate": 45.6,
         "pickRate": 0.31,
         "banRate": 0.6,
         "metaScore": 10,
@@ -5794,8 +5794,8 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dc4b821e49b904715172136017798da3.png",
       "meta": {
         "tier": "C",
-        "winRate": 41.9,
-        "pickRate": 0.52,
+        "winRate": 41.6,
+        "pickRate": 0.53,
         "banRate": 0.2,
         "metaScore": 10,
         "rankSource": "Mythical Glory (7d)"
@@ -5845,7 +5845,7 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_26e03fd72532d11c7b32911b95b8d559.png",
       "meta": {
         "tier": "C",
-        "winRate": 46,
+        "winRate": 45.6,
         "pickRate": 0.13,
         "banRate": 0,
         "metaScore": 10,
@@ -5900,7 +5900,7 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_24d08ed788a9f5984bcf3b732ddcaf04.png",
       "meta": {
         "tier": "C",
-        "winRate": 44.8,
+        "winRate": 44.9,
         "pickRate": 0.3,
         "banRate": 1.2,
         "metaScore": 10,
@@ -5953,7 +5953,7 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_10151d43910e62f7aa9ce08df481a20f.png",
       "meta": {
         "tier": "C",
-        "winRate": 46.7,
+        "winRate": 46.6,
         "pickRate": 0.22,
         "banRate": 0.1,
         "metaScore": 10,
@@ -6008,7 +6008,7 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b40e578f13465b3ae99d0a9baac7ecc9.png",
       "meta": {
         "tier": "C",
-        "winRate": 46.7,
+        "winRate": 46.8,
         "pickRate": 0.22,
         "banRate": 0.1,
         "metaScore": 10,
@@ -6050,7 +6050,7 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_24837021ec9d7aaf41b13fa55b6d13c9.png",
       "meta": {
         "tier": "C",
-        "winRate": 43.7,
+        "winRate": 43.5,
         "pickRate": 0.16,
         "banRate": 0.1,
         "metaScore": 10,
@@ -6104,7 +6104,7 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_44bfa1dc44deb8d7620605faaa9ffae7.png",
       "meta": {
         "tier": "C",
-        "winRate": 46.4,
+        "winRate": 46,
         "pickRate": 0.19,
         "banRate": 0.1,
         "metaScore": 10,
@@ -6157,8 +6157,8 @@
       "imageUrl": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9db57da4f0daef6d432676e4f19101ed.png",
       "meta": {
         "tier": "C",
-        "winRate": 44.9,
-        "pickRate": 0.42,
+        "winRate": 44.7,
+        "pickRate": 0.44,
         "banRate": 0.3,
         "metaScore": 10,
         "rankSource": "Mythical Glory (7d)"
